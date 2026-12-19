@@ -1,7 +1,8 @@
 import Foundation
 
-/// Manual paging for a configured product host. Fetches server-provided page URLs
-/// unchanged and refuses different schemes, hosts or ports before sending auth.
+/// Manual paging for a configured product host. Same-origin page URLs are fetched
+/// unchanged; expected canonical product URLs are rewritten to that configured origin
+/// with their path and query intact. All other origins are refused before sending auth.
 public struct PageClient: Sendable {
     private let transport: Transport
 
@@ -37,8 +38,8 @@ public struct PageResult<Element: Sendable>: Sendable {
 /// ``PagerIterator/next()``: no element is requested from the network before the
 /// consumer asks for it, and abandoning the sequence (breaking out of `for try await`)
 /// stops all further requests. The next page URL comes verbatim from the previous
-/// page's `next_page_uri` (resolved against the request's scheme and host) — the SDK
-/// never synthesises `Page=N` requests.
+/// page's `next_page_uri` (resolved against the request's configured product origin,
+/// including recognised canonical aliases) — the SDK never synthesises `Page=N` requests.
 public struct PagerSequence<Element: Sendable>: AsyncSequence {
     public typealias AsyncIterator = PagerIterator<Element>
     public typealias Element = Element

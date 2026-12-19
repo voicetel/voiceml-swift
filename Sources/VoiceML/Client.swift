@@ -67,8 +67,14 @@ public final class VoiceMLClient: Sendable {
             messagingBaseURL: options.messagingBaseURL,
             conversationsBaseURL: options.conversationsBaseURL
         )
-        let messagingTransport = try transport.scoped(to: hosts.messaging)
-        let conversationsTransport = try transport.scoped(to: hosts.conversations)
+        let messagingTransport = try transport.scoped(
+            to: hosts.messaging,
+            canonicalPageHost: "messaging.twilio.com"
+        )
+        let conversationsTransport = try transport.scoped(
+            to: hosts.conversations,
+            canonicalPageHost: "conversations.twilio.com"
+        )
 
         self.calls = CallsResource(transport: transport)
         self.conferences = ConferencesResource(transport: transport)
@@ -134,8 +140,9 @@ public final class VoiceMLClient: Sendable {
 
     /// Fetch an absolute page URL (a list envelope's resolved `next_page_uri`, or a
     /// `/v1` `meta.next_page_url`) through the configured session with authentication.
-    /// The URL's scheme and host must match the client's base host — credentials are
-    /// never transmitted to a different origin.
+    /// Only the client's origin and its expected canonical product origins are accepted;
+    /// canonical links are rewritten locally and credentials never leave the configured
+    /// VoiceML origin.
     public func fetchPage<T: Decodable>(_ url: URL) async throws -> T {
         try await transport.requestPage(url)
     }
