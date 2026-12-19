@@ -108,6 +108,13 @@ public final class Transport: Sendable {
     private let resourceTimeout: TimeInterval
     private let maxRetries: Int
     private let session: URLSession
+    private let canonicalPageHosts: Set<String>
+
+    private static let defaultCanonicalPageHosts: Set<String> = [
+        "voice.twilio.com",
+        "monitor.twilio.com",
+        "pricing.twilio.com",
+    ]
 
     init(options: ClientOptions) throws {
         guard !options.accountSid.isEmpty else {
@@ -135,6 +142,7 @@ public final class Transport: Sendable {
         self.resourceTimeout = options.resourceTimeout
         self.maxRetries = options.maxRetries
         self.userAgent = options.userAgent
+        self.canonicalPageHosts = Self.defaultCanonicalPageHosts
 
         if let injected = options.session {
             self.session = injected
@@ -167,6 +175,7 @@ public final class Transport: Sendable {
         self.resourceTimeout = max(resourceTimeout, timeout)
         self.maxRetries = maxRetries
         self.userAgent = userAgent
+        self.canonicalPageHosts = []
         if let injected = session {
             self.session = injected
         } else {
@@ -187,7 +196,8 @@ public final class Transport: Sendable {
         resourceTimeout: TimeInterval,
         maxRetries: Int,
         userAgent: String,
-        session: URLSession
+        session: URLSession,
+        canonicalPageHosts: Set<String>
     ) {
         self.accountSid = accountSid
         self.apiKey = apiKey
@@ -197,14 +207,16 @@ public final class Transport: Sendable {
         self.maxRetries = maxRetries
         self.userAgent = userAgent
         self.session = session
+        self.canonicalPageHosts = canonicalPageHosts
     }
 
     /// Return a sibling transport pinned to a product host, sharing this
     /// transport's session, credentials, and retry policy. Used to route the
     /// whole Conversations v1 group at `conversations.voicetel.com` and Messaging
     /// Service at `messaging.voicetel.com` — they share the `/v1/Services` path
-    /// shape, so the host is what disambiguates them on the wire.
-    func scoped(to productBaseURL: URL) throws -> Transport {
+    /// shape, so the host is what disambiguates them on the wire. The canonical
+    /// page host is scoped to the product so one family's links cannot route another's.
+    func scoped(to productBaseURL: URL, canonicalPageHost: String) throws -> Transport {
         let normalized = try Self.normalizeBase(productBaseURL)
         return Transport(
             accountSid: accountSid,
@@ -214,7 +226,8 @@ public final class Transport: Sendable {
             resourceTimeout: resourceTimeout,
             maxRetries: maxRetries,
             userAgent: userAgent,
-            session: session
+            session: session,
+            canonicalPageHosts: [canonicalPageHost]
         )
     }
 
@@ -261,19 +274,17 @@ public final class Transport: Sendable {
 
     /// Fetch one page from an absolute page URL (as carried in a list envelope's
     /// `next_page_uri` resolved against the transport host, or a `/v1` `meta.next_page_url`),
-    /// authenticated, through the configured session and retry policy. The URL's scheme
-    /// and host must match this transport's, otherwise the request is refused before
-    /// anything is sent — credentials are never transmitted to a different origin.
+    /// authenticated, through the configured session and retry policy. The URL must use
+    /// this transport's origin or its expected canonical product origin. Canonical links
+    /// are rewritten to the configured VoiceML origin without changing their encoded path
+    /// or query; every other origin is refused before credentials or a request are sent.
     public func requestPage<T: Decodable>(_ url: URL) async throws -> T {
-        guard url.scheme?.lowercased() == "https",
-              url.host == baseURL.host,
-              url.port == baseURL.port,
-              url.user == nil, url.password == nil else {
+        guard let pageURL = normalizedPageURL(url) else {
             throw ConfigurationError(
-                "refusing to fetch page from \(url.absoluteString) — only \(baseURL.host ?? "") is allowed"
+                "refusing to fetch page from \(url.absoluteString) — only \(baseURL.host ?? "") and its canonical product origin are allowed"
             )
         }
-        var urlReq = URLRequest(url: url)
+        var urlReq = URLRequest(url: pageURL)
         urlReq.httpMethod = "GET"
         urlReq.timeoutInterval = timeout
         applyHeaders(&urlReq, sendingJSON: false, sendingForm: false, authenticated: true)
@@ -579,22 +590,45 @@ public final class Transport: Sendable {
 
     // MARK: - Pagination URL resolution
 
+    /// Validate an absolute page link and, for a recognised canonical product host,
+    /// replace only its scheme and authority with this transport's configured origin.
+    /// URLComponents retains the original percent-encoded path and query verbatim.
+    private func normalizedPageURL(_ url: URL) -> URL? {
+        guard url.scheme?.lowercased() == "https",
+              let host = url.host?.lowercased(),
+              url.user == nil, url.password == nil else { return nil }
+
+        if host == baseURL.host?.lowercased(), url.port == baseURL.port {
+            return url
+        }
+        guard canonicalPageHosts.contains(host), url.port == nil,
+              var comps = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+            return nil
+        }
+        comps.scheme = "https"
+        comps.host = baseURL.host
+        comps.port = baseURL.port
+        return comps.url
+    }
+
     /// Resolve a page envelope's `next_page_uri` (path + query) against this transport's
     /// scheme and host. Returns nil for nil/empty/unparseable input, which terminates
-    /// iteration.
+    /// iteration. Absolute canonical product links follow the same alias rules as
+    /// `requestPage`; unknown or cross-product origins are refused.
     func resolvePageURI(_ uri: String?) -> URL? {
         guard let uri, !uri.isEmpty else { return nil }
         guard var comps = URLComponents(string: uri) else { return nil }
         if comps.scheme == nil {
+            guard comps.host == nil, comps.user == nil, comps.password == nil else { return nil }
             comps.scheme = "https"
             comps.host = baseURL.host
-            if let port = baseURL.port { comps.port = port }
+            comps.port = baseURL.port
             if !comps.percentEncodedPath.hasPrefix("/") {
                 comps.percentEncodedPath = "/" + comps.percentEncodedPath
             }
         }
-        guard comps.scheme == "https", comps.host == baseURL.host else { return nil }
-        return comps.url
+        guard let url = comps.url else { return nil }
+        return normalizedPageURL(url)
     }
 
     // MARK: - Form encoding
