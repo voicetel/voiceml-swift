@@ -11,9 +11,9 @@ public struct UsageRecord: Codable, Sendable {
     public var accountSid: String?
     public var apiVersion: String?
     public var asOf: String?
-    /// Usage category. Kept open because the origin/master Twilio fixtures include
-    /// `calleridlookups` and `sms-inbound-shortcode`, which are absent from the
-    /// canonical 0.9.6 enum.
+    /// Usage category. Kept open because canonical 0.9.7 declares a nullable
+    /// string with no enum; the origin/master Twilio fixtures include
+    /// `calleridlookups` and `sms-inbound-shortcode`.
     public var category: String?
     /// Number of usage events, as a string.
     public var count: String?
