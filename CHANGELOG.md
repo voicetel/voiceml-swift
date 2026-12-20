@@ -1,5 +1,55 @@
 # Changelog
 
+## [0.9.8] - 2026-12-20
+
+Rebuilt against canonical OpenAPI 0.9.8; 0.9.6 and 0.9.7 were never released, so
+their changes ship here too. The vendored spec declares 346 operations.
+
+### Added
+- `conferences.update(conferenceSid:body:)` with `UpdateConferenceRequest`:
+  `status` is now optional, and `announceUrl` / `announceMethod` play an
+  announcement to the whole conference. `end(conferenceSid:)` is unchanged.
+- `UpdateParticipantRequest`: `announceUrl` / `announceMethod`, `holdUrl` /
+  `holdMethod`, `beepOnExit`, `endConferenceOnExit`.
+- `CreateParticipantRequest`: `beep`, `waitUrl` / `waitMethod`,
+  `maxParticipants`, participant recording (`record`, `recordingChannels`,
+  `recordingTrack`, `recordingStatusCallback[Method]`, `trim`), conference
+  recording (`conferenceRecord`, `conferenceTrim`,
+  `conferenceRecordingStatusCallback[Method|Event]`, events sent as repeated
+  keys) and answering-machine detection (`machineDetection`,
+  `machineDetectionTimeout`, `machineDetectionSpeechThreshold`,
+  `machineDetectionSpeechEndThreshold`, `machineDetectionSilenceTimeout`,
+  `amdStatusCallback[Method]`).
+- `voiceCallerIdLookup` on IncomingPhoneNumbers create, typed create and
+  update. `CreateTypedIncomingPhoneNumberParams` (Local / Mobile / TollFree)
+  now carries the full voice, SMS, Application and status-callback body.
+- `requestedChannels` on `recordings.getAudio` (`RequestedChannels`).
+- `retentionBackupEnabled` on `UpdateAccountRequest` and `advancedOptOut` on
+  Messaging Service create and update (VoiceML extensions).
+- `page` / `pageToken` on `ListV1PageParams`, `ListMonitorAlertsParams`,
+  `ListParticipantConversationParams`,
+  `ListServiceParticipantConversationParams` and `ListServiceBindingParams`,
+  for every Voice, Pricing, Conversations and Monitor v1/v2 list.
+- `Application.publicApplicationConnectEnabled`.
+- `VoiceMLClient.withIdempotencyKey(_:operation:)`: sends an
+  `Idempotency-Key` header on every POST inside the scope. A header set
+  explicitly on a method wins; an empty key throws `ConfigurationError`.
+- Canonical 0.9.6 surface: API Keys, user-defined messages and
+  subscriptions, Voice dialing permissions, SIP Domain transfer settings,
+  and following canonical product (`*.twilio.com`) pagination links.
+
+### Changed
+- Queue `maxSize` documentation: 1-5000, default 1000.
+- `UsageRecord.category` and `ListUsageRecordsParams.category` are open
+  strings (canonical 0.9.7).
+- Every Pricing v1 phone-number country field may be `null` (an IsoCountry
+  with no data answers 200 with an all-null body).
+- Swift 6.0 or later is required (tools version 6.0, Swift 6 language mode).
+
+### Tests
+- The contract suite also decodes every operation's response with every
+  nullable field `null`, and again with every nullable field populated.
+
 ## [0.9.5] - 2026-10-21
 
 ### Added

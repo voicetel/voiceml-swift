@@ -162,11 +162,11 @@ final class VoiceMLContractTests: XCTestCase {
         return SpecModel(ops: ops)
     }
 
-    private func loadResponses() throws -> [String: [String: Any]] {
+    private func loadResponses(_ corpus: String) throws -> [String: [String: Any]] {
         let fixturesDir = URL(fileURLWithPath: #filePath, isDirectory: false)
             .deletingLastPathComponent()
             .appendingPathComponent("Fixtures")
-        let data = try Data(contentsOf: fixturesDir.appendingPathComponent("contract-responses.json"))
+        let data = try Data(contentsOf: fixturesDir.appendingPathComponent(corpus))
         return try JSONSerialization.jsonObject(with: data) as! [String: [String: Any]]
     }
 
@@ -195,11 +195,11 @@ final class VoiceMLContractTests: XCTestCase {
         // -- Conferences
         reg("conferences.list") { c in _ = try await c.conferences.list() }
         reg("conferences.fetch") { c in _ = try await c.conferences.get(Self.conferenceSid) }
-        reg("conferences.update") { c in _ = try await c.conferences.end(conferenceSid: Self.conferenceSid) }
+        reg("conferences.update") { c in _ = try await c.conferences.update(conferenceSid: Self.conferenceSid, body: .init(status: "completed", announceUrl: "https://example.com/a", announceMethod: .get)) }
         reg("participants.list") { c in _ = try await c.conferences.listParticipants(conferenceSid: Self.conferenceSid) }
-        reg("participants.create") { c in _ = try await c.conferences.createParticipant(conferenceSid: Self.conferenceSid, body: .init(from: Self.number, to: Self.phoneNumber, callSidToCoach: Self.callSid, clientNotificationUrl: "https://example.com/client-notification", coaching: true, timeLimit: 60)) }
+        reg("participants.create") { c in _ = try await c.conferences.createParticipant(conferenceSid: Self.conferenceSid, body: .init(from: Self.number, to: Self.phoneNumber, callSidToCoach: Self.callSid, clientNotificationUrl: "https://example.com/client-notification", coaching: true, timeLimit: 60, beep: "onEnter", waitUrl: "https://example.com/wait", waitMethod: .get, maxParticipants: 10, record: true, recordingChannels: "dual", recordingTrack: "both", recordingStatusCallback: "https://example.com/r", recordingStatusCallbackMethod: .get, trim: "do-not-trim", conferenceRecord: "true", conferenceTrim: "trim-silence", conferenceRecordingStatusCallback: "https://example.com/cr", conferenceRecordingStatusCallbackMethod: .get, conferenceRecordingStatusCallbackEvent: ["completed"], machineDetection: "Enable", machineDetectionTimeout: 30, machineDetectionSpeechThreshold: 2400, machineDetectionSpeechEndThreshold: 1200, machineDetectionSilenceTimeout: 5000, amdStatusCallback: "https://example.com/amd", amdStatusCallbackMethod: .get)) }
         reg("participants.fetch") { c in _ = try await c.conferences.getParticipant(conferenceSid: Self.conferenceSid, callSid: Self.callSid) }
-        reg("participants.update") { c in _ = try await c.conferences.updateParticipant(conferenceSid: Self.conferenceSid, callSid: Self.callSid, body: .init(muted: true, callSidToCoach: Self.callSid, coaching: true)) }
+        reg("participants.update") { c in _ = try await c.conferences.updateParticipant(conferenceSid: Self.conferenceSid, callSid: Self.callSid, body: .init(muted: true, callSidToCoach: Self.callSid, coaching: true, announceUrl: "https://example.com/a", announceMethod: .get, holdUrl: "https://example.com/h", holdMethod: .get, beepOnExit: true, endConferenceOnExit: false)) }
         reg("participants.delete") { c in try await c.conferences.kickParticipant(conferenceSid: Self.conferenceSid, callSid: Self.callSid) }
         // -- Queues
         reg("queues.list") { c in _ = try await c.queues.list() }
@@ -288,7 +288,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("media.delete") { c in try await c.messages.media(messageSid: Self.messageSid).delete(sid: Self.sid) }
         // -- Accounts / Balance / Exports
         reg("accounts.fetch") { c in _ = try await c.accounts.fetch(sid: acct) }
-        reg("accounts.update") { c in _ = try await c.accounts.update(sid: acct, .init(friendlyName: "n")) }
+        reg("accounts.update") { c in _ = try await c.accounts.update(sid: acct, .init(friendlyName: "n", retentionBackupEnabled: true)) }
         reg("accounts.rotateKey") { c in _ = try await c.accounts.rotateKey() }
         reg("keys.list") { c in _ = try await c.keys.list(.init(page: 1, pageSize: 2, pageToken: "next")) }
         reg("keys.create") { c in _ = try await c.keys.create(.init(friendlyName: "contract key"), idempotencyKey: "contract-key-create") }
@@ -302,7 +302,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("recordings.list") { c in _ = try await c.recordings.list() }
         reg("recordings.fetch") { c in _ = try await c.recordings.get(Self.recordingSid) }
         reg("recordings.delete") { c in try await c.recordings.delete(Self.recordingSid) }
-        reg("recordings.fetchAudio") { c in _ = try await c.recordings.getAudio(recordingSid: Self.recordingSid) }
+        reg("recordings.fetchAudio") { c in _ = try await c.recordings.getAudio(recordingSid: Self.recordingSid, requestedChannels: 1) }
         reg("callRecordings.list") { c in _ = try await c.calls.listRecordings(callSid: Self.callSid) }
         reg("callRecordings.create") { c in _ = try await c.calls.startRecording(callSid: Self.callSid) }
         reg("callRecordings.fetch") { c in _ = try await c.calls.getRecording(callSid: Self.callSid, recordingSid: Self.recordingSid) }
@@ -346,15 +346,15 @@ final class VoiceMLContractTests: XCTestCase {
         reg("openapi.json") { c in _ = try await c.diagnostics.openapiJson() }
         // -- IncomingPhoneNumbers
         reg("incomingPhoneNumbers.list") { c in _ = try await c.incomingPhoneNumbers.list() }
-        reg("incomingPhoneNumbers.create") { c in _ = try await c.incomingPhoneNumbers.create(.init(phoneNumber: Self.phoneNumber)) }
+        reg("incomingPhoneNumbers.create") { c in _ = try await c.incomingPhoneNumbers.create(.init(phoneNumber: Self.phoneNumber, voiceCallerIdLookup: true)) }
         reg("incomingPhoneNumbers.listLocal") { c in _ = try await c.incomingPhoneNumbers.listLocal() }
-        reg("incomingPhoneNumbers.createLocal") { c in _ = try await c.incomingPhoneNumbers.createLocal(.init(phoneNumber: Self.phoneNumber)) }
+        reg("incomingPhoneNumbers.createLocal") { c in _ = try await c.incomingPhoneNumbers.createLocal(.init(phoneNumber: Self.phoneNumber, voiceUrl: "https://example.com/v", voiceMethod: .get, voiceFallbackUrl: "https://example.com/vf", voiceFallbackMethod: .get, smsUrl: "https://example.com/s", smsMethod: .get, smsFallbackUrl: "https://example.com/sf", smsFallbackMethod: .get, smsApplicationSid: "AP" + String(repeating: "a", count: 32), voiceApplicationSid: "AP" + String(repeating: "a", count: 32), statusCallback: "https://example.com/cb", statusCallbackMethod: .get, voiceCallerIdLookup: true)) }
         reg("incomingPhoneNumbers.listMobile") { c in _ = try await c.incomingPhoneNumbers.listMobile() }
-        reg("incomingPhoneNumbers.createMobile") { c in _ = try await c.incomingPhoneNumbers.createMobile(.init(phoneNumber: Self.phoneNumber)) }
+        reg("incomingPhoneNumbers.createMobile") { c in _ = try await c.incomingPhoneNumbers.createMobile(.init(phoneNumber: Self.phoneNumber, voiceUrl: "https://example.com/v", voiceMethod: .get, voiceFallbackUrl: "https://example.com/vf", voiceFallbackMethod: .get, smsUrl: "https://example.com/s", smsMethod: .get, smsFallbackUrl: "https://example.com/sf", smsFallbackMethod: .get, smsApplicationSid: "AP" + String(repeating: "a", count: 32), voiceApplicationSid: "AP" + String(repeating: "a", count: 32), statusCallback: "https://example.com/cb", statusCallbackMethod: .get, voiceCallerIdLookup: true)) }
         reg("incomingPhoneNumbers.listTollFree") { c in _ = try await c.incomingPhoneNumbers.listTollFree() }
-        reg("incomingPhoneNumbers.createTollFree") { c in _ = try await c.incomingPhoneNumbers.createTollFree(.init(phoneNumber: Self.phoneNumber)) }
+        reg("incomingPhoneNumbers.createTollFree") { c in _ = try await c.incomingPhoneNumbers.createTollFree(.init(phoneNumber: Self.phoneNumber, voiceUrl: "https://example.com/v", voiceMethod: .get, voiceFallbackUrl: "https://example.com/vf", voiceFallbackMethod: .get, smsUrl: "https://example.com/s", smsMethod: .get, smsFallbackUrl: "https://example.com/sf", smsFallbackMethod: .get, smsApplicationSid: "AP" + String(repeating: "a", count: 32), voiceApplicationSid: "AP" + String(repeating: "a", count: 32), statusCallback: "https://example.com/cb", statusCallbackMethod: .get, voiceCallerIdLookup: true)) }
         reg("incomingPhoneNumbers.fetch") { c in _ = try await c.incomingPhoneNumbers.get(Self.sid) }
-        reg("incomingPhoneNumbers.update") { c in _ = try await c.incomingPhoneNumbers.update(Self.sid, .init(voiceUrl: "https://example.com/twiml")) }
+        reg("incomingPhoneNumbers.update") { c in _ = try await c.incomingPhoneNumbers.update(Self.sid, .init(voiceUrl: "https://example.com/twiml", voiceCallerIdLookup: true)) }
         reg("incomingPhoneNumbers.delete") { c in try await c.incomingPhoneNumbers.delete(Self.sid) }
         // -- Usage records
         reg("usageRecords.list") { c in _ = try await c.usageRecords.list() }
@@ -372,7 +372,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("routes.v2.phoneNumbers.fetch") { c in _ = try await c.routesV2.phoneNumbers.fetch(phoneNumber: Self.phoneNumber) }
         reg("routes.v2.phoneNumbers.update") { c in _ = try await c.routesV2.phoneNumbers.update(phoneNumber: Self.phoneNumber, .init(voiceRegion: "us1")) }
         // -- Voice v1
-        reg("voice.v1.ipRecords.list") { c in _ = try await c.voiceV1.ipRecords.list() }
+        reg("voice.v1.ipRecords.list") { c in _ = try await c.voiceV1.ipRecords.list(.init(pageSize: 5, page: 1, pageToken: "PT1")) }
         reg("voice.v1.ipRecords.create") { c in _ = try await c.voiceV1.ipRecords.create(.init(ipAddress: "10.0.0.1")) }
         reg("voice.v1.ipRecords.fetch") { c in _ = try await c.voiceV1.ipRecords.fetch(sid: Self.sid) }
         reg("voice.v1.ipRecords.update") { c in _ = try await c.voiceV1.ipRecords.update(sid: Self.sid, .init(friendlyName: "n")) }
@@ -405,7 +405,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("voice.v1.dialingPermissions.countries.highRiskSpecialPrefixes.list") { c in _ = try await c.voiceV1.countries.listHighRiskSpecialPrefixes(isoCode: Self.isoCountry, .init(page: 1, pageSize: 2, pageToken: "next")) }
 
         // -- Monitor v1 Alerts (default host)
-        reg("monitor.v1.alerts.list") { c in _ = try await c.monitorAlerts.list() }
+        reg("monitor.v1.alerts.list") { c in _ = try await c.monitorAlerts.list(.init(pageSize: 5, page: 1, pageToken: "PT1")) }
         reg("monitor.v1.alerts.fetch") { c in _ = try await c.monitorAlerts.fetch(sid: Self.sid) }
 
         // -- Conversations v1 (conversations host)
@@ -460,7 +460,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("conversations.v1.configuration.addresses.fetch", host: ch) { c in _ = try await c.conversationsV1.configuration.addresses.fetch(sid: Self.sid) }
         reg("conversations.v1.configuration.addresses.update", host: ch) { c in _ = try await c.conversationsV1.configuration.addresses.update(sid: Self.sid, .init()) }
         reg("conversations.v1.configuration.addresses.delete", host: ch) { c in try await c.conversationsV1.configuration.addresses.delete(sid: Self.sid) }
-        reg("conversations.v1.participantConversations.list", host: ch) { c in _ = try await c.conversationsV1.participantConversations.list() }
+        reg("conversations.v1.participantConversations.list", host: ch) { c in _ = try await c.conversationsV1.participantConversations.list(.init(identity: "alice", pageSize: 5, page: 1, pageToken: "PT1")) }
         reg("conversations.v1.conversationWithParticipants.create", host: ch) { c in _ = try await c.conversationsV1.conversationWithParticipants.create() }
         reg("conversations.v1.services.list", host: ch) { c in _ = try await c.conversationsV1.services.list() }
         reg("conversations.v1.services.create", host: ch) { c in _ = try await c.conversationsV1.services.create(.init(friendlyName: "svc")) }
@@ -504,7 +504,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("conversations.v1.services.conversationWithParticipants.create", host: ch) { c in _ = try await svc(c).conversationWithParticipants.create() }
         reg("conversations.v1.services.participantConversations.list", host: ch) { c in _ = try await svc(c).participantConversations.list() }
         reg("conversations.v1.services.users.userConversations.list", host: ch) { c in _ = try await svc(c).users.conversations(userSid: Self.userSid).list() }
-        reg("conversations.v1.services.bindings.list", host: ch) { c in _ = try await svc(c).bindings.list() }
+        reg("conversations.v1.services.bindings.list", host: ch) { c in _ = try await svc(c).bindings.list(.init(bindingType: "apn", pageSize: 5, page: 1, pageToken: "PT1")) }
         reg("conversations.v1.services.bindings.fetch", host: ch) { c in _ = try await svc(c).bindings.fetch(sid: Self.sid) }
         reg("conversations.v1.services.bindings.delete", host: ch) { c in try await svc(c).bindings.delete(sid: Self.sid) }
         reg("conversations.v1.services.configuration.fetch", host: ch) { c in _ = try await svc(c).configuration.fetch() }
@@ -516,7 +516,7 @@ final class VoiceMLContractTests: XCTestCase {
 
         // -- Messaging v1 (messaging host)
         let mh = "messaging.voicetel.com"
-        reg("messaging.v1.services.update", host: mh) { c in _ = try await c.messagingV1.services.update(sid: Self.chatServiceSid, .init(friendlyName: "s2")) }
+        reg("messaging.v1.services.update", host: mh) { c in _ = try await c.messagingV1.services.update(sid: Self.chatServiceSid, .init(friendlyName: "s2", advancedOptOut: true)) }
         reg("messaging.v1.services.phoneNumbers.list", host: mh) { c in _ = try await c.messagingV1.services.phoneNumbers(chatServiceSid: Self.chatServiceSid).list() }
         reg("messaging.v1.services.phoneNumbers.create", host: mh) { c in _ = try await c.messagingV1.services.phoneNumbers(chatServiceSid: Self.chatServiceSid).create(.init(phoneNumberSid: Self.sid)) }
         reg("messaging.v1.services.phoneNumbers.fetch", host: mh) { c in _ = try await c.messagingV1.services.phoneNumbers(chatServiceSid: Self.chatServiceSid).fetch(sid: Self.sid) }
@@ -565,7 +565,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("pricing.v2.voice.countries.list") { c in _ = try await c.pricing.v2.voice.countries.list() }
         reg("pricing.v2.voice.countries.fetch") { c in _ = try await c.pricing.v2.voice.countries.fetch(Self.isoCountry) }
         reg("pricing.v2.voice.numbers.fetch") { c in _ = try await c.pricing.v2.voice.numbers.fetch(Self.destinationNumber) }
-        reg("pricing.v2.trunking.countries.list") { c in _ = try await c.pricing.v2.trunking.countries.list() }
+        reg("pricing.v2.trunking.countries.list") { c in _ = try await c.pricing.v2.trunking.countries.list(.init(pageSize: 5, page: 1, pageToken: "PT1")) }
         reg("pricing.v2.trunking.countries.fetch") { c in _ = try await c.pricing.v2.trunking.countries.fetch(Self.isoCountry) }
         reg("pricing.v2.trunking.numbers.fetch") { c in _ = try await c.pricing.v2.trunking.numbers.fetch(Self.destinationNumber) }
 
@@ -575,8 +575,26 @@ final class VoiceMLContractTests: XCTestCase {
     // MARK: - Test
 
     func testContractAgainstVendoredSpec() async throws {
+        try await runContract(corpus: "contract-responses.json")
+    }
+
+    /// Nullability audit: every response property the spec declares nullable
+    /// (`[T, "null"]`, or an enum listing `null`) is `null` in this corpus, at every
+    /// depth, so a non-optional SDK model field fails to decode.
+    func testContractNullableResponseFieldsDecodeAsNull() async throws {
+        try await runContract(corpus: "contract-responses-nulls.json")
+    }
+
+    /// Every nullable response property carries a value of its declared type in this
+    /// corpus, so nested objects behind nullable properties decode too and a model
+    /// field of the wrong type fails.
+    func testContractNullableResponseFieldsDecodeWhenPopulated() async throws {
+        try await runContract(corpus: "contract-responses-populated.json")
+    }
+
+    private func runContract(corpus: String) async throws {
         let spec = try loadSpec()
-        let responses = try loadResponses()
+        let responses = try loadResponses(corpus)
         let entries = registry()
 
         // Coverage: every spec op exercised, no registry entry missing from the spec.
@@ -723,7 +741,7 @@ final class VoiceMLContractTests: XCTestCase {
             }
         }
 
-        XCTAssertTrue(failures.isEmpty, "contract failures (\(failures.count)):\n" + failures.joined(separator: "\n"))
+        XCTAssertTrue(failures.isEmpty, "\(corpus) contract failures (\(failures.count)):\n" + failures.joined(separator: "\n"))
     }
 
     /// Substitute sentinels into a path template and percent-encode each segment.

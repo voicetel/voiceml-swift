@@ -23,6 +23,8 @@ public struct Application: Codable, Sendable {
     public var smsMethod: String?
     public var smsFallbackUrl: String?
     public var smsFallbackMethod: String?
+    /// Twilio Connect marketplace flag; accepted, stored and emitted.
+    public var publicApplicationConnectEnabled: Bool?
     public var dateCreated: String?
     public var dateUpdated: String?
     public var uri: String?

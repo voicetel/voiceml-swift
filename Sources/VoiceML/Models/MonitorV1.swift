@@ -60,17 +60,25 @@ public struct ListMonitorAlertsParams: Sendable {
     public var startDate: String?
     public var endDate: String?
     public var pageSize: Int?
+    /// Zero-based page index (`Page`).
+    public var page: Int?
+    /// Cursor (`PageToken`) echoed from a previous page's URL.
+    public var pageToken: String?
 
     public init(
         logLevel: MonitorLogLevel? = nil,
         startDate: String? = nil,
         endDate: String? = nil,
-        pageSize: Int? = nil
+        pageSize: Int? = nil,
+        page: Int? = nil,
+        pageToken: String? = nil
     ) {
         self.logLevel = logLevel
         self.startDate = startDate
         self.endDate = endDate
         self.pageSize = pageSize
+        self.page = page
+        self.pageToken = pageToken
     }
 
     public func queryItems() -> [QueryItem] {
@@ -79,6 +87,8 @@ public struct ListMonitorAlertsParams: Sendable {
             QueryItem("StartDate", startDate),
             QueryItem("EndDate", endDate),
             QueryItem("PageSize", pageSize.map(String.init)),
+            QueryItem("Page", page.map(String.init)),
+            QueryItem("PageToken", pageToken),
         ]
     }
 }

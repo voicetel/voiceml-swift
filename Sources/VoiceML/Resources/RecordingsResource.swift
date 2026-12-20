@@ -57,9 +57,19 @@ public final class RecordingsResource: Sendable {
     ///   - 302 Found: archived to S3; the SDK re-issues a fresh unauthenticated GET to
     ///     the presigned `Location` (https only).
     ///   - 410 Gone: local file gone AND no S3 key. Throws ``GoneError``.
-    public func getAudio(recordingSid: String) async throws -> RecordingAudio {
+    ///
+    /// `requestedChannels` (`RequestedChannels`) asks for the audio with that many
+    /// channels, e.g. `1` for a mono mix of a dual-channel recording.
+    public func getAudio(
+        recordingSid: String,
+        requestedChannels: Int? = nil
+    ) async throws -> RecordingAudio {
         let p = try transport.accountPath(["Recordings", recordingSid], suffix: ".wav")
-        let (body, response) = try await transport.fetchBytes(path: p, jsonSuffix: false)
+        let (body, response) = try await transport.fetchBytes(
+            path: p,
+            query: [QueryItem("RequestedChannels", requestedChannels.map(String.init))],
+            jsonSuffix: false
+        )
         let contentType = response.value(forHTTPHeaderField: "Content-Type") ?? "application/octet-stream"
         return RecordingAudio(sid: recordingSid, body: body, contentType: contentType)
     }
