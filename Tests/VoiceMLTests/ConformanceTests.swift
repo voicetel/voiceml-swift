@@ -47,13 +47,73 @@ final class ConformanceTests: XCTestCase {
         let exampleName: String
         let path: String
         let file: String
+        let headers: [String: String]?
 
         enum CodingKeys: String, CodingKey {
-            case resource, method, status, path, file
+            case resource, method, status, path, file, headers
             case operationId = "operation_id"
             case exampleName = "example_name"
         }
     }
+
+    private struct ErrorExpectation: Sendable {
+        let status: Int
+        let code: Int
+        let message: String
+        let moreInfo: String
+        let headers: [String: String]
+    }
+
+    private struct ErrorBody: Decodable {
+        let code: Int
+        let message: String
+        let moreInfo: String
+        let status: Int
+    }
+
+    // Every canonical error response has an explicit expectation. Unknown
+    // errors fail closed instead of entering the successful Codable switch.
+    private static let errorFixtures: [String: ErrorExpectation] = [
+        "ListCall/validationAfterSid": ErrorExpectation(
+            status: 400,
+            code: 20001,
+            message: "The CallSid you supplied for AfterSid is invalid: garbage",
+            moreInfo: "https://www.twilio.com/docs/errors/20001",
+            headers: ["Content-Type": "application/json;charset=utf-8"]
+        ),
+        "ListCall/authenticationMissing": ErrorExpectation(
+            status: 401,
+            code: 20003,
+            message: "Authentication Error - No credentials provided",
+            moreInfo: "https://www.twilio.com/docs/errors/20003",
+            headers: [
+                "Content-Type": "application/json",
+                "WWW-Authenticate": "Basic realm=\"Twilio API\"",
+                "X-Twilio-Error-Code": "20003",
+            ]
+        ),
+        "CreateParticipant/conflictWhisperParticipantMissing": ErrorExpectation(
+            status: 409,
+            code: 16028,
+            message: "Participant to be whispered is not present in the conference",
+            moreInfo: "https://www.twilio.com/docs/errors/16028",
+            headers: ["Content-Type": "application/json;charset=utf-8"]
+        ),
+        "voice.v1.ipRecords.create/authorizationClaimRefused": ErrorExpectation(
+            status: 403,
+            code: 20003,
+            message: "Not authorized to claim the specified IP address or CIDR block",
+            moreInfo: "https://www.twilio.com/docs/errors/20003",
+            headers: ["Content-Type": "application/json;charset=utf-8"]
+        ),
+        "FetchRecording/notFound": ErrorExpectation(
+            status: 404,
+            code: 20404,
+            message: "The requested resource /2010-04-01/Accounts/<account>/Recordings/<RE#1>.json was not found",
+            moreInfo: "https://www.twilio.com/docs/errors/20404",
+            headers: ["Content-Type": "application/json;charset=utf-8"]
+        ),
+    ]
 
     private func makeDecoder() -> JSONDecoder {
         let d = JSONDecoder()
@@ -77,11 +137,17 @@ final class ConformanceTests: XCTestCase {
         let indexData = try Data(contentsOf: indexURL)
         let entries = try indexDecoder.decode([ConformanceEntry].self, from: indexData)
         XCTAssertFalse(entries.isEmpty, "empty fixture corpus")
+        let errorCount = entries.filter { (Int($0.status) ?? 0) >= 400 }.count
+        guard errorCount == Self.errorFixtures.count else {
+            XCTFail("error fixture count = \(errorCount), want \(Self.errorFixtures.count) explicit expectations")
+            return
+        }
 
         let decoder = makeDecoder()
 
         for entry in entries {
-            if Self.skipOps.contains(entry.operationId) { continue }
+            let isError = (Int(entry.status) ?? 0) >= 400
+            if !isError && Self.skipOps.contains(entry.operationId) { continue }
             let fixtureURL = rootURL.appendingPathComponent(entry.file)
             let body: Data
             do {
@@ -90,12 +156,42 @@ final class ConformanceTests: XCTestCase {
                 XCTFail("\(entry.operationId)/\(entry.exampleName): read fixture failed: \(error)")
                 continue
             }
+            if isError {
+                do {
+                    try runError(entry: entry, body: body)
+                } catch {
+                    XCTFail("\(entry.operationId)/\(entry.exampleName): \(error)")
+                }
+                continue
+            }
             do {
                 try runOne(opId: entry.operationId, exampleName: entry.exampleName, body: body, decoder: decoder)
             } catch {
                 XCTFail("\(entry.operationId)/\(entry.exampleName): \(error)")
             }
         }
+    }
+
+    private func runError(entry: ConformanceEntry, body: Data) throws {
+        let key = "\(entry.operationId)/\(entry.exampleName)"
+        guard let expected = Self.errorFixtures[key] else {
+            throw NSError(
+                domain: "ConformanceTests",
+                code: 1,
+                userInfo: [NSLocalizedDescriptionKey: "no error expectation mapped for \(key)"]
+            )
+        }
+
+        XCTAssertEqual(Int(entry.status), expected.status, "\(key): HTTP status")
+        XCTAssertEqual(entry.headers ?? [:], expected.headers, "\(key): semantic headers")
+        let object = try JSONSerialization.jsonObject(with: body) as? [String: Any] ?? [:]
+        XCTAssertEqual(object.count, 4, "\(key): error envelope field count")
+
+        let parsed = try makeDecoder().decode(ErrorBody.self, from: body)
+        XCTAssertEqual(parsed.status, expected.status, "\(key): body status")
+        XCTAssertEqual(parsed.code, expected.code, "\(key): error code")
+        XCTAssertEqual(parsed.message, expected.message, "\(key): error message")
+        XCTAssertEqual(parsed.moreInfo, expected.moreInfo, "\(key): more_info")
     }
 
     private func runOne(opId: String, exampleName: String, body: Data, decoder: JSONDecoder) throws {
