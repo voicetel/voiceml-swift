@@ -12,10 +12,10 @@ public struct Message: Codable, Sendable {
     public var to: String?
     public var from: String?
     public var body: String?
-    public var status: String?
+    public var status: String
     public var numSegments: String?
     public var numMedia: String?
-    public var direction: String?
+    public var direction: String
     public var price: String?
     public var priceUnit: String?
     public var errorCode: Int?
@@ -31,8 +31,8 @@ public struct Message: Codable, Sendable {
 /// Paginated `/Messages` list response in the standard envelope.
 public struct MessageList: Codable, Sendable {
     public var messages: [Message]
-    public var page: Int?
-    public var pageSize: Int?
+    public var page: Int
+    public var pageSize: Int
     public var start: Int?
     public var end: Int?
     public var firstPageUri: String?
@@ -47,7 +47,7 @@ public struct MessageList: Codable, Sendable {
 public struct MessageFeedback: Codable, Sendable {
     public var accountSid: String?
     public var messageSid: String?
-    public var outcome: String?
+    public var outcome: String
     public var dateCreated: String?
     public var dateUpdated: String?
     public var uri: String?

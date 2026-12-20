@@ -1,0 +1,11 @@
+{
+  "end": 0,
+  "first_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Usage/Records/Yearly.json?PageSize=50\u0026Page=0",
+  "next_page_uri": null,
+  "page": 0,
+  "page_size": 50,
+  "previous_page_uri": null,
+  "start": 0,
+  "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Usage/Records/Yearly.json?PageSize=50\u0026Page=0",
+  "usage_records": []
+}

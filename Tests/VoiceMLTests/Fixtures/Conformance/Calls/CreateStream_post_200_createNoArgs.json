@@ -1,0 +1,9 @@
+{
+  "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "call_sid": "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "date_updated": "Thu, 30 Jul 2015 20:00:00 +0000",
+  "name": null,
+  "sid": "MZaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "in-progress",
+  "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Streams/MZaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
+}

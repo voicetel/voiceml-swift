@@ -1,0 +1,17 @@
+{
+  "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "api_version": "2010-04-01",
+  "call_sid_ending_conference": null,
+  "date_created": "Mon, 08 Feb 2021 20:58:45 +0000",
+  "date_updated": "Mon, 08 Feb 2021 20:58:46 +0000",
+  "friendly_name": "MyRoom",
+  "reason_conference_ended": null,
+  "region": "us1",
+  "sid": "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "in-progress",
+  "subresource_uris": {
+    "participants": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Participants.json",
+    "recordings": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Recordings.json"
+  },
+  "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
+}

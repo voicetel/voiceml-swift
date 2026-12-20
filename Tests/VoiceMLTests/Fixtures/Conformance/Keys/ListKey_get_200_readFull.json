@@ -1,0 +1,18 @@
+{
+  "end": 0,
+  "first_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Keys.json?PageSize=50\u0026Page=0",
+  "keys": [
+    {
+      "date_created": "Mon, 13 Jun 2016 22:50:08 +0000",
+      "date_updated": "Mon, 13 Jun 2016 22:50:08 +0000",
+      "friendly_name": "foo",
+      "sid": "SKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "next_page_uri": null,
+  "page": 0,
+  "page_size": 50,
+  "previous_page_uri": null,
+  "start": 0,
+  "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Keys.json?PageSize=50\u0026Page=0"
+}

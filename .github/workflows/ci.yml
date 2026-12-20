@@ -16,3 +16,5 @@ jobs:
         run: swift build -Xswiftc -warnings-as-errors
       - name: Test
         run: swift test
+        env:
+          VOICEML_CONFORMANCE_FIXTURES: ${{ github.workspace }}/Tests/VoiceMLTests/Fixtures/Conformance

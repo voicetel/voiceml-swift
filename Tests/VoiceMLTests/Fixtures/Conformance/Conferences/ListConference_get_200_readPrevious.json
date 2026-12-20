@@ -1,0 +1,63 @@
+{
+  "conferences": [
+    {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "api_version": "2010-04-01",
+      "call_sid_ending_conference": null,
+      "date_created": "Sat, 03 Jan 2015 11:23:45 +0000",
+      "date_updated": "Sat, 03 Jan 2015 11:23:45 +0000",
+      "friendly_name": "friendly_name",
+      "reason_conference_ended": null,
+      "region": "jp1",
+      "sid": "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "in-progress",
+      "subresource_uris": {
+        "participants": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Participants.json",
+        "recordings": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Recordings.json"
+      },
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
+    },
+    {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "api_version": "2010-04-01",
+      "call_sid_ending_conference": null,
+      "date_created": "Fri, 02 Jan 2015 11:23:45 +0000",
+      "date_updated": "Fri, 02 Jan 2015 11:23:45 +0000",
+      "friendly_name": "friendly_name",
+      "reason_conference_ended": null,
+      "region": "unknown",
+      "sid": "CFbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "status": "in-progress",
+      "subresource_uris": {
+        "participants": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/Participants.json",
+        "recordings": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/Recordings.json"
+      },
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.json"
+    },
+    {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "api_version": "2010-04-01",
+      "call_sid_ending_conference": null,
+      "date_created": "Thu, 01 Jan 2015 11:23:45 +0000",
+      "date_updated": "Thu, 01 Jan 2015 11:23:45 +0000",
+      "friendly_name": "friendly_name",
+      "reason_conference_ended": null,
+      "region": "us1",
+      "sid": "CFcccccccccccccccccccccccccccccccc",
+      "status": "in-progress",
+      "subresource_uris": {
+        "participants": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFcccccccccccccccccccccccccccccccc/Participants.json",
+        "recordings": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFcccccccccccccccccccccccccccccccc/Recordings.json"
+      },
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFcccccccccccccccccccccccccccccccc.json"
+    }
+  ],
+  "end": 2,
+  "first_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences.json?Status=in-progress\u0026DateUpdated%3E=2018-11-12\u0026DateUpdated%3C=2018-11-11\u0026DateCreated=2008-01-03\u0026FriendlyName=friendly_name\u0026DateUpdated=2018-11-13\u0026DateCreated%3C=2008-01-01\u0026DateCreated%3E=2008-01-02\u0026PageSize=3\u0026Page=0",
+  "next_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences.json?Status=in-progress\u0026DateUpdated%3E=2018-11-12\u0026DateUpdated%3C=2018-11-11\u0026DateCreated=2008-01-03\u0026FriendlyName=friendly_name\u0026DateUpdated=2018-11-13\u0026DateCreated%3C=2008-01-01\u0026DateCreated%3E=2008-01-02\u0026PageSize=3\u0026Page=1\u0026PageToken=PACFcccccccccccccccccccccccccccccccc",
+  "page": 0,
+  "page_size": 3,
+  "previous_page_uri": null,
+  "start": 0,
+  "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences.json?Status=in-progress\u0026DateUpdated%3E=2018-11-12\u0026DateUpdated%3C=2018-11-11\u0026DateCreated=2008-01-03\u0026FriendlyName=friendly_name\u0026DateUpdated=2018-11-13\u0026DateCreated%3C=2008-01-01\u0026DateCreated%3E=2008-01-02\u0026PageSize=3\u0026Page=0\u0026PageToken=PBCFdddddddddddddddddddddddddddddddd"
+}

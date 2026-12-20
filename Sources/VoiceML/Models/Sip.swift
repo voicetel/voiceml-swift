@@ -1,5 +1,20 @@
 import Foundation
 
+public struct SipDomainTransferCallerId: OpenStringEnum {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let fromTransferee = SipDomainTransferCallerId(rawValue: "from-transferee")
+    public static let fromTransferor = SipDomainTransferCallerId(rawValue: "from-transferor")
+}
+
+public struct SipDomainTransferMode: OpenStringEnum {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let disableAll = SipDomainTransferMode(rawValue: "disable-all")
+    public static let enableAll = SipDomainTransferMode(rawValue: "enable-all")
+    public static let sipOnly = SipDomainTransferMode(rawValue: "sip-only")
+}
+
 /// A SIP ingress domain — Twilio-compatible `SD…` resource.
 public struct SipDomain: Codable, Sendable {
     public var sid: String?
@@ -19,6 +34,8 @@ public struct SipDomain: Codable, Sendable {
     public var secure: Bool?
     public var byocTrunkSid: String?
     public var emergencyCallerSid: String?
+    public var transferCallerId: SipDomainTransferCallerId?
+    public var transferMode: SipDomainTransferMode?
     public var dateCreated: String?
     public var dateUpdated: String?
     public var uri: String?
@@ -179,14 +196,32 @@ public struct SipAuthMapping: Codable, Sendable {
 /// used by the non-Auth mapping endpoints).
 public struct SipAuthMappingList: Codable, Sendable {
     public var contents: [SipAuthMapping]
-    public var page: Int?
-    public var pageSize: Int?
+    public var page: Int
+    public var pageSize: Int
     public var start: Int?
     public var end: Int?
     public var firstPageUri: String?
     public var nextPageUri: String?
     public var previousPageUri: String?
     public var uri: String?
+}
+
+public typealias SipAuthDomainMapping = SipAuthMapping
+public typealias SipAuthDomainMappingList = SipAuthMappingList
+
+public struct SipDomainRecordingMode: OpenStringEnum {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let doNotRecord = SipDomainRecordingMode(rawValue: "do-not-record")
+    public static let recordFromRinging = SipDomainRecordingMode(rawValue: "record-from-ringing")
+    public static let recordFromAnswer = SipDomainRecordingMode(rawValue: "record-from-answer")
+    public static let recordFromRingingDual = SipDomainRecordingMode(rawValue: "record-from-ringing-dual")
+    public static let recordFromAnswerDual = SipDomainRecordingMode(rawValue: "record-from-answer-dual")
+}
+
+public struct SipDomainRecording: Codable, Sendable {
+    public var mode: SipDomainRecordingMode
+    public var trim: TrimMode
 }
 
 // MARK: - Request bodies
@@ -206,13 +241,17 @@ public struct CreateSipDomainRequest: Sendable {
     public var emergencyCallingEnabled: Bool?
     public var byocTrunkSid: String?
     public var emergencyCallerSid: String?
+    public var transferCallerId: SipDomainTransferCallerId?
+    public var transferMode: SipDomainTransferMode?
 
     public init(domainName: String, friendlyName: String? = nil, voiceUrl: String? = nil,
                 voiceMethod: String? = nil, voiceFallbackUrl: String? = nil,
                 voiceFallbackMethod: String? = nil, voiceStatusCallbackUrl: String? = nil,
                 voiceStatusCallbackMethod: String? = nil, sipRegistration: Bool? = nil,
                 secure: Bool? = nil, emergencyCallingEnabled: Bool? = nil,
-                byocTrunkSid: String? = nil, emergencyCallerSid: String? = nil) {
+                byocTrunkSid: String? = nil, emergencyCallerSid: String? = nil,
+                transferCallerId: SipDomainTransferCallerId? = nil,
+                transferMode: SipDomainTransferMode? = nil) {
         self.domainName = domainName
         self.friendlyName = friendlyName
         self.voiceUrl = voiceUrl
@@ -226,6 +265,8 @@ public struct CreateSipDomainRequest: Sendable {
         self.emergencyCallingEnabled = emergencyCallingEnabled
         self.byocTrunkSid = byocTrunkSid
         self.emergencyCallerSid = emergencyCallerSid
+        self.transferCallerId = transferCallerId
+        self.transferMode = transferMode
     }
 
     public func formFields() -> [FormField] {
@@ -242,6 +283,8 @@ public struct CreateSipDomainRequest: Sendable {
         if let v = emergencyCallingEnabled { f.append(FormField("EmergencyCallingEnabled", v)) }
         if let v = byocTrunkSid { f.append(FormField("ByocTrunkSid", v)) }
         if let v = emergencyCallerSid { f.append(FormField("EmergencyCallerSid", v)) }
+        if let v = transferCallerId { f.append(FormField("TransferCallerId", v.rawValue)) }
+        if let v = transferMode { f.append(FormField("TransferMode", v.rawValue)) }
         return f
     }
 }
@@ -260,13 +303,17 @@ public struct UpdateSipDomainRequest: Sendable {
     public var emergencyCallingEnabled: Bool?
     public var byocTrunkSid: String?
     public var emergencyCallerSid: String?
+    public var transferCallerId: SipDomainTransferCallerId?
+    public var transferMode: SipDomainTransferMode?
 
     public init(friendlyName: String? = nil, voiceUrl: String? = nil, voiceMethod: String? = nil,
                 voiceFallbackUrl: String? = nil, voiceFallbackMethod: String? = nil,
                 voiceStatusCallbackUrl: String? = nil, voiceStatusCallbackMethod: String? = nil,
                 sipRegistration: Bool? = nil, secure: Bool? = nil,
                 emergencyCallingEnabled: Bool? = nil, byocTrunkSid: String? = nil,
-                emergencyCallerSid: String? = nil) {
+                emergencyCallerSid: String? = nil,
+                transferCallerId: SipDomainTransferCallerId? = nil,
+                transferMode: SipDomainTransferMode? = nil) {
         self.friendlyName = friendlyName
         self.voiceUrl = voiceUrl
         self.voiceMethod = voiceMethod
@@ -279,6 +326,8 @@ public struct UpdateSipDomainRequest: Sendable {
         self.emergencyCallingEnabled = emergencyCallingEnabled
         self.byocTrunkSid = byocTrunkSid
         self.emergencyCallerSid = emergencyCallerSid
+        self.transferCallerId = transferCallerId
+        self.transferMode = transferMode
     }
 
     public func formFields() -> [FormField] {
@@ -295,6 +344,8 @@ public struct UpdateSipDomainRequest: Sendable {
         if let v = emergencyCallingEnabled { f.append(FormField("EmergencyCallingEnabled", v)) }
         if let v = byocTrunkSid { f.append(FormField("ByocTrunkSid", v)) }
         if let v = emergencyCallerSid { f.append(FormField("EmergencyCallerSid", v)) }
+        if let v = transferCallerId { f.append(FormField("TransferCallerId", v.rawValue)) }
+        if let v = transferMode { f.append(FormField("TransferMode", v.rawValue)) }
         return f
     }
 }
@@ -384,6 +435,23 @@ public struct CreateSipIpAccessControlListMappingRequest: Sendable {
     public var ipAccessControlListSid: String
     public init(ipAccessControlListSid: String) { self.ipAccessControlListSid = ipAccessControlListSid }
     public func formFields() -> [FormField] { [FormField("IpAccessControlListSid", ipAccessControlListSid)] }
+}
+
+public struct UpdateSipDomainRecordingRequest: Sendable {
+    public var mode: SipDomainRecordingMode?
+    public var trim: TrimMode?
+
+    public init(mode: SipDomainRecordingMode? = nil, trim: TrimMode? = nil) {
+        self.mode = mode
+        self.trim = trim
+    }
+
+    func formFields() -> [FormField] {
+        [
+            FormField("Mode", mode?.rawValue),
+            FormField("Trim", trim?.rawValue),
+        ]
+    }
 }
 
 /// Query params for `/SIP` list endpoints that support the `FriendlyName` filter
