@@ -188,6 +188,10 @@ public struct StartRecordingRequest: Sendable {
     public var recordingChannels: RecordingChannelsLayout?
     /// `inbound` / `outbound` records a single track; `both` (default) both.
     public var recordingTrack: RecordingTrack?
+    /// `trim-silence` trims leading and trailing silence from the finished recording
+    /// (the REST default is `do-not-trim`, unlike the `<Record>` verb); any other value
+    /// trims nothing, as live Twilio accepts every spelling.
+    public var trim: String?
     public var playBeep: Bool?
     public var recordingStatusCallback: String?
     public var recordingStatusCallbackMethod: String?
@@ -197,6 +201,7 @@ public struct StartRecordingRequest: Sendable {
         recordingMaxDuration: Int? = nil,
         recordingChannels: RecordingChannelsLayout? = nil,
         recordingTrack: RecordingTrack? = nil,
+        trim: String? = nil,
         playBeep: Bool? = nil,
         recordingStatusCallback: String? = nil,
         recordingStatusCallbackMethod: String? = nil,
@@ -205,6 +210,7 @@ public struct StartRecordingRequest: Sendable {
         self.recordingMaxDuration = recordingMaxDuration
         self.recordingChannels = recordingChannels
         self.recordingTrack = recordingTrack
+        self.trim = trim
         self.playBeep = playBeep
         self.recordingStatusCallback = recordingStatusCallback
         self.recordingStatusCallbackMethod = recordingStatusCallbackMethod
@@ -216,6 +222,7 @@ public struct StartRecordingRequest: Sendable {
             FormField("RecordingMaxDuration", recordingMaxDuration),
             FormField("RecordingChannels", recordingChannels?.rawValue),
             FormField("RecordingTrack", recordingTrack?.rawValue),
+            FormField("Trim", trim),
             FormField("PlayBeep", playBeep),
             FormField("RecordingStatusCallback", recordingStatusCallback),
             FormField("RecordingStatusCallbackMethod", recordingStatusCallbackMethod),

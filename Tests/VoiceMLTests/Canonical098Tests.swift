@@ -419,13 +419,13 @@ final class Canonical098Tests: XCTestCase {
 
     // MARK: - Fixture
 
-    func testVendoredFixtureIsCanonical098() throws {
+    func testVendoredFixtureIsCanonical099() throws {
         let fixture = URL(fileURLWithPath: #filePath, isDirectory: false)
             .deletingLastPathComponent()
             .appendingPathComponent("Fixtures/voiceml-openapi.json")
         let spec = try JSONSerialization.jsonObject(with: Data(contentsOf: fixture)) as! [String: Any]
         let info = spec["info"] as! [String: Any]
-        XCTAssertEqual(info["version"] as? String, "0.9.8")
+        XCTAssertEqual(info["version"] as? String, "0.9.9")
         XCTAssertEqual(info["version"] as? String, voiceMLVersion)
     }
 }

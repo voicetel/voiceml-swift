@@ -304,7 +304,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("recordings.delete") { c in try await c.recordings.delete(Self.recordingSid) }
         reg("recordings.fetchAudio") { c in _ = try await c.recordings.getAudio(recordingSid: Self.recordingSid, requestedChannels: 1) }
         reg("callRecordings.list") { c in _ = try await c.calls.listRecordings(callSid: Self.callSid) }
-        reg("callRecordings.create") { c in _ = try await c.calls.startRecording(callSid: Self.callSid) }
+        reg("callRecordings.create") { c in _ = try await c.calls.startRecording(callSid: Self.callSid, body: .init(trim: "do-not-trim")) }
         reg("callRecordings.fetch") { c in _ = try await c.calls.getRecording(callSid: Self.callSid, recordingSid: Self.recordingSid) }
         reg("callRecordings.update") { c in _ = try await c.calls.updateRecording(callSid: Self.callSid, recordingSid: Self.recordingSid, body: .init(status: .stopped)) }
         reg("callRecordings.delete") { c in try await c.calls.deleteRecording(callSid: Self.callSid, recordingSid: Self.recordingSid) }
