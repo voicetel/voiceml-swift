@@ -178,6 +178,8 @@ public struct CreateIncomingPhoneNumberParams: Sendable {
     public var statusCallback: String?
     /// HTTP method for the status-callback webhook.
     public var statusCallbackMethod: HttpMethod?
+    /// CNAM caller-ID lookup on inbound calls to this number.
+    public var voiceCallerIdLookup: Bool?
 
     public init(
         phoneNumber: String,
@@ -192,7 +194,8 @@ public struct CreateIncomingPhoneNumberParams: Sendable {
         smsApplicationSid: String? = nil,
         voiceApplicationSid: String? = nil,
         statusCallback: String? = nil,
-        statusCallbackMethod: HttpMethod? = nil
+        statusCallbackMethod: HttpMethod? = nil,
+        voiceCallerIdLookup: Bool? = nil
     ) {
         self.phoneNumber = phoneNumber
         self.voiceUrl = voiceUrl
@@ -207,6 +210,7 @@ public struct CreateIncomingPhoneNumberParams: Sendable {
         self.voiceApplicationSid = voiceApplicationSid
         self.statusCallback = statusCallback
         self.statusCallbackMethod = statusCallbackMethod
+        self.voiceCallerIdLookup = voiceCallerIdLookup
     }
 
     func formFields() -> [FormField] {
@@ -224,25 +228,65 @@ public struct CreateIncomingPhoneNumberParams: Sendable {
             FormField("VoiceApplicationSid", voiceApplicationSid),
             FormField("StatusCallback", statusCallback),
             FormField("StatusCallbackMethod", statusCallbackMethod?.rawValue),
+            FormField("VoiceCallerIdLookup", voiceCallerIdLookup),
         ]
     }
 }
 
 /// Body for the typed `POST /IncomingPhoneNumbers/{Local,Mobile,TollFree}.json`
-/// creates — these declare only `PhoneNumber`, `VoiceUrl` and `VoiceMethod`.
+/// creates — the same voice, inbound-SMS and status-callback configuration as the
+/// untyped create.
 public struct CreateTypedIncomingPhoneNumberParams: Sendable {
     public var phoneNumber: String
     public var voiceUrl: String?
     public var voiceMethod: HttpMethod?
+    public var voiceFallbackUrl: String?
+    public var voiceFallbackMethod: HttpMethod?
+    public var smsUrl: String?
+    public var smsMethod: HttpMethod?
+    public var smsFallbackUrl: String?
+    public var smsFallbackMethod: HttpMethod?
+    /// Bind inbound-SMS routing to an Application instead of per-number URLs.
+    public var smsApplicationSid: String?
+    /// Bind voice routing to an Application instead of per-number URLs.
+    public var voiceApplicationSid: String?
+    /// Number-level lifecycle webhook for inbound calls to this DID.
+    public var statusCallback: String?
+    /// HTTP method for the status-callback webhook.
+    public var statusCallbackMethod: HttpMethod?
+    /// CNAM caller-ID lookup on inbound calls to this number.
+    public var voiceCallerIdLookup: Bool?
 
     public init(
         phoneNumber: String,
         voiceUrl: String? = nil,
-        voiceMethod: HttpMethod? = nil
+        voiceMethod: HttpMethod? = nil,
+        voiceFallbackUrl: String? = nil,
+        voiceFallbackMethod: HttpMethod? = nil,
+        smsUrl: String? = nil,
+        smsMethod: HttpMethod? = nil,
+        smsFallbackUrl: String? = nil,
+        smsFallbackMethod: HttpMethod? = nil,
+        smsApplicationSid: String? = nil,
+        voiceApplicationSid: String? = nil,
+        statusCallback: String? = nil,
+        statusCallbackMethod: HttpMethod? = nil,
+        voiceCallerIdLookup: Bool? = nil
     ) {
         self.phoneNumber = phoneNumber
         self.voiceUrl = voiceUrl
         self.voiceMethod = voiceMethod
+        self.voiceFallbackUrl = voiceFallbackUrl
+        self.voiceFallbackMethod = voiceFallbackMethod
+        self.smsUrl = smsUrl
+        self.smsMethod = smsMethod
+        self.smsFallbackUrl = smsFallbackUrl
+        self.smsFallbackMethod = smsFallbackMethod
+        self.smsApplicationSid = smsApplicationSid
+        self.voiceApplicationSid = voiceApplicationSid
+        self.statusCallback = statusCallback
+        self.statusCallbackMethod = statusCallbackMethod
+        self.voiceCallerIdLookup = voiceCallerIdLookup
     }
 
     func formFields() -> [FormField] {
@@ -250,6 +294,17 @@ public struct CreateTypedIncomingPhoneNumberParams: Sendable {
             FormField("PhoneNumber", phoneNumber),
             FormField("VoiceUrl", voiceUrl),
             FormField("VoiceMethod", voiceMethod?.rawValue),
+            FormField("VoiceFallbackUrl", voiceFallbackUrl),
+            FormField("VoiceFallbackMethod", voiceFallbackMethod?.rawValue),
+            FormField("SmsUrl", smsUrl),
+            FormField("SmsMethod", smsMethod?.rawValue),
+            FormField("SmsFallbackUrl", smsFallbackUrl),
+            FormField("SmsFallbackMethod", smsFallbackMethod?.rawValue),
+            FormField("SmsApplicationSid", smsApplicationSid),
+            FormField("VoiceApplicationSid", voiceApplicationSid),
+            FormField("StatusCallback", statusCallback),
+            FormField("StatusCallbackMethod", statusCallbackMethod?.rawValue),
+            FormField("VoiceCallerIdLookup", voiceCallerIdLookup),
         ]
     }
 }
@@ -272,6 +327,8 @@ public struct UpdateIncomingPhoneNumberParams: Sendable {
     public var statusCallback: String?
     /// HTTP method for the status-callback webhook.
     public var statusCallbackMethod: HttpMethod?
+    /// CNAM caller-ID lookup on inbound calls to this number.
+    public var voiceCallerIdLookup: Bool?
 
     public init(
         voiceUrl: String? = nil,
@@ -285,7 +342,8 @@ public struct UpdateIncomingPhoneNumberParams: Sendable {
         smsApplicationSid: String? = nil,
         voiceApplicationSid: String? = nil,
         statusCallback: String? = nil,
-        statusCallbackMethod: HttpMethod? = nil
+        statusCallbackMethod: HttpMethod? = nil,
+        voiceCallerIdLookup: Bool? = nil
     ) {
         self.voiceUrl = voiceUrl
         self.voiceMethod = voiceMethod
@@ -299,6 +357,7 @@ public struct UpdateIncomingPhoneNumberParams: Sendable {
         self.voiceApplicationSid = voiceApplicationSid
         self.statusCallback = statusCallback
         self.statusCallbackMethod = statusCallbackMethod
+        self.voiceCallerIdLookup = voiceCallerIdLookup
     }
 
     func formFields() -> [FormField] {
@@ -315,6 +374,7 @@ public struct UpdateIncomingPhoneNumberParams: Sendable {
             FormField("VoiceApplicationSid", voiceApplicationSid),
             FormField("StatusCallback", statusCallback),
             FormField("StatusCallbackMethod", statusCallbackMethod?.rawValue),
+            FormField("VoiceCallerIdLookup", voiceCallerIdLookup),
         ]
     }
 }

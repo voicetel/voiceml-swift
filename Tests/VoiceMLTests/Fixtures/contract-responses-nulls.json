@@ -1,0 +1,6262 @@
+{
+  "applications.list": {
+    "__status__": 200,
+    "__body__": {
+      "applications": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "message_status_callback": null,
+          "public_application_connect_enabled": null,
+          "sid": null,
+          "sms_fallback_method": null,
+          "sms_fallback_url": null,
+          "sms_method": null,
+          "sms_status_callback": null,
+          "sms_url": null,
+          "status_callback": null,
+          "status_callback_method": null,
+          "uri": null,
+          "voice_caller_id_lookup": null,
+          "voice_fallback_method": null,
+          "voice_fallback_url": null,
+          "voice_method": null,
+          "voice_url": null
+        }
+      ],
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "applications.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "message_status_callback": null,
+      "public_application_connect_enabled": null,
+      "sid": null,
+      "sms_fallback_method": null,
+      "sms_fallback_url": null,
+      "sms_method": null,
+      "sms_status_callback": null,
+      "sms_url": null,
+      "status_callback": null,
+      "status_callback_method": null,
+      "uri": null,
+      "voice_caller_id_lookup": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_url": null
+    }
+  },
+  "applications.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "message_status_callback": null,
+      "public_application_connect_enabled": null,
+      "sid": null,
+      "sms_fallback_method": null,
+      "sms_fallback_url": null,
+      "sms_method": null,
+      "sms_status_callback": null,
+      "sms_url": null,
+      "status_callback": null,
+      "status_callback_method": null,
+      "uri": null,
+      "voice_caller_id_lookup": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_url": null
+    }
+  },
+  "applications.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "message_status_callback": null,
+      "public_application_connect_enabled": null,
+      "sid": null,
+      "sms_fallback_method": null,
+      "sms_fallback_url": null,
+      "sms_method": null,
+      "sms_status_callback": null,
+      "sms_url": null,
+      "status_callback": null,
+      "status_callback_method": null,
+      "uri": null,
+      "voice_caller_id_lookup": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_url": null
+    }
+  },
+  "applications.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "balance.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "balance": null,
+      "currency": null
+    }
+  },
+  "calls.list": {
+    "__status__": 200,
+    "__body__": {
+      "calls": [
+        {
+          "account_sid": null,
+          "annotation": null,
+          "answered_by": null,
+          "api_version": null,
+          "caller_name": null,
+          "date_created": null,
+          "date_updated": null,
+          "direction": null,
+          "duration": null,
+          "end_time": null,
+          "forwarded_from": null,
+          "from": null,
+          "from_formatted": null,
+          "group_sid": null,
+          "parent_call_sid": null,
+          "phone_number_sid": null,
+          "price": null,
+          "price_unit": null,
+          "queue_time": null,
+          "sid": null,
+          "start_time": null,
+          "status": "queued",
+          "stir_verstat": null,
+          "subresource_uris": null,
+          "to": null,
+          "to_formatted": null,
+          "trunk_sid": null,
+          "uri": null
+        }
+      ],
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "calls.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "annotation": null,
+      "answered_by": null,
+      "api_version": null,
+      "caller_name": null,
+      "date_created": null,
+      "date_updated": null,
+      "direction": null,
+      "duration": null,
+      "end_time": null,
+      "forwarded_from": null,
+      "from": null,
+      "from_formatted": null,
+      "group_sid": null,
+      "parent_call_sid": null,
+      "phone_number_sid": null,
+      "price": null,
+      "price_unit": null,
+      "queue_time": null,
+      "sid": null,
+      "start_time": null,
+      "status": "queued",
+      "stir_verstat": null,
+      "subresource_uris": null,
+      "to": null,
+      "to_formatted": null,
+      "trunk_sid": null,
+      "uri": null
+    }
+  },
+  "callEvents.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "events": [
+        {
+          "request": null,
+          "response": null
+        }
+      ],
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "callNotifications.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "notifications": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "call_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "error_code": null,
+          "log": null,
+          "message_date": null,
+          "message_text": null,
+          "more_info": null,
+          "request_method": null,
+          "request_url": null,
+          "sid": null,
+          "uri": null
+        }
+      ],
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "callNotifications.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "call_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "error_code": null,
+      "log": null,
+      "message_date": null,
+      "message_text": null,
+      "more_info": null,
+      "request_method": null,
+      "request_url": null,
+      "sid": null,
+      "uri": null,
+      "request_variables": null,
+      "response_body": null,
+      "response_headers": null
+    }
+  },
+  "payments.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "payments.update": {
+    "__status__": 202,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "callRecordings.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "recordings": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "call_sid": null,
+          "channels": null,
+          "conference_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "duration": null,
+          "encryption_details": null,
+          "error_code": null,
+          "media_url": null,
+          "price": null,
+          "price_unit": null,
+          "sid": null,
+          "source": "OutboundAPI",
+          "start_time": null,
+          "status": "in-progress",
+          "subresource_uris": null,
+          "track": null,
+          "uri": null
+        }
+      ],
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "callRecordings.create": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "call_sid": null,
+      "channels": null,
+      "conference_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "duration": null,
+      "encryption_details": null,
+      "error_code": null,
+      "media_url": null,
+      "price": null,
+      "price_unit": null,
+      "sid": null,
+      "source": "OutboundAPI",
+      "start_time": null,
+      "status": "in-progress",
+      "subresource_uris": null,
+      "track": null,
+      "uri": null
+    }
+  },
+  "callRecordings.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "call_sid": null,
+      "channels": null,
+      "conference_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "duration": null,
+      "encryption_details": null,
+      "error_code": null,
+      "media_url": null,
+      "price": null,
+      "price_unit": null,
+      "sid": null,
+      "source": "OutboundAPI",
+      "start_time": null,
+      "status": "in-progress",
+      "subresource_uris": null,
+      "track": null,
+      "uri": null
+    }
+  },
+  "callRecordings.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "call_sid": null,
+      "channels": null,
+      "conference_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "duration": null,
+      "encryption_details": null,
+      "error_code": null,
+      "media_url": null,
+      "price": null,
+      "price_unit": null,
+      "sid": null,
+      "source": "OutboundAPI",
+      "start_time": null,
+      "status": "in-progress",
+      "subresource_uris": null,
+      "track": null,
+      "uri": null
+    }
+  },
+  "callRecordings.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "siprec.create": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "date_updated": null,
+      "name": null,
+      "sid": null,
+      "status": "in-progress",
+      "uri": null
+    }
+  },
+  "siprec.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "date_updated": null,
+      "name": null,
+      "sid": null,
+      "status": "in-progress",
+      "uri": null
+    }
+  },
+  "streams.create": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "date_updated": null,
+      "name": null,
+      "sid": null,
+      "status": "in-progress",
+      "uri": null
+    }
+  },
+  "streams.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "date_updated": null,
+      "name": null,
+      "sid": null,
+      "status": "in-progress",
+      "uri": null
+    }
+  },
+  "transcriptions.create": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "date_updated": null,
+      "name": null,
+      "sid": null,
+      "status": "in-progress",
+      "uri": null
+    }
+  },
+  "transcriptions.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "date_updated": null,
+      "name": null,
+      "sid": null,
+      "status": "in-progress",
+      "uri": null
+    }
+  },
+  "userDefinedMessageSubscriptions.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "date_created": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "userDefinedMessageSubscriptions.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "userDefinedMessages.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": "x",
+      "call_sid": "x",
+      "date_created": "x",
+      "sid": "x"
+    }
+  },
+  "calls.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "annotation": null,
+      "answered_by": null,
+      "api_version": null,
+      "caller_name": null,
+      "date_created": null,
+      "date_updated": null,
+      "direction": null,
+      "duration": null,
+      "end_time": null,
+      "forwarded_from": null,
+      "from": null,
+      "from_formatted": null,
+      "group_sid": null,
+      "parent_call_sid": null,
+      "phone_number_sid": null,
+      "price": null,
+      "price_unit": null,
+      "queue_time": null,
+      "sid": null,
+      "start_time": null,
+      "status": "queued",
+      "stir_verstat": null,
+      "subresource_uris": null,
+      "to": null,
+      "to_formatted": null,
+      "trunk_sid": null,
+      "uri": null
+    }
+  },
+  "calls.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "annotation": null,
+      "answered_by": null,
+      "api_version": null,
+      "caller_name": null,
+      "date_created": null,
+      "date_updated": null,
+      "direction": null,
+      "duration": null,
+      "end_time": null,
+      "forwarded_from": null,
+      "from": null,
+      "from_formatted": null,
+      "group_sid": null,
+      "parent_call_sid": null,
+      "phone_number_sid": null,
+      "price": null,
+      "price_unit": null,
+      "queue_time": null,
+      "sid": null,
+      "start_time": null,
+      "status": "queued",
+      "stir_verstat": null,
+      "subresource_uris": null,
+      "to": null,
+      "to_formatted": null,
+      "trunk_sid": null,
+      "uri": null
+    }
+  },
+  "calls.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conferences.list": {
+    "__status__": 200,
+    "__body__": {
+      "conferences": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "call_sid_ending_conference": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "member_count": 1,
+          "reason_conference_ended": null,
+          "region": null,
+          "sid": null,
+          "status": "init",
+          "subresource_uris": null,
+          "uri": null
+        }
+      ],
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "participants.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "participants": [
+        {
+          "account_sid": null,
+          "call_sid": null,
+          "call_sid_to_coach": null,
+          "coaching": null,
+          "conference_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "end_conference_on_exit": null,
+          "hold": null,
+          "label": null,
+          "muted": null,
+          "queue_time": null,
+          "start_conference_on_enter": null,
+          "status": "queued",
+          "uri": null
+        }
+      ],
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "participants.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "call_sid_to_coach": null,
+      "coaching": null,
+      "conference_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "end_conference_on_exit": null,
+      "hold": null,
+      "label": null,
+      "muted": null,
+      "queue_time": null,
+      "start_conference_on_enter": null,
+      "status": "queued",
+      "uri": null
+    }
+  },
+  "participants.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "call_sid_to_coach": null,
+      "coaching": null,
+      "conference_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "end_conference_on_exit": null,
+      "hold": null,
+      "label": null,
+      "muted": null,
+      "queue_time": null,
+      "start_conference_on_enter": null,
+      "status": "queued",
+      "uri": null
+    }
+  },
+  "participants.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "call_sid_to_coach": null,
+      "coaching": null,
+      "conference_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "end_conference_on_exit": null,
+      "hold": null,
+      "label": null,
+      "muted": null,
+      "queue_time": null,
+      "start_conference_on_enter": null,
+      "status": "queued",
+      "uri": null
+    }
+  },
+  "participants.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conferenceRecordings.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "recordings": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "call_sid": null,
+          "channels": null,
+          "conference_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "duration": null,
+          "encryption_details": null,
+          "error_code": null,
+          "media_url": null,
+          "price": null,
+          "price_unit": null,
+          "sid": null,
+          "source": "OutboundAPI",
+          "start_time": null,
+          "status": "in-progress",
+          "subresource_uris": null,
+          "track": null,
+          "uri": null
+        }
+      ],
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "conferenceRecordings.create": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "call_sid": null,
+      "channels": null,
+      "conference_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "duration": null,
+      "encryption_details": null,
+      "error_code": null,
+      "media_url": null,
+      "price": null,
+      "price_unit": null,
+      "sid": null,
+      "source": "OutboundAPI",
+      "start_time": null,
+      "status": "in-progress",
+      "subresource_uris": null,
+      "track": null,
+      "uri": null
+    }
+  },
+  "conferenceRecordings.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "call_sid": null,
+      "channels": null,
+      "conference_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "duration": null,
+      "encryption_details": null,
+      "error_code": null,
+      "media_url": null,
+      "price": null,
+      "price_unit": null,
+      "sid": null,
+      "source": "OutboundAPI",
+      "start_time": null,
+      "status": "in-progress",
+      "subresource_uris": null,
+      "track": null,
+      "uri": null
+    }
+  },
+  "conferenceRecordings.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "call_sid": null,
+      "channels": null,
+      "conference_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "duration": null,
+      "encryption_details": null,
+      "error_code": null,
+      "media_url": null,
+      "price": null,
+      "price_unit": null,
+      "sid": null,
+      "source": "OutboundAPI",
+      "start_time": null,
+      "status": "in-progress",
+      "subresource_uris": null,
+      "track": null,
+      "uri": null
+    }
+  },
+  "conferenceRecordings.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conferences.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "call_sid_ending_conference": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "member_count": 1,
+      "reason_conference_ended": null,
+      "region": null,
+      "sid": null,
+      "status": "init",
+      "subresource_uris": null,
+      "uri": null
+    }
+  },
+  "conferences.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "call_sid_ending_conference": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "member_count": 1,
+      "reason_conference_ended": null,
+      "region": null,
+      "sid": null,
+      "status": "init",
+      "subresource_uris": null,
+      "uri": null
+    }
+  },
+  "exports.list": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "exports": [
+        {
+          "date": "x",
+          "size": 1,
+          "uri": "x"
+        }
+      ],
+      "uri": "x"
+    }
+  },
+  "exports.download": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "incomingPhoneNumbers.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "incoming_phone_numbers": [
+        {
+          "account_sid": null,
+          "address_requirements": "none",
+          "address_sid": null,
+          "api_version": null,
+          "beta": null,
+          "bundle_sid": null,
+          "capabilities": null,
+          "date_created": null,
+          "date_updated": null,
+          "emergency_address_sid": null,
+          "emergency_address_status": "registered",
+          "emergency_status": "Active",
+          "friendly_name": null,
+          "identity_sid": null,
+          "origin": null,
+          "phone_number": null,
+          "sid": null,
+          "sms_application_sid": null,
+          "sms_fallback_method": null,
+          "sms_fallback_url": null,
+          "sms_method": null,
+          "sms_url": null,
+          "status": null,
+          "status_callback": null,
+          "status_callback_method": null,
+          "subresource_uris": null,
+          "trunk_sid": null,
+          "type": null,
+          "uri": null,
+          "voice_application_sid": null,
+          "voice_caller_id_lookup": null,
+          "voice_fallback_method": null,
+          "voice_fallback_url": null,
+          "voice_method": null,
+          "voice_receive_mode": "voice",
+          "voice_url": null
+        }
+      ],
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "incomingPhoneNumbers.create": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "address_requirements": "none",
+      "address_sid": null,
+      "api_version": null,
+      "beta": null,
+      "bundle_sid": null,
+      "capabilities": null,
+      "date_created": null,
+      "date_updated": null,
+      "emergency_address_sid": null,
+      "emergency_address_status": "registered",
+      "emergency_status": "Active",
+      "friendly_name": null,
+      "identity_sid": null,
+      "origin": null,
+      "phone_number": null,
+      "sid": null,
+      "sms_application_sid": null,
+      "sms_fallback_method": null,
+      "sms_fallback_url": null,
+      "sms_method": null,
+      "sms_url": null,
+      "status": null,
+      "status_callback": null,
+      "status_callback_method": null,
+      "subresource_uris": null,
+      "trunk_sid": null,
+      "type": null,
+      "uri": null,
+      "voice_application_sid": null,
+      "voice_caller_id_lookup": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_receive_mode": "voice",
+      "voice_url": null
+    }
+  },
+  "incomingPhoneNumbers.listLocal": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "incoming_phone_numbers": [
+        {
+          "account_sid": null,
+          "address_requirements": "none",
+          "address_sid": null,
+          "api_version": null,
+          "beta": null,
+          "bundle_sid": null,
+          "capabilities": null,
+          "date_created": null,
+          "date_updated": null,
+          "emergency_address_sid": null,
+          "emergency_address_status": "registered",
+          "emergency_status": "Active",
+          "friendly_name": null,
+          "identity_sid": null,
+          "origin": null,
+          "phone_number": null,
+          "sid": null,
+          "sms_application_sid": null,
+          "sms_fallback_method": null,
+          "sms_fallback_url": null,
+          "sms_method": null,
+          "sms_url": null,
+          "status": null,
+          "status_callback": null,
+          "status_callback_method": null,
+          "subresource_uris": null,
+          "trunk_sid": null,
+          "type": null,
+          "uri": null,
+          "voice_application_sid": null,
+          "voice_caller_id_lookup": null,
+          "voice_fallback_method": null,
+          "voice_fallback_url": null,
+          "voice_method": null,
+          "voice_receive_mode": "voice",
+          "voice_url": null
+        }
+      ],
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "incomingPhoneNumbers.createLocal": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "address_requirements": "none",
+      "address_sid": null,
+      "api_version": null,
+      "beta": null,
+      "bundle_sid": null,
+      "capabilities": null,
+      "date_created": null,
+      "date_updated": null,
+      "emergency_address_sid": null,
+      "emergency_address_status": "registered",
+      "emergency_status": "Active",
+      "friendly_name": null,
+      "identity_sid": null,
+      "origin": null,
+      "phone_number": null,
+      "sid": null,
+      "sms_application_sid": null,
+      "sms_fallback_method": null,
+      "sms_fallback_url": null,
+      "sms_method": null,
+      "sms_url": null,
+      "status": null,
+      "status_callback": null,
+      "status_callback_method": null,
+      "subresource_uris": null,
+      "trunk_sid": null,
+      "type": null,
+      "uri": null,
+      "voice_application_sid": null,
+      "voice_caller_id_lookup": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_receive_mode": "voice",
+      "voice_url": null
+    }
+  },
+  "incomingPhoneNumbers.listMobile": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "incoming_phone_numbers": [
+        {
+          "account_sid": null,
+          "address_requirements": "none",
+          "address_sid": null,
+          "api_version": null,
+          "beta": null,
+          "bundle_sid": null,
+          "capabilities": null,
+          "date_created": null,
+          "date_updated": null,
+          "emergency_address_sid": null,
+          "emergency_address_status": "registered",
+          "emergency_status": "Active",
+          "friendly_name": null,
+          "identity_sid": null,
+          "origin": null,
+          "phone_number": null,
+          "sid": null,
+          "sms_application_sid": null,
+          "sms_fallback_method": null,
+          "sms_fallback_url": null,
+          "sms_method": null,
+          "sms_url": null,
+          "status": null,
+          "status_callback": null,
+          "status_callback_method": null,
+          "subresource_uris": null,
+          "trunk_sid": null,
+          "type": null,
+          "uri": null,
+          "voice_application_sid": null,
+          "voice_caller_id_lookup": null,
+          "voice_fallback_method": null,
+          "voice_fallback_url": null,
+          "voice_method": null,
+          "voice_receive_mode": "voice",
+          "voice_url": null
+        }
+      ],
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "incomingPhoneNumbers.createMobile": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "address_requirements": "none",
+      "address_sid": null,
+      "api_version": null,
+      "beta": null,
+      "bundle_sid": null,
+      "capabilities": null,
+      "date_created": null,
+      "date_updated": null,
+      "emergency_address_sid": null,
+      "emergency_address_status": "registered",
+      "emergency_status": "Active",
+      "friendly_name": null,
+      "identity_sid": null,
+      "origin": null,
+      "phone_number": null,
+      "sid": null,
+      "sms_application_sid": null,
+      "sms_fallback_method": null,
+      "sms_fallback_url": null,
+      "sms_method": null,
+      "sms_url": null,
+      "status": null,
+      "status_callback": null,
+      "status_callback_method": null,
+      "subresource_uris": null,
+      "trunk_sid": null,
+      "type": null,
+      "uri": null,
+      "voice_application_sid": null,
+      "voice_caller_id_lookup": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_receive_mode": "voice",
+      "voice_url": null
+    }
+  },
+  "incomingPhoneNumbers.listTollFree": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "incoming_phone_numbers": [
+        {
+          "account_sid": null,
+          "address_requirements": "none",
+          "address_sid": null,
+          "api_version": null,
+          "beta": null,
+          "bundle_sid": null,
+          "capabilities": null,
+          "date_created": null,
+          "date_updated": null,
+          "emergency_address_sid": null,
+          "emergency_address_status": "registered",
+          "emergency_status": "Active",
+          "friendly_name": null,
+          "identity_sid": null,
+          "origin": null,
+          "phone_number": null,
+          "sid": null,
+          "sms_application_sid": null,
+          "sms_fallback_method": null,
+          "sms_fallback_url": null,
+          "sms_method": null,
+          "sms_url": null,
+          "status": null,
+          "status_callback": null,
+          "status_callback_method": null,
+          "subresource_uris": null,
+          "trunk_sid": null,
+          "type": null,
+          "uri": null,
+          "voice_application_sid": null,
+          "voice_caller_id_lookup": null,
+          "voice_fallback_method": null,
+          "voice_fallback_url": null,
+          "voice_method": null,
+          "voice_receive_mode": "voice",
+          "voice_url": null
+        }
+      ],
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "incomingPhoneNumbers.createTollFree": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "address_requirements": "none",
+      "address_sid": null,
+      "api_version": null,
+      "beta": null,
+      "bundle_sid": null,
+      "capabilities": null,
+      "date_created": null,
+      "date_updated": null,
+      "emergency_address_sid": null,
+      "emergency_address_status": "registered",
+      "emergency_status": "Active",
+      "friendly_name": null,
+      "identity_sid": null,
+      "origin": null,
+      "phone_number": null,
+      "sid": null,
+      "sms_application_sid": null,
+      "sms_fallback_method": null,
+      "sms_fallback_url": null,
+      "sms_method": null,
+      "sms_url": null,
+      "status": null,
+      "status_callback": null,
+      "status_callback_method": null,
+      "subresource_uris": null,
+      "trunk_sid": null,
+      "type": null,
+      "uri": null,
+      "voice_application_sid": null,
+      "voice_caller_id_lookup": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_receive_mode": "voice",
+      "voice_url": null
+    }
+  },
+  "incomingPhoneNumbers.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "address_requirements": "none",
+      "address_sid": null,
+      "api_version": null,
+      "beta": null,
+      "bundle_sid": null,
+      "capabilities": null,
+      "date_created": null,
+      "date_updated": null,
+      "emergency_address_sid": null,
+      "emergency_address_status": "registered",
+      "emergency_status": "Active",
+      "friendly_name": null,
+      "identity_sid": null,
+      "origin": null,
+      "phone_number": null,
+      "sid": null,
+      "sms_application_sid": null,
+      "sms_fallback_method": null,
+      "sms_fallback_url": null,
+      "sms_method": null,
+      "sms_url": null,
+      "status": null,
+      "status_callback": null,
+      "status_callback_method": null,
+      "subresource_uris": null,
+      "trunk_sid": null,
+      "type": null,
+      "uri": null,
+      "voice_application_sid": null,
+      "voice_caller_id_lookup": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_receive_mode": "voice",
+      "voice_url": null
+    }
+  },
+  "incomingPhoneNumbers.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "address_requirements": "none",
+      "address_sid": null,
+      "api_version": null,
+      "beta": null,
+      "bundle_sid": null,
+      "capabilities": null,
+      "date_created": null,
+      "date_updated": null,
+      "emergency_address_sid": null,
+      "emergency_address_status": "registered",
+      "emergency_status": "Active",
+      "friendly_name": null,
+      "identity_sid": null,
+      "origin": null,
+      "phone_number": null,
+      "sid": null,
+      "sms_application_sid": null,
+      "sms_fallback_method": null,
+      "sms_fallback_url": null,
+      "sms_method": null,
+      "sms_url": null,
+      "status": null,
+      "status_callback": null,
+      "status_callback_method": null,
+      "subresource_uris": null,
+      "trunk_sid": null,
+      "type": null,
+      "uri": null,
+      "voice_application_sid": null,
+      "voice_caller_id_lookup": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_receive_mode": "voice",
+      "voice_url": null
+    }
+  },
+  "incomingPhoneNumbers.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "keys.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "keys": [
+        {
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "sid": null
+        }
+      ],
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "keys.create": {
+    "__status__": 201,
+    "__body__": {
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "secret": null
+    }
+  },
+  "keys.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null
+    }
+  },
+  "keys.update": {
+    "__status__": 200,
+    "__body__": {
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null
+    }
+  },
+  "keys.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "messages.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "messages": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "body": null,
+          "date_created": null,
+          "date_sent": null,
+          "date_updated": null,
+          "direction": "outbound-api",
+          "error_code": null,
+          "error_message": null,
+          "from": null,
+          "messaging_service_sid": null,
+          "num_media": null,
+          "num_segments": null,
+          "price": null,
+          "price_unit": null,
+          "sid": null,
+          "status": "queued",
+          "subresource_uris": null,
+          "to": null,
+          "uri": null
+        }
+      ],
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "messages.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "body": null,
+      "date_created": null,
+      "date_sent": null,
+      "date_updated": null,
+      "direction": "outbound-api",
+      "error_code": null,
+      "error_message": null,
+      "from": null,
+      "messaging_service_sid": null,
+      "num_media": null,
+      "num_segments": null,
+      "price": null,
+      "price_unit": null,
+      "sid": null,
+      "status": "queued",
+      "subresource_uris": null,
+      "to": null,
+      "uri": null
+    }
+  },
+  "messages.feedback.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "message_sid": null,
+      "outcome": "confirmed",
+      "uri": null
+    }
+  },
+  "media.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "media_list": [
+        {
+          "account_sid": null,
+          "content_type": null,
+          "date_created": null,
+          "date_updated": null,
+          "parent_sid": null,
+          "sid": null,
+          "uri": null
+        }
+      ],
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "media.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "content_type": null,
+      "date_created": null,
+      "date_updated": null,
+      "parent_sid": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "media.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "messages.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "body": null,
+      "date_created": null,
+      "date_sent": null,
+      "date_updated": null,
+      "direction": "outbound-api",
+      "error_code": null,
+      "error_message": null,
+      "from": null,
+      "messaging_service_sid": null,
+      "num_media": null,
+      "num_segments": null,
+      "price": null,
+      "price_unit": null,
+      "sid": null,
+      "status": "queued",
+      "subresource_uris": null,
+      "to": null,
+      "uri": null
+    }
+  },
+  "messages.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "body": null,
+      "date_created": null,
+      "date_sent": null,
+      "date_updated": null,
+      "direction": "outbound-api",
+      "error_code": null,
+      "error_message": null,
+      "from": null,
+      "messaging_service_sid": null,
+      "num_media": null,
+      "num_segments": null,
+      "price": null,
+      "price_unit": null,
+      "sid": null,
+      "status": "queued",
+      "subresource_uris": null,
+      "to": null,
+      "uri": null
+    }
+  },
+  "messages.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "notifications.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "notifications": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "call_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "error_code": null,
+          "log": null,
+          "message_date": null,
+          "message_text": null,
+          "more_info": null,
+          "request_method": null,
+          "request_url": null,
+          "sid": null,
+          "uri": null
+        }
+      ],
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "notifications.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "call_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "error_code": null,
+      "log": null,
+      "message_date": null,
+      "message_text": null,
+      "more_info": null,
+      "request_method": null,
+      "request_url": null,
+      "sid": null,
+      "uri": null,
+      "request_variables": null,
+      "response_body": null,
+      "response_headers": null
+    }
+  },
+  "outgoing_caller_ids.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "outgoing_caller_ids": [
+        {
+          "account_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "phone_number": null,
+          "sid": null,
+          "uri": null
+        }
+      ],
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "outgoing_caller_ids.create": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "call_sid": null,
+      "friendly_name": null,
+      "phone_number": null,
+      "validation_code": null
+    }
+  },
+  "outgoing_caller_ids.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "phone_number": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "outgoing_caller_ids.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "phone_number": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "outgoing_caller_ids.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "queues.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "queues": [
+        {
+          "account_sid": null,
+          "average_wait_time": 1,
+          "current_size": 1,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "max_size": 0,
+          "sid": null,
+          "uri": null
+        }
+      ],
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "queues.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "average_wait_time": 1,
+      "current_size": 1,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "max_size": 0,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "queueMembers.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "queue_members": [
+        {
+          "call_sid": null,
+          "date_enqueued": null,
+          "position": 1,
+          "queue_sid": null,
+          "uri": null,
+          "wait_time": 1
+        }
+      ],
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "queueMembers.fetchFront": {
+    "__status__": 200,
+    "__body__": {
+      "call_sid": null,
+      "date_enqueued": null,
+      "position": 1,
+      "queue_sid": null,
+      "uri": null,
+      "wait_time": 1
+    }
+  },
+  "queueMembers.dequeueFront": {
+    "__status__": 200,
+    "__body__": {
+      "call_sid": null,
+      "date_enqueued": null,
+      "position": 1,
+      "queue_sid": null,
+      "uri": null,
+      "wait_time": 1
+    }
+  },
+  "queueMembers.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "call_sid": null,
+      "date_enqueued": null,
+      "position": 1,
+      "queue_sid": null,
+      "uri": null,
+      "wait_time": 1
+    }
+  },
+  "queueMembers.dequeue": {
+    "__status__": 200,
+    "__body__": {
+      "call_sid": null,
+      "date_enqueued": null,
+      "position": 1,
+      "queue_sid": null,
+      "uri": null,
+      "wait_time": 1
+    }
+  },
+  "queues.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "average_wait_time": 1,
+      "current_size": 1,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "max_size": 0,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "queues.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "average_wait_time": 1,
+      "current_size": 1,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "max_size": 0,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "queues.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "recordings.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "recordings": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "call_sid": null,
+          "channels": null,
+          "conference_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "duration": null,
+          "encryption_details": null,
+          "error_code": null,
+          "media_url": null,
+          "price": null,
+          "price_unit": null,
+          "sid": null,
+          "source": "OutboundAPI",
+          "start_time": null,
+          "status": "in-progress",
+          "subresource_uris": null,
+          "track": null,
+          "uri": null
+        }
+      ],
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "recording.transcriptions.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "transcriptions": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "date_created": null,
+          "date_updated": null,
+          "duration": null,
+          "price": null,
+          "price_unit": null,
+          "recording_sid": null,
+          "sid": null,
+          "status": "in-progress",
+          "transcription_text": null,
+          "type": null,
+          "uri": null
+        }
+      ],
+      "uri": "x"
+    }
+  },
+  "recording.transcription.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "date_created": null,
+      "date_updated": null,
+      "duration": null,
+      "price": null,
+      "price_unit": null,
+      "recording_sid": null,
+      "sid": null,
+      "status": "in-progress",
+      "transcription_text": null,
+      "type": null,
+      "uri": null
+    }
+  },
+  "recording.transcription.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "recordings.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "call_sid": null,
+      "channels": null,
+      "conference_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "duration": null,
+      "encryption_details": null,
+      "error_code": null,
+      "media_url": null,
+      "price": null,
+      "price_unit": null,
+      "sid": null,
+      "source": "OutboundAPI",
+      "start_time": null,
+      "status": "in-progress",
+      "subresource_uris": null,
+      "track": null,
+      "uri": null
+    }
+  },
+  "recordings.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "recordings.fetchAudio": {
+    "__status__": 200,
+    "__body__": null,
+    "__raw__": true
+  },
+  "accounts.rotateKey": {
+    "__status__": 200,
+    "__body__": {
+      "allow_cidr": [
+        "x"
+      ],
+      "api_key": "x",
+      "aws_access_key_id": "x",
+      "aws_bucket": "x",
+      "aws_kms_key_id": "x",
+      "aws_prefix": "x",
+      "aws_region": "x",
+      "aws_secret_access_key_set": true,
+      "created_at": "x",
+      "disabled": true,
+      "name": "x",
+      "pay_enabled": true,
+      "phone_regions": [
+        "x"
+      ],
+      "sid": "x",
+      "sip_username": "x",
+      "sms_allowed_providers": [
+        "x"
+      ],
+      "sms_provider": "x",
+      "stripe_secret_key_set": true,
+      "stt_allowed_providers": [
+        "x"
+      ],
+      "stt_fs_vendor": "x",
+      "stt_http_token_set": true,
+      "stt_http_url": "x",
+      "stt_provider": "x",
+      "tts_default_language": "x",
+      "tts_default_voice": "x",
+      "tts_engine_name": "x",
+      "tts_http_token_set": true,
+      "tts_http_url": "x",
+      "updated_at": "x",
+      "voice_fallback_method": "x",
+      "voice_fallback_url": "x",
+      "voice_method": "x",
+      "voice_url": "x"
+    }
+  },
+  "sip_credential_lists.list": {
+    "__status__": 200,
+    "__body__": {
+      "credential_lists": [
+        {
+          "account_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "sid": null,
+          "subresource_uris": null,
+          "uri": null
+        }
+      ],
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "sip_credential_lists.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "subresource_uris": null,
+      "uri": null
+    }
+  },
+  "sip_credentials.list": {
+    "__status__": 200,
+    "__body__": {
+      "credentials": [
+        {
+          "account_sid": null,
+          "credential_list_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "sid": null,
+          "uri": null,
+          "username": null
+        }
+      ],
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "sip_credentials.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "credential_list_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "sid": null,
+      "uri": null,
+      "username": null
+    }
+  },
+  "sip_credentials.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "credential_list_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "sid": null,
+      "uri": null,
+      "username": null
+    }
+  },
+  "sip_credentials.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "credential_list_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "sid": null,
+      "uri": null,
+      "username": null
+    }
+  },
+  "sip_credentials.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "sip_credential_lists.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "subresource_uris": null,
+      "uri": null
+    }
+  },
+  "sip_credential_lists.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "subresource_uris": null,
+      "uri": null
+    }
+  },
+  "sip_credential_lists.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "sip_domains.list": {
+    "__status__": 200,
+    "__body__": {
+      "domains": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "auth_type": null,
+          "byoc_trunk_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "domain_name": null,
+          "emergency_caller_sid": null,
+          "emergency_calling_enabled": null,
+          "friendly_name": null,
+          "secure": null,
+          "sid": null,
+          "sip_registration": null,
+          "subresource_uris": null,
+          "transfer_caller_id": null,
+          "transfer_mode": null,
+          "uri": null,
+          "voice_fallback_method": null,
+          "voice_fallback_url": null,
+          "voice_method": null,
+          "voice_status_callback_method": null,
+          "voice_status_callback_url": null,
+          "voice_url": null
+        }
+      ],
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "sip_domains.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "auth_type": null,
+      "byoc_trunk_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "domain_name": null,
+      "emergency_caller_sid": null,
+      "emergency_calling_enabled": null,
+      "friendly_name": null,
+      "secure": null,
+      "sid": null,
+      "sip_registration": null,
+      "subresource_uris": null,
+      "transfer_caller_id": null,
+      "transfer_mode": null,
+      "uri": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_status_callback_method": null,
+      "voice_status_callback_url": null,
+      "voice_url": null
+    }
+  },
+  "sip_domain_auth_calls_credential_list_mappings.list": {
+    "__status__": 200,
+    "__body__": {
+      "contents": [
+        {
+          "account_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "sid": null
+        }
+      ],
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "sip_domain_auth_calls_credential_list_mappings.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null
+    }
+  },
+  "sip_domain_auth_calls_credential_list_mappings.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null
+    }
+  },
+  "sip_domain_auth_calls_credential_list_mappings.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "sip_domain_auth_calls_ip_access_control_list_mappings.list": {
+    "__status__": 200,
+    "__body__": {
+      "contents": [
+        {
+          "account_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "sid": null
+        }
+      ],
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "sip_domain_auth_calls_ip_access_control_list_mappings.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null
+    }
+  },
+  "sip_domain_auth_calls_ip_access_control_list_mappings.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null
+    }
+  },
+  "sip_domain_auth_calls_ip_access_control_list_mappings.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "sip_domain_auth_registrations_credential_list_mappings.list": {
+    "__status__": 200,
+    "__body__": {
+      "contents": [
+        {
+          "account_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "sid": null
+        }
+      ],
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "sip_domain_auth_registrations_credential_list_mappings.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null
+    }
+  },
+  "sip_domain_auth_registrations_credential_list_mappings.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null
+    }
+  },
+  "sip_domain_auth_registrations_credential_list_mappings.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "sip_domain_credential_list_mappings.list": {
+    "__status__": 200,
+    "__body__": {
+      "credential_list_mappings": [
+        {
+          "account_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "domain_sid": null,
+          "friendly_name": null,
+          "sid": null,
+          "uri": null
+        }
+      ],
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "sip_domain_credential_list_mappings.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "domain_sid": null,
+      "friendly_name": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "sip_domain_credential_list_mappings.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "domain_sid": null,
+      "friendly_name": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "sip_domain_credential_list_mappings.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "sip_domain_ip_access_control_list_mappings.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "ip_access_control_list_mappings": [
+        {
+          "account_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "domain_sid": null,
+          "friendly_name": null,
+          "sid": null,
+          "uri": null
+        }
+      ],
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "sip_domain_ip_access_control_list_mappings.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "domain_sid": null,
+      "friendly_name": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "sip_domain_ip_access_control_list_mappings.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "domain_sid": null,
+      "friendly_name": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "sip_domain_ip_access_control_list_mappings.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "sip_domain_recording.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "mode": "do-not-record",
+      "trim": "trim-silence"
+    }
+  },
+  "sip_domain_recording.update": {
+    "__status__": 200,
+    "__body__": {
+      "mode": "do-not-record",
+      "trim": "trim-silence"
+    }
+  },
+  "sip_domains.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "auth_type": null,
+      "byoc_trunk_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "domain_name": null,
+      "emergency_caller_sid": null,
+      "emergency_calling_enabled": null,
+      "friendly_name": null,
+      "secure": null,
+      "sid": null,
+      "sip_registration": null,
+      "subresource_uris": null,
+      "transfer_caller_id": null,
+      "transfer_mode": null,
+      "uri": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_status_callback_method": null,
+      "voice_status_callback_url": null,
+      "voice_url": null
+    }
+  },
+  "sip_domains.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "auth_type": null,
+      "byoc_trunk_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "domain_name": null,
+      "emergency_caller_sid": null,
+      "emergency_calling_enabled": null,
+      "friendly_name": null,
+      "secure": null,
+      "sid": null,
+      "sip_registration": null,
+      "subresource_uris": null,
+      "transfer_caller_id": null,
+      "transfer_mode": null,
+      "uri": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_status_callback_method": null,
+      "voice_status_callback_url": null,
+      "voice_url": null
+    }
+  },
+  "sip_domains.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "sip_ip_access_control_lists.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "ip_access_control_lists": [
+        {
+          "account_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "sid": null,
+          "subresource_uris": null,
+          "uri": null
+        }
+      ],
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "sip_ip_access_control_lists.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "subresource_uris": null,
+      "uri": null
+    }
+  },
+  "sip_ip_addresses.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "ip_addresses": [
+        {
+          "account_sid": null,
+          "cidr_prefix_length": 1,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "ip_access_control_list_sid": null,
+          "ip_address": null,
+          "sid": null,
+          "uri": null
+        }
+      ],
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "sip_ip_addresses.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "cidr_prefix_length": 1,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "ip_access_control_list_sid": null,
+      "ip_address": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "sip_ip_addresses.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "cidr_prefix_length": 1,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "ip_access_control_list_sid": null,
+      "ip_address": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "sip_ip_addresses.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "cidr_prefix_length": 1,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "ip_access_control_list_sid": null,
+      "ip_address": null,
+      "sid": null,
+      "uri": null
+    }
+  },
+  "sip_ip_addresses.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "sip_ip_access_control_lists.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "subresource_uris": null,
+      "uri": null
+    }
+  },
+  "sip_ip_access_control_lists.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "subresource_uris": null,
+      "uri": null
+    }
+  },
+  "sip_ip_access_control_lists.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "sip_registrations.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "registrations": [
+        {
+          "active_call": null,
+          "aor": "x",
+          "caller_id": null,
+          "contacts": [
+            {
+              "contact": "x",
+              "expires_at": null,
+              "received": null,
+              "registered": true,
+              "socket": null,
+              "user_agent": null
+            }
+          ],
+          "domain": "x",
+          "domain_sid": "x",
+          "last_registered": null,
+          "status": "registered",
+          "user_agent": null,
+          "username": "x"
+        }
+      ],
+      "start": 1,
+      "uri": "x"
+    }
+  },
+  "transcriptions.listAccount": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "transcriptions": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "date_created": null,
+          "date_updated": null,
+          "duration": null,
+          "price": null,
+          "price_unit": null,
+          "recording_sid": null,
+          "sid": null,
+          "status": "in-progress",
+          "transcription_text": null,
+          "type": null,
+          "uri": null
+        }
+      ],
+      "uri": "x"
+    }
+  },
+  "transcription.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "api_version": null,
+      "date_created": null,
+      "date_updated": null,
+      "duration": null,
+      "price": null,
+      "price_unit": null,
+      "recording_sid": null,
+      "sid": null,
+      "status": "in-progress",
+      "transcription_text": null,
+      "type": null,
+      "uri": null
+    }
+  },
+  "transcription.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "usageRecords.list": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x",
+      "usage_records": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "as_of": null,
+          "category": null,
+          "count": null,
+          "count_unit": null,
+          "description": null,
+          "end_date": null,
+          "price": null,
+          "price_unit": null,
+          "start_date": null,
+          "subresource_uris": null,
+          "uri": null,
+          "usage": null,
+          "usage_unit": null
+        }
+      ]
+    }
+  },
+  "usageRecords.listAllTime": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x",
+      "usage_records": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "as_of": null,
+          "category": null,
+          "count": null,
+          "count_unit": null,
+          "description": null,
+          "end_date": null,
+          "price": null,
+          "price_unit": null,
+          "start_date": null,
+          "subresource_uris": null,
+          "uri": null,
+          "usage": null,
+          "usage_unit": null
+        }
+      ]
+    }
+  },
+  "usageRecords.listDaily": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x",
+      "usage_records": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "as_of": null,
+          "category": null,
+          "count": null,
+          "count_unit": null,
+          "description": null,
+          "end_date": null,
+          "price": null,
+          "price_unit": null,
+          "start_date": null,
+          "subresource_uris": null,
+          "uri": null,
+          "usage": null,
+          "usage_unit": null
+        }
+      ]
+    }
+  },
+  "usageRecords.listLastMonth": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x",
+      "usage_records": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "as_of": null,
+          "category": null,
+          "count": null,
+          "count_unit": null,
+          "description": null,
+          "end_date": null,
+          "price": null,
+          "price_unit": null,
+          "start_date": null,
+          "subresource_uris": null,
+          "uri": null,
+          "usage": null,
+          "usage_unit": null
+        }
+      ]
+    }
+  },
+  "usageRecords.listMonthly": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x",
+      "usage_records": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "as_of": null,
+          "category": null,
+          "count": null,
+          "count_unit": null,
+          "description": null,
+          "end_date": null,
+          "price": null,
+          "price_unit": null,
+          "start_date": null,
+          "subresource_uris": null,
+          "uri": null,
+          "usage": null,
+          "usage_unit": null
+        }
+      ]
+    }
+  },
+  "usageRecords.listThisMonth": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x",
+      "usage_records": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "as_of": null,
+          "category": null,
+          "count": null,
+          "count_unit": null,
+          "description": null,
+          "end_date": null,
+          "price": null,
+          "price_unit": null,
+          "start_date": null,
+          "subresource_uris": null,
+          "uri": null,
+          "usage": null,
+          "usage_unit": null
+        }
+      ]
+    }
+  },
+  "usageRecords.listToday": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x",
+      "usage_records": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "as_of": null,
+          "category": null,
+          "count": null,
+          "count_unit": null,
+          "description": null,
+          "end_date": null,
+          "price": null,
+          "price_unit": null,
+          "start_date": null,
+          "subresource_uris": null,
+          "uri": null,
+          "usage": null,
+          "usage_unit": null
+        }
+      ]
+    }
+  },
+  "usageRecords.listYearly": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x",
+      "usage_records": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "as_of": null,
+          "category": null,
+          "count": null,
+          "count_unit": null,
+          "description": null,
+          "end_date": null,
+          "price": null,
+          "price_unit": null,
+          "start_date": null,
+          "subresource_uris": null,
+          "uri": null,
+          "usage": null,
+          "usage_unit": null
+        }
+      ]
+    }
+  },
+  "usageRecords.listYesterday": {
+    "__status__": 200,
+    "__body__": {
+      "end": 1,
+      "first_page_uri": "x",
+      "next_page_uri": null,
+      "page": 1,
+      "page_size": 1,
+      "previous_page_uri": null,
+      "start": 1,
+      "uri": "x",
+      "usage_records": [
+        {
+          "account_sid": null,
+          "api_version": null,
+          "as_of": null,
+          "category": null,
+          "count": null,
+          "count_unit": null,
+          "description": null,
+          "end_date": null,
+          "price": null,
+          "price_unit": null,
+          "start_date": null,
+          "subresource_uris": null,
+          "uri": null,
+          "usage": null,
+          "usage_unit": null
+        }
+      ]
+    }
+  },
+  "accounts.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "owner_account_sid": null,
+      "sid": null,
+      "status": "active",
+      "subresource_uris": null,
+      "type": "Trial",
+      "uri": null
+    }
+  },
+  "accounts.update": {
+    "__status__": 200,
+    "__body__": {
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "owner_account_sid": null,
+      "sid": null,
+      "status": "active",
+      "subresource_uris": null,
+      "type": "Trial",
+      "uri": null
+    }
+  },
+  "health.check": {
+    "__status__": 200,
+    "__body__": {
+      "ok": true,
+      "warnings": [
+        {
+          "check": "x",
+          "detail": "x"
+        }
+      ]
+    }
+  },
+  "openapi.json": {
+    "__status__": 200,
+    "__body__": "x"
+  },
+  "openapi.yaml": {
+    "__status__": 200,
+    "__body__": null,
+    "__raw__": true
+  },
+  "openapi.yml": {
+    "__status__": 200,
+    "__body__": null,
+    "__raw__": true
+  },
+  "monitor.v1.alerts.list": {
+    "__status__": 200,
+    "__body__": {
+      "alerts": [
+        {
+          "account_sid": "x",
+          "alert_text": "x",
+          "api_version": null,
+          "date_created": "x",
+          "date_generated": "x",
+          "date_updated": "x",
+          "error_code": "x",
+          "log_level": "error",
+          "more_info": "x",
+          "request_headers": null,
+          "request_method": "x",
+          "request_url": "x",
+          "request_variables": null,
+          "resource_sid": null,
+          "response_body": null,
+          "response_headers": null,
+          "service_sid": null,
+          "sid": "x",
+          "url": "x"
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "monitor.v1.alerts.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "alert_text": "x",
+      "api_version": null,
+      "date_created": "x",
+      "date_generated": "x",
+      "date_updated": "x",
+      "error_code": "x",
+      "log_level": "error",
+      "more_info": "x",
+      "request_headers": null,
+      "request_method": "x",
+      "request_url": "x",
+      "request_variables": null,
+      "resource_sid": null,
+      "response_body": null,
+      "response_headers": null,
+      "service_sid": null,
+      "sid": "x",
+      "url": "x"
+    }
+  },
+  "assistants.v1.assistants.list": {
+    "__status__": 200,
+    "__body__": {
+      "assistants": [
+        {
+          "account_sid": "x",
+          "customer_ai": {},
+          "date_created": "x",
+          "date_updated": "x",
+          "id": "x",
+          "model": "x",
+          "name": "x",
+          "owner": "x",
+          "personality_prompt": "x",
+          "url": "x"
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "assistants.v1.assistants.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": "x",
+      "customer_ai": {},
+      "date_created": "x",
+      "date_updated": "x",
+      "id": "x",
+      "model": "x",
+      "name": "x",
+      "owner": "x",
+      "personality_prompt": "x",
+      "url": "x"
+    }
+  },
+  "assistants.v1.assistants.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "customer_ai": {},
+      "date_created": "x",
+      "date_updated": "x",
+      "id": "x",
+      "knowledge": [
+        {
+          "account_sid": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "description": "x",
+          "embedding_model": "x",
+          "id": "x",
+          "knowledge_source_details": {},
+          "name": "x",
+          "status": "x",
+          "type": "x",
+          "url": "x"
+        }
+      ],
+      "model": "x",
+      "name": "x",
+      "owner": "x",
+      "personality_prompt": "x",
+      "tools": [
+        {
+          "account_sid": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "description": "x",
+          "enabled": true,
+          "id": "x",
+          "meta": {},
+          "name": "x",
+          "requires_auth": true,
+          "type": "x",
+          "url": "x"
+        }
+      ],
+      "url": "x"
+    }
+  },
+  "assistants.v1.assistants.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "customer_ai": {},
+      "date_created": "x",
+      "date_updated": "x",
+      "id": "x",
+      "model": "x",
+      "name": "x",
+      "owner": "x",
+      "personality_prompt": "x",
+      "url": "x"
+    }
+  },
+  "assistants.v1.assistants.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "assistants.v1.assistants.feedbacks.list": {
+    "__status__": 200,
+    "__body__": {
+      "feedbacks": [
+        {
+          "account_sid": "x",
+          "assistant_id": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "id": "x",
+          "message_id": "x",
+          "score": 1.5,
+          "session_id": "x",
+          "text": "x",
+          "user_sid": "x"
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "assistants.v1.assistants.feedbacks.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": "x",
+      "assistant_id": "x",
+      "date_created": "x",
+      "date_updated": "x",
+      "id": "x",
+      "message_id": "x",
+      "score": 1.5,
+      "session_id": "x",
+      "text": "x",
+      "user_sid": "x"
+    }
+  },
+  "assistants.v1.assistants.knowledge.list": {
+    "__status__": 200,
+    "__body__": {
+      "knowledge": [
+        {
+          "account_sid": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "description": "x",
+          "embedding_model": "x",
+          "id": "x",
+          "knowledge_source_details": {},
+          "name": "x",
+          "status": "x",
+          "type": "x",
+          "url": "x"
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "assistants.v1.assistants.knowledge.attach": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "assistants.v1.assistants.knowledge.detach": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "assistants.v1.assistants.messages.create": {
+    "__status__": 200,
+    "__body__": {
+      "aborted": true,
+      "account_sid": "x",
+      "body": "x",
+      "error": "x",
+      "flagged": true,
+      "session_id": "x",
+      "status": "x"
+    }
+  },
+  "assistants.v1.assistants.tools.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "tools": [
+        {
+          "account_sid": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "description": "x",
+          "enabled": true,
+          "id": "x",
+          "meta": {},
+          "name": "x",
+          "requires_auth": true,
+          "type": "x",
+          "url": "x"
+        }
+      ]
+    }
+  },
+  "assistants.v1.assistants.tools.attach": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "assistants.v1.assistants.tools.detach": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "voice.v1.byocTrunks.list": {
+    "__status__": 200,
+    "__body__": {
+      "byoc_trunks": [
+        {
+          "account_sid": null,
+          "cnam_lookup_enabled": null,
+          "connection_policy_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "from_domain_sid": null,
+          "sid": null,
+          "status_callback_method": null,
+          "status_callback_url": null,
+          "url": null,
+          "voice_fallback_method": null,
+          "voice_fallback_url": null,
+          "voice_method": null,
+          "voice_url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "voice.v1.byocTrunks.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "cnam_lookup_enabled": null,
+      "connection_policy_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "from_domain_sid": null,
+      "sid": null,
+      "status_callback_method": null,
+      "status_callback_url": null,
+      "url": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_url": null
+    }
+  },
+  "voice.v1.byocTrunks.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "cnam_lookup_enabled": null,
+      "connection_policy_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "from_domain_sid": null,
+      "sid": null,
+      "status_callback_method": null,
+      "status_callback_url": null,
+      "url": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_url": null
+    }
+  },
+  "voice.v1.byocTrunks.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "cnam_lookup_enabled": null,
+      "connection_policy_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "from_domain_sid": null,
+      "sid": null,
+      "status_callback_method": null,
+      "status_callback_url": null,
+      "url": null,
+      "voice_fallback_method": null,
+      "voice_fallback_url": null,
+      "voice_method": null,
+      "voice_url": null
+    }
+  },
+  "voice.v1.byocTrunks.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.configuration.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "default_chat_service_sid": null,
+      "default_closed_timer": null,
+      "default_inactive_timer": null,
+      "default_messaging_service_sid": null,
+      "links": null,
+      "url": null
+    }
+  },
+  "conversations.v1.configuration.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "default_chat_service_sid": null,
+      "default_closed_timer": null,
+      "default_inactive_timer": null,
+      "default_messaging_service_sid": null,
+      "links": null,
+      "url": null
+    }
+  },
+  "conversations.v1.configuration.addresses.list": {
+    "__status__": 200,
+    "__body__": {
+      "addresses": [
+        {
+          "account_sid": null,
+          "address": null,
+          "address_country": null,
+          "auto_creation": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "sid": null,
+          "type": null,
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "conversations.v1.configuration.addresses.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "address": null,
+      "address_country": null,
+      "auto_creation": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "type": null,
+      "url": null
+    }
+  },
+  "conversations.v1.configuration.addresses.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "address": null,
+      "address_country": null,
+      "auto_creation": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "type": null,
+      "url": null
+    }
+  },
+  "conversations.v1.configuration.addresses.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "address": null,
+      "address_country": null,
+      "auto_creation": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "type": null,
+      "url": null
+    }
+  },
+  "conversations.v1.configuration.addresses.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.configuration.webhooks.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "filters": null,
+      "method": "GET",
+      "post_webhook_url": null,
+      "pre_webhook_url": null,
+      "target": "webhook",
+      "url": null
+    }
+  },
+  "conversations.v1.configuration.webhooks.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "filters": null,
+      "method": "GET",
+      "post_webhook_url": null,
+      "pre_webhook_url": null,
+      "target": "webhook",
+      "url": null
+    }
+  },
+  "voice.v1.connectionPolicies.list": {
+    "__status__": 200,
+    "__body__": {
+      "connection_policies": [
+        {
+          "account_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "links": null,
+          "sid": null,
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "voice.v1.connectionPolicies.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "voice.v1.connectionPolicies.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "voice.v1.connectionPolicies.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "voice.v1.connectionPolicies.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "voice.v1.connectionPolicies.targets.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "targets": [
+        {
+          "account_sid": null,
+          "connection_policy_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "enabled": null,
+          "friendly_name": null,
+          "priority": 1,
+          "sid": null,
+          "target": null,
+          "url": null,
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "voice.v1.connectionPolicies.targets.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "connection_policy_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "enabled": null,
+      "friendly_name": null,
+      "priority": 1,
+      "sid": null,
+      "target": null,
+      "url": null,
+      "weight": 1
+    }
+  },
+  "voice.v1.connectionPolicies.targets.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "connection_policy_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "enabled": null,
+      "friendly_name": null,
+      "priority": 1,
+      "sid": null,
+      "target": null,
+      "url": null,
+      "weight": 1
+    }
+  },
+  "voice.v1.connectionPolicies.targets.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "connection_policy_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "enabled": null,
+      "friendly_name": null,
+      "priority": 1,
+      "sid": null,
+      "target": null,
+      "url": null,
+      "weight": 1
+    }
+  },
+  "voice.v1.connectionPolicies.targets.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.conversationWithParticipants.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "bindings": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "messaging_service_sid": null,
+      "sid": null,
+      "state": "initializing",
+      "timers": null,
+      "unique_name": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.list": {
+    "__status__": 200,
+    "__body__": {
+      "conversations": [
+        {
+          "account_sid": null,
+          "attributes": null,
+          "bindings": null,
+          "chat_service_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "links": null,
+          "messaging_service_sid": null,
+          "sid": null,
+          "state": "initializing",
+          "timers": null,
+          "unique_name": null,
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "conversations.v1.conversations.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "bindings": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "messaging_service_sid": null,
+      "sid": null,
+      "state": "initializing",
+      "timers": null,
+      "unique_name": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "bindings": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "messaging_service_sid": null,
+      "sid": null,
+      "state": "initializing",
+      "timers": null,
+      "unique_name": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "bindings": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "messaging_service_sid": null,
+      "sid": null,
+      "state": "initializing",
+      "timers": null,
+      "unique_name": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.conversations.messages.list": {
+    "__status__": 200,
+    "__body__": {
+      "messages": [
+        {
+          "account_sid": null,
+          "attributes": null,
+          "author": null,
+          "body": null,
+          "content_sid": null,
+          "conversation_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "delivery": null,
+          "index": 1,
+          "links": null,
+          "media": null,
+          "participant_sid": null,
+          "sid": null,
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "conversations.v1.conversations.messages.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "author": null,
+      "body": null,
+      "content_sid": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "delivery": null,
+      "index": 1,
+      "links": null,
+      "media": null,
+      "participant_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.messages.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "author": null,
+      "body": null,
+      "content_sid": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "delivery": null,
+      "index": 1,
+      "links": null,
+      "media": null,
+      "participant_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.messages.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "author": null,
+      "body": null,
+      "content_sid": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "delivery": null,
+      "index": 1,
+      "links": null,
+      "media": null,
+      "participant_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.messages.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.conversations.messages.receipts.list": {
+    "__status__": 200,
+    "__body__": {
+      "delivery_receipts": [
+        {
+          "account_sid": null,
+          "channel_message_sid": null,
+          "conversation_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "error_code": 1,
+          "message_sid": null,
+          "participant_sid": null,
+          "sid": null,
+          "status": "read",
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "conversations.v1.conversations.messages.receipts.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "channel_message_sid": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "error_code": 1,
+      "message_sid": null,
+      "participant_sid": null,
+      "sid": null,
+      "status": "read",
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.participants.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "participants": [
+        {
+          "account_sid": null,
+          "attributes": null,
+          "conversation_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "identity": null,
+          "last_read_message_index": null,
+          "last_read_timestamp": null,
+          "messaging_binding": null,
+          "role_sid": null,
+          "sid": null,
+          "url": null
+        }
+      ]
+    }
+  },
+  "conversations.v1.conversations.participants.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "identity": null,
+      "last_read_message_index": null,
+      "last_read_timestamp": null,
+      "messaging_binding": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.participants.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "identity": null,
+      "last_read_message_index": null,
+      "last_read_timestamp": null,
+      "messaging_binding": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.participants.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "identity": null,
+      "last_read_message_index": null,
+      "last_read_timestamp": null,
+      "messaging_binding": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.participants.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.conversations.webhooks.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "webhooks": [
+        {
+          "account_sid": null,
+          "configuration": null,
+          "conversation_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "sid": null,
+          "target": null,
+          "url": null
+        }
+      ]
+    }
+  },
+  "conversations.v1.conversations.webhooks.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "configuration": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "sid": null,
+      "target": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.webhooks.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "configuration": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "sid": null,
+      "target": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.webhooks.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "configuration": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "sid": null,
+      "target": null,
+      "url": null
+    }
+  },
+  "conversations.v1.conversations.webhooks.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.credentials.list": {
+    "__status__": 200,
+    "__body__": {
+      "credentials": [
+        {
+          "account_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "sandbox": null,
+          "sid": null,
+          "type": "apn",
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "conversations.v1.credentials.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sandbox": null,
+      "sid": null,
+      "type": "apn",
+      "url": null
+    }
+  },
+  "conversations.v1.credentials.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sandbox": null,
+      "sid": null,
+      "type": "apn",
+      "url": null
+    }
+  },
+  "conversations.v1.credentials.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sandbox": null,
+      "sid": null,
+      "type": "apn",
+      "url": null
+    }
+  },
+  "conversations.v1.credentials.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "voice.v1.dialingPermissions.bulkCountryUpdates.create": {
+    "__status__": 201,
+    "__body__": {
+      "update_count": 0,
+      "update_request": null
+    }
+  },
+  "voice.v1.dialingPermissions.countries.list": {
+    "__status__": 200,
+    "__body__": {
+      "content": [
+        {
+          "continent": null,
+          "country_codes": null,
+          "high_risk_special_numbers_enabled": null,
+          "high_risk_tollfraud_numbers_enabled": null,
+          "iso_code": null,
+          "links": null,
+          "low_risk_numbers_enabled": null,
+          "name": null,
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "voice.v1.dialingPermissions.countries.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "continent": null,
+      "country_codes": null,
+      "high_risk_special_numbers_enabled": null,
+      "high_risk_tollfraud_numbers_enabled": null,
+      "iso_code": null,
+      "links": null,
+      "low_risk_numbers_enabled": null,
+      "name": null,
+      "url": null
+    }
+  },
+  "voice.v1.dialingPermissions.countries.highRiskSpecialPrefixes.list": {
+    "__status__": 200,
+    "__body__": {
+      "content": [
+        {
+          "prefix": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "voice.v1.ipRecords.list": {
+    "__status__": 200,
+    "__body__": {
+      "ip_records": [
+        {
+          "account_sid": null,
+          "cidr_prefix_length": 1,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "ip_address": null,
+          "sid": null,
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "voice.v1.ipRecords.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "cidr_prefix_length": 1,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "ip_address": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "voice.v1.ipRecords.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "cidr_prefix_length": 1,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "ip_address": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "voice.v1.ipRecords.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "cidr_prefix_length": 1,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "ip_address": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "voice.v1.ipRecords.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "assistants.v1.knowledge.list": {
+    "__status__": 200,
+    "__body__": {
+      "knowledge": [
+        {
+          "account_sid": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "description": "x",
+          "embedding_model": "x",
+          "id": "x",
+          "knowledge_source_details": {},
+          "name": "x",
+          "status": "x",
+          "type": "x",
+          "url": "x"
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "assistants.v1.knowledge.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": "x",
+      "date_created": "x",
+      "date_updated": "x",
+      "description": "x",
+      "embedding_model": "x",
+      "id": "x",
+      "knowledge_source_details": {},
+      "name": "x",
+      "status": "x",
+      "type": "x",
+      "url": "x"
+    }
+  },
+  "assistants.v1.knowledge.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "date_created": "x",
+      "date_updated": "x",
+      "description": "x",
+      "embedding_model": "x",
+      "id": "x",
+      "knowledge_source_details": {},
+      "name": "x",
+      "status": "x",
+      "type": "x",
+      "url": "x"
+    }
+  },
+  "assistants.v1.knowledge.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "date_created": "x",
+      "date_updated": "x",
+      "description": "x",
+      "embedding_model": "x",
+      "id": "x",
+      "knowledge_source_details": {},
+      "name": "x",
+      "status": "x",
+      "type": "x",
+      "url": "x"
+    }
+  },
+  "assistants.v1.knowledge.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "assistants.v1.knowledge.chunks.list": {
+    "__status__": 200,
+    "__body__": {
+      "chunks": [
+        {
+          "account_sid": "x",
+          "content": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "metadata": {}
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "assistants.v1.knowledge.status.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "date_updated": "x",
+      "last_status": "x",
+      "status": "x"
+    }
+  },
+  "pricing.v1.messaging.countries.list": {
+    "__status__": 200,
+    "__body__": {
+      "countries": [
+        {
+          "country": "x",
+          "iso_country": "x",
+          "url": "x"
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "pricing.v1.messaging.countries.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "country": "x",
+      "inbound_sms_prices": [
+        {
+          "base_price": "x",
+          "current_price": "x",
+          "number_type": "local"
+        }
+      ],
+      "iso_country": "x",
+      "outbound_sms_prices": [
+        {
+          "carrier": "x",
+          "mcc": "x",
+          "mnc": "x",
+          "prices": [
+            {
+              "base_price": "x",
+              "current_price": "x",
+              "number_type": "local"
+            }
+          ]
+        }
+      ],
+      "price_unit": "x",
+      "url": "x"
+    }
+  },
+  "conversations.v1.participantConversations.list": {
+    "__status__": 200,
+    "__body__": {
+      "conversations": [
+        {
+          "account_sid": null,
+          "chat_service_sid": null,
+          "conversation_attributes": null,
+          "conversation_created_by": null,
+          "conversation_date_created": null,
+          "conversation_date_updated": null,
+          "conversation_friendly_name": null,
+          "conversation_sid": null,
+          "conversation_state": "inactive",
+          "conversation_timers": null,
+          "conversation_unique_name": null,
+          "links": null,
+          "participant_identity": null,
+          "participant_messaging_binding": null,
+          "participant_sid": null,
+          "participant_user_sid": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "pricing.v1.phoneNumbers.countries.list": {
+    "__status__": 200,
+    "__body__": {
+      "countries": [
+        {
+          "country": "x",
+          "iso_country": "x",
+          "url": "x"
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "pricing.v1.phoneNumbers.countries.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "country": null,
+      "iso_country": null,
+      "phone_number_prices": null,
+      "price_unit": null,
+      "url": null
+    }
+  },
+  "assistants.v1.policies.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "policies": [
+        {
+          "account_sid": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "description": "x",
+          "id": "x",
+          "name": "x",
+          "policy_details": {},
+          "type": "x",
+          "user_sid": "x"
+        }
+      ]
+    }
+  },
+  "conversations.v1.roles.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "roles": [
+        {
+          "account_sid": null,
+          "chat_service_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "permissions": null,
+          "sid": null,
+          "type": "conversation",
+          "url": null
+        }
+      ]
+    }
+  },
+  "conversations.v1.roles.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "permissions": null,
+      "sid": null,
+      "type": "conversation",
+      "url": null
+    }
+  },
+  "conversations.v1.roles.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "permissions": null,
+      "sid": null,
+      "type": "conversation",
+      "url": null
+    }
+  },
+  "conversations.v1.roles.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "permissions": null,
+      "sid": null,
+      "type": "conversation",
+      "url": null
+    }
+  },
+  "conversations.v1.roles.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.services.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "services": [
+        {
+          "account_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "links": null,
+          "sid": null,
+          "url": null
+        }
+      ]
+    }
+  },
+  "conversations.v1.services.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "messaging.v1.services.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "advanced_opt_out": true,
+      "area_code_geomatch": true,
+      "date_created": "x",
+      "date_updated": "x",
+      "fallback_method": "GET",
+      "fallback_to_long_code": true,
+      "fallback_url": "x",
+      "friendly_name": "x",
+      "inbound_method": "GET",
+      "inbound_request_url": "x",
+      "mms_converter": true,
+      "scan_message_content": "inherit",
+      "sid": "x",
+      "smart_encoding": true,
+      "status_callback": "x",
+      "sticky_sender": true,
+      "synchronous_validation": true,
+      "url": "x",
+      "use_inbound_webhook_on_number": true,
+      "usecase": "x",
+      "validity_period": 1
+    }
+  },
+  "conversations.v1.services.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.services.bindings.list": {
+    "__status__": 200,
+    "__body__": {
+      "bindings": [
+        {
+          "account_sid": null,
+          "binding_type": "apn",
+          "chat_service_sid": null,
+          "credential_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "endpoint": null,
+          "identity": null,
+          "message_types": null,
+          "sid": null,
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "conversations.v1.services.bindings.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "binding_type": "apn",
+      "chat_service_sid": null,
+      "credential_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "endpoint": null,
+      "identity": null,
+      "message_types": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.bindings.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.services.configuration.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "chat_service_sid": null,
+      "default_chat_service_role_sid": null,
+      "default_conversation_creator_role_sid": null,
+      "default_conversation_role_sid": null,
+      "links": null,
+      "reachability_enabled": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.configuration.update": {
+    "__status__": 200,
+    "__body__": {
+      "chat_service_sid": null,
+      "default_chat_service_role_sid": null,
+      "default_conversation_creator_role_sid": null,
+      "default_conversation_role_sid": null,
+      "links": null,
+      "reachability_enabled": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.configuration.notifications.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "added_to_conversation": null,
+      "chat_service_sid": null,
+      "log_enabled": null,
+      "new_message": null,
+      "removed_from_conversation": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.configuration.notifications.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "added_to_conversation": null,
+      "chat_service_sid": null,
+      "log_enabled": null,
+      "new_message": null,
+      "removed_from_conversation": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.configuration.webhooks.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "chat_service_sid": null,
+      "filters": null,
+      "method": "GET",
+      "post_webhook_url": null,
+      "pre_webhook_url": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.configuration.webhooks.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "chat_service_sid": null,
+      "filters": null,
+      "method": "GET",
+      "post_webhook_url": null,
+      "pre_webhook_url": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversationWithParticipants.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "bindings": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "messaging_service_sid": null,
+      "sid": null,
+      "state": "initializing",
+      "timers": null,
+      "unique_name": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.list": {
+    "__status__": 200,
+    "__body__": {
+      "conversations": [
+        {
+          "account_sid": null,
+          "attributes": null,
+          "bindings": null,
+          "chat_service_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "links": null,
+          "messaging_service_sid": null,
+          "sid": null,
+          "state": "initializing",
+          "timers": null,
+          "unique_name": null,
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "conversations.v1.services.conversations.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "bindings": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "messaging_service_sid": null,
+      "sid": null,
+      "state": "initializing",
+      "timers": null,
+      "unique_name": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "bindings": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "messaging_service_sid": null,
+      "sid": null,
+      "state": "initializing",
+      "timers": null,
+      "unique_name": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "bindings": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "links": null,
+      "messaging_service_sid": null,
+      "sid": null,
+      "state": "initializing",
+      "timers": null,
+      "unique_name": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.services.conversations.messages.list": {
+    "__status__": 200,
+    "__body__": {
+      "messages": [
+        {
+          "account_sid": null,
+          "attributes": null,
+          "author": null,
+          "body": null,
+          "chat_service_sid": null,
+          "content_sid": null,
+          "conversation_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "delivery": null,
+          "index": 1,
+          "links": null,
+          "media": null,
+          "participant_sid": null,
+          "sid": null,
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "conversations.v1.services.conversations.messages.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "author": null,
+      "body": null,
+      "chat_service_sid": null,
+      "content_sid": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "delivery": null,
+      "index": 1,
+      "links": null,
+      "media": null,
+      "participant_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.messages.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "author": null,
+      "body": null,
+      "chat_service_sid": null,
+      "content_sid": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "delivery": null,
+      "index": 1,
+      "links": null,
+      "media": null,
+      "participant_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.messages.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "author": null,
+      "body": null,
+      "chat_service_sid": null,
+      "content_sid": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "delivery": null,
+      "index": 1,
+      "links": null,
+      "media": null,
+      "participant_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.messages.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.services.conversations.messages.receipts.list": {
+    "__status__": 200,
+    "__body__": {
+      "delivery_receipts": [
+        {
+          "account_sid": null,
+          "channel_message_sid": null,
+          "chat_service_sid": null,
+          "conversation_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "error_code": 1,
+          "message_sid": null,
+          "participant_sid": null,
+          "sid": null,
+          "status": "read",
+          "url": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "conversations.v1.services.conversations.messages.receipts.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "channel_message_sid": null,
+      "chat_service_sid": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "error_code": 1,
+      "message_sid": null,
+      "participant_sid": null,
+      "sid": null,
+      "status": "read",
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.participants.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "participants": [
+        {
+          "account_sid": null,
+          "attributes": null,
+          "chat_service_sid": null,
+          "conversation_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "identity": null,
+          "last_read_message_index": null,
+          "last_read_timestamp": null,
+          "messaging_binding": null,
+          "role_sid": null,
+          "sid": null,
+          "url": null
+        }
+      ]
+    }
+  },
+  "conversations.v1.services.conversations.participants.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "identity": null,
+      "last_read_message_index": null,
+      "last_read_timestamp": null,
+      "messaging_binding": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.participants.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "identity": null,
+      "last_read_message_index": null,
+      "last_read_timestamp": null,
+      "messaging_binding": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.participants.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "identity": null,
+      "last_read_message_index": null,
+      "last_read_timestamp": null,
+      "messaging_binding": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.participants.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.services.conversations.webhooks.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "webhooks": [
+        {
+          "account_sid": null,
+          "chat_service_sid": null,
+          "configuration": null,
+          "conversation_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "sid": null,
+          "target": null,
+          "url": null
+        }
+      ]
+    }
+  },
+  "conversations.v1.services.conversations.webhooks.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "chat_service_sid": null,
+      "configuration": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "sid": null,
+      "target": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.webhooks.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "chat_service_sid": null,
+      "configuration": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "sid": null,
+      "target": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.webhooks.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "chat_service_sid": null,
+      "configuration": null,
+      "conversation_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "sid": null,
+      "target": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.conversations.webhooks.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.services.participantConversations.list": {
+    "__status__": 200,
+    "__body__": {
+      "conversations": [
+        {
+          "account_sid": null,
+          "chat_service_sid": null,
+          "conversation_attributes": null,
+          "conversation_created_by": null,
+          "conversation_date_created": null,
+          "conversation_date_updated": null,
+          "conversation_friendly_name": null,
+          "conversation_sid": null,
+          "conversation_state": "inactive",
+          "conversation_timers": null,
+          "conversation_unique_name": null,
+          "links": null,
+          "participant_identity": null,
+          "participant_messaging_binding": null,
+          "participant_sid": null,
+          "participant_user_sid": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "messaging.v1.services.phoneNumbers.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {},
+      "phone_numbers": [
+        {
+          "account_sid": "x",
+          "capabilities": [
+            "Voice"
+          ],
+          "country_code": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "phone_number": "x",
+          "service_sid": "x",
+          "sid": "x",
+          "url": "x"
+        }
+      ]
+    }
+  },
+  "messaging.v1.services.phoneNumbers.create": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "capabilities": [
+        "Voice"
+      ],
+      "country_code": "x",
+      "date_created": "x",
+      "date_updated": "x",
+      "phone_number": "x",
+      "service_sid": "x",
+      "sid": "x",
+      "url": "x"
+    }
+  },
+  "messaging.v1.services.phoneNumbers.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "capabilities": [
+        "Voice"
+      ],
+      "country_code": "x",
+      "date_created": "x",
+      "date_updated": "x",
+      "phone_number": "x",
+      "service_sid": "x",
+      "sid": "x",
+      "url": "x"
+    }
+  },
+  "messaging.v1.services.phoneNumbers.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.services.roles.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "roles": [
+        {
+          "account_sid": null,
+          "chat_service_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "permissions": null,
+          "sid": null,
+          "type": "conversation",
+          "url": null
+        }
+      ]
+    }
+  },
+  "conversations.v1.services.roles.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "permissions": null,
+      "sid": null,
+      "type": "conversation",
+      "url": null
+    }
+  },
+  "conversations.v1.services.roles.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "permissions": null,
+      "sid": null,
+      "type": "conversation",
+      "url": null
+    }
+  },
+  "conversations.v1.services.roles.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "permissions": null,
+      "sid": null,
+      "type": "conversation",
+      "url": null
+    }
+  },
+  "conversations.v1.services.roles.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.services.users.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "users": [
+        {
+          "account_sid": null,
+          "attributes": null,
+          "chat_service_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "identity": null,
+          "is_notifiable": null,
+          "is_online": null,
+          "links": null,
+          "role_sid": null,
+          "sid": null,
+          "url": null
+        }
+      ]
+    }
+  },
+  "conversations.v1.services.users.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "identity": null,
+      "is_notifiable": null,
+      "is_online": null,
+      "links": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.users.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "identity": null,
+      "is_notifiable": null,
+      "is_online": null,
+      "links": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.users.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "identity": null,
+      "is_notifiable": null,
+      "is_online": null,
+      "links": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.services.users.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.services.users.userConversations.list": {
+    "__status__": 200,
+    "__body__": {
+      "conversations": [
+        {
+          "account_sid": null,
+          "attributes": null,
+          "chat_service_sid": null,
+          "conversation_sid": null,
+          "conversation_state": "inactive",
+          "created_by": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "last_read_message_index": null,
+          "links": null,
+          "notification_level": "default",
+          "participant_sid": null,
+          "timers": null,
+          "unique_name": null,
+          "unread_messages_count": null,
+          "url": null,
+          "user_sid": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "assistants.v1.sessions.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "sessions": [
+        {
+          "account_sid": "x",
+          "assistant_id": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "id": "x",
+          "identity": "x",
+          "verified": true
+        }
+      ]
+    }
+  },
+  "assistants.v1.sessions.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "assistant_id": "x",
+      "date_created": "x",
+      "date_updated": "x",
+      "id": "x",
+      "identity": "x",
+      "verified": true
+    }
+  },
+  "assistants.v1.sessions.messages.list": {
+    "__status__": 200,
+    "__body__": {
+      "messages": [
+        {
+          "account_sid": "x",
+          "assistant_id": "x",
+          "content": {},
+          "date_created": "x",
+          "date_updated": "x",
+          "id": "x",
+          "identity": "x",
+          "meta": {},
+          "role": "x",
+          "session_id": "x"
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "voice.v1.dialingPermissions.settings.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "dialing_permissions_inheritance": null,
+      "url": null
+    }
+  },
+  "voice.v1.dialingPermissions.settings.update": {
+    "__status__": 202,
+    "__body__": {
+      "dialing_permissions_inheritance": null,
+      "url": null
+    }
+  },
+  "voice.v1.sourceIpMappings.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "source_ip_mappings": [
+        {
+          "date_created": null,
+          "date_updated": null,
+          "ip_record_sid": null,
+          "sid": null,
+          "sip_domain_sid": null,
+          "url": null
+        }
+      ]
+    }
+  },
+  "voice.v1.sourceIpMappings.create": {
+    "__status__": 201,
+    "__body__": {
+      "date_created": null,
+      "date_updated": null,
+      "ip_record_sid": null,
+      "sid": null,
+      "sip_domain_sid": null,
+      "url": null
+    }
+  },
+  "voice.v1.sourceIpMappings.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "date_created": null,
+      "date_updated": null,
+      "ip_record_sid": null,
+      "sid": null,
+      "sip_domain_sid": null,
+      "url": null
+    }
+  },
+  "voice.v1.sourceIpMappings.update": {
+    "__status__": 200,
+    "__body__": {
+      "date_created": null,
+      "date_updated": null,
+      "ip_record_sid": null,
+      "sid": null,
+      "sip_domain_sid": null,
+      "url": null
+    }
+  },
+  "voice.v1.sourceIpMappings.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "assistants.v1.tools.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "tools": [
+        {
+          "account_sid": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "description": "x",
+          "enabled": true,
+          "id": "x",
+          "meta": {},
+          "name": "x",
+          "requires_auth": true,
+          "type": "x",
+          "url": "x"
+        }
+      ]
+    }
+  },
+  "assistants.v1.tools.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": "x",
+      "date_created": "x",
+      "date_updated": "x",
+      "description": "x",
+      "enabled": true,
+      "id": "x",
+      "meta": {},
+      "name": "x",
+      "requires_auth": true,
+      "type": "x",
+      "url": "x"
+    }
+  },
+  "assistants.v1.tools.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "date_created": "x",
+      "date_updated": "x",
+      "description": "x",
+      "enabled": true,
+      "id": "x",
+      "meta": {},
+      "name": "x",
+      "policies": [
+        {
+          "account_sid": "x",
+          "date_created": "x",
+          "date_updated": "x",
+          "description": "x",
+          "id": "x",
+          "name": "x",
+          "policy_details": {},
+          "type": "x",
+          "user_sid": "x"
+        }
+      ],
+      "requires_auth": true,
+      "type": "x",
+      "url": "x"
+    }
+  },
+  "assistants.v1.tools.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "date_created": "x",
+      "date_updated": "x",
+      "description": "x",
+      "enabled": true,
+      "id": "x",
+      "meta": {},
+      "name": "x",
+      "requires_auth": true,
+      "type": "x",
+      "url": "x"
+    }
+  },
+  "assistants.v1.tools.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.users.list": {
+    "__status__": 200,
+    "__body__": {
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      },
+      "users": [
+        {
+          "account_sid": null,
+          "attributes": null,
+          "chat_service_sid": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "identity": null,
+          "is_notifiable": null,
+          "is_online": null,
+          "links": null,
+          "role_sid": null,
+          "sid": null,
+          "url": null
+        }
+      ]
+    }
+  },
+  "conversations.v1.users.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "identity": null,
+      "is_notifiable": null,
+      "is_online": null,
+      "links": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.users.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "identity": null,
+      "is_notifiable": null,
+      "is_online": null,
+      "links": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.users.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "identity": null,
+      "is_notifiable": null,
+      "is_online": null,
+      "links": null,
+      "role_sid": null,
+      "sid": null,
+      "url": null
+    }
+  },
+  "conversations.v1.users.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "conversations.v1.users.conversations.list": {
+    "__status__": 200,
+    "__body__": {
+      "conversations": [
+        {
+          "account_sid": null,
+          "attributes": null,
+          "chat_service_sid": null,
+          "conversation_sid": null,
+          "conversation_state": "inactive",
+          "created_by": null,
+          "date_created": null,
+          "date_updated": null,
+          "friendly_name": null,
+          "last_read_message_index": null,
+          "links": null,
+          "notification_level": "default",
+          "participant_sid": null,
+          "timers": null,
+          "unique_name": null,
+          "unread_messages_count": null,
+          "url": null,
+          "user_sid": null
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "conversations.v1.users.conversations.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "conversation_sid": null,
+      "conversation_state": "inactive",
+      "created_by": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "last_read_message_index": null,
+      "links": null,
+      "notification_level": "default",
+      "participant_sid": null,
+      "timers": null,
+      "unique_name": null,
+      "unread_messages_count": null,
+      "url": null,
+      "user_sid": null
+    }
+  },
+  "conversations.v1.users.conversations.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "conversation_sid": null,
+      "conversation_state": "inactive",
+      "created_by": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "last_read_message_index": null,
+      "links": null,
+      "notification_level": "default",
+      "participant_sid": null,
+      "timers": null,
+      "unique_name": null,
+      "unread_messages_count": null,
+      "url": null,
+      "user_sid": null
+    }
+  },
+  "conversations.v1.users.conversations.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "pricing.v1.voice.countries.list": {
+    "__status__": 200,
+    "__body__": {
+      "countries": [
+        {
+          "country": "x",
+          "iso_country": "x",
+          "url": "x"
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "pricing.v1.voice.countries.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "country": "x",
+      "inbound_call_prices": [
+        {
+          "base_price": "x",
+          "current_price": "x",
+          "number_type": "local"
+        }
+      ],
+      "iso_country": "x",
+      "outbound_prefix_prices": [
+        {
+          "base_price": "x",
+          "current_price": "x",
+          "friendly_name": "x",
+          "prefixes": [
+            "x"
+          ]
+        }
+      ],
+      "price_unit": "x",
+      "url": "x"
+    }
+  },
+  "pricing.v1.voice.numbers.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "country": "x",
+      "inbound_call_price": {
+        "base_price": "x",
+        "current_price": "x",
+        "number_type": "local"
+      },
+      "iso_country": "x",
+      "number": "x",
+      "outbound_call_price": {
+        "base_price": "x",
+        "current_price": "x"
+      },
+      "price_unit": "x",
+      "url": "x"
+    }
+  },
+  "routes.v2.phoneNumbers.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "phone_number": null,
+      "sid": null,
+      "url": null,
+      "voice_region": null
+    }
+  },
+  "routes.v2.phoneNumbers.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "phone_number": null,
+      "sid": null,
+      "url": null,
+      "voice_region": null
+    }
+  },
+  "routes.v2.sipDomains.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "sip_domain": null,
+      "url": null,
+      "voice_region": null
+    }
+  },
+  "routes.v2.sipDomains.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "sid": null,
+      "sip_domain": null,
+      "url": null,
+      "voice_region": null
+    }
+  },
+  "pricing.v2.trunking.countries.list": {
+    "__status__": 200,
+    "__body__": {
+      "countries": [
+        {
+          "country": "x",
+          "iso_country": "x",
+          "url": "x"
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "pricing.v2.trunking.countries.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "country": "x",
+      "iso_country": "x",
+      "originating_call_prices": [
+        {
+          "base_price": "x",
+          "current_price": "x",
+          "number_type": "local"
+        }
+      ],
+      "price_unit": "x",
+      "terminating_prefix_prices": [
+        {
+          "base_price": "x",
+          "current_price": "x",
+          "destination_prefixes": [
+            "x"
+          ],
+          "friendly_name": "x",
+          "origination_prefixes": [
+            "x"
+          ]
+        }
+      ],
+      "url": "x"
+    }
+  },
+  "pricing.v2.trunking.numbers.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "country": "x",
+      "destination_number": "x",
+      "iso_country": "x",
+      "originating_call_price": {
+        "base_price": "x",
+        "current_price": "x",
+        "number_type": "local"
+      },
+      "origination_number": null,
+      "price_unit": "x",
+      "terminating_prefix_prices": [
+        {
+          "base_price": "x",
+          "current_price": "x",
+          "destination_prefixes": [
+            "x"
+          ],
+          "friendly_name": "x",
+          "origination_prefixes": [
+            "x"
+          ]
+        }
+      ],
+      "url": "x"
+    }
+  },
+  "pricing.v2.voice.countries.list": {
+    "__status__": 200,
+    "__body__": {
+      "countries": [
+        {
+          "country": "x",
+          "iso_country": "x",
+          "url": "x"
+        }
+      ],
+      "meta": {
+        "first_page_url": null,
+        "key": null,
+        "next_page_url": null,
+        "page": null,
+        "page_size": null,
+        "previous_page_url": null,
+        "url": null
+      }
+    }
+  },
+  "pricing.v2.voice.countries.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "country": "x",
+      "inbound_call_prices": [
+        {
+          "base_price": "x",
+          "current_price": "x",
+          "number_type": "local"
+        }
+      ],
+      "iso_country": "x",
+      "outbound_prefix_prices": [
+        {
+          "base_price": "x",
+          "current_price": "x",
+          "destination_prefixes": [
+            "x"
+          ],
+          "friendly_name": "x",
+          "origination_prefixes": [
+            "x"
+          ]
+        }
+      ],
+      "price_unit": "x",
+      "url": "x"
+    }
+  },
+  "pricing.v2.voice.numbers.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "country": "x",
+      "destination_number": "x",
+      "inbound_call_price": {
+        "base_price": "x",
+        "current_price": "x",
+        "number_type": "local"
+      },
+      "iso_country": "x",
+      "origination_number": null,
+      "outbound_call_prices": [
+        {
+          "base_price": "x",
+          "current_price": "x",
+          "origination_prefixes": [
+            "x"
+          ]
+        }
+      ],
+      "price_unit": "x",
+      "url": "x"
+    }
+  }
+}

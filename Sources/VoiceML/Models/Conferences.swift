@@ -96,23 +96,78 @@ public struct EndConferenceRequest: Sendable {
     }
 }
 
-/// At least one of `muted` / `hold` must be set.
+/// Body for `POST /Conferences/{sid}`. Every field is optional: send `status:
+/// "completed"` to end the conference, or an `announceUrl` to play an announcement to
+/// every participant.
+public struct UpdateConferenceRequest: Sendable {
+    /// `completed` is the only accepted value.
+    public var status: String?
+    /// Played (audio) or run (TwiML with Play, Say, Pause or Redirect) to the whole
+    /// conference.
+    public var announceUrl: String?
+    public var announceMethod: HttpMethod?
+
+    public init(
+        status: String? = nil,
+        announceUrl: String? = nil,
+        announceMethod: HttpMethod? = nil
+    ) {
+        self.status = status
+        self.announceUrl = announceUrl
+        self.announceMethod = announceMethod
+    }
+
+    func formFields() -> [FormField] {
+        [
+            FormField("Status", status),
+            FormField("AnnounceUrl", announceUrl),
+            FormField("AnnounceMethod", announceMethod?.rawValue),
+        ]
+    }
+}
+
+/// Body for `POST /Conferences/{sid}/Participants/{callSid}`. Every field is optional.
 public struct UpdateParticipantRequest: Sendable {
     public var muted: Bool?
     public var hold: Bool?
     public var callSidToCoach: String?
     public var coaching: Bool?
+    /// Played (audio) or run (TwiML with Play, Say, Pause or Redirect) to the
+    /// participant. Refused before the conference starts and while the participant is
+    /// on hold.
+    public var announceUrl: String?
+    public var announceMethod: HttpMethod?
+    /// Played (audio) or run (TwiML with Play, Say, Pause or Redirect) while the
+    /// participant is on hold.
+    public var holdUrl: String?
+    public var holdMethod: HttpMethod?
+    /// Play a beep to the conference when the participant leaves.
+    public var beepOnExit: Bool?
+    /// End the conference when the participant leaves.
+    public var endConferenceOnExit: Bool?
 
     public init(
         muted: Bool? = nil,
         hold: Bool? = nil,
         callSidToCoach: String? = nil,
-        coaching: Bool? = nil
+        coaching: Bool? = nil,
+        announceUrl: String? = nil,
+        announceMethod: HttpMethod? = nil,
+        holdUrl: String? = nil,
+        holdMethod: HttpMethod? = nil,
+        beepOnExit: Bool? = nil,
+        endConferenceOnExit: Bool? = nil
     ) {
         self.muted = muted
         self.hold = hold
         self.callSidToCoach = callSidToCoach
         self.coaching = coaching
+        self.announceUrl = announceUrl
+        self.announceMethod = announceMethod
+        self.holdUrl = holdUrl
+        self.holdMethod = holdMethod
+        self.beepOnExit = beepOnExit
+        self.endConferenceOnExit = endConferenceOnExit
     }
 
     func formFields() -> [FormField] {
@@ -121,6 +176,12 @@ public struct UpdateParticipantRequest: Sendable {
             FormField("Hold", hold),
             FormField("CallSidToCoach", callSidToCoach),
             FormField("Coaching", coaching),
+            FormField("AnnounceUrl", announceUrl),
+            FormField("AnnounceMethod", announceMethod?.rawValue),
+            FormField("HoldUrl", holdUrl),
+            FormField("HoldMethod", holdMethod?.rawValue),
+            FormField("BeepOnExit", beepOnExit),
+            FormField("EndConferenceOnExit", endConferenceOnExit),
         ]
     }
 }
@@ -240,6 +301,46 @@ public struct CreateParticipantRequest: Sendable {
     public var clientNotificationUrl: String?
     public var coaching: Bool?
     public var timeLimit: Int?
+    /// `true`, `false`, `onEnter` or `onExit`. Play a beep to the conference when the participant joins or leaves.
+    public var beep: String?
+    /// Played (audio) or run (TwiML) while the conference waits to start. An empty value plays nothing.
+    public var waitUrl: String?
+    public var waitMethod: HttpMethod?
+    /// Maximum participants (2-250) in the conference; applies when this participant creates it.
+    public var maxParticipants: Int?
+    /// Record the participant's call.
+    public var record: Bool?
+    /// `mono` or `dual`.
+    public var recordingChannels: String?
+    /// `inbound`, `outbound` or `both`.
+    public var recordingTrack: String?
+    /// Requested when the participant recording's status changes.
+    public var recordingStatusCallback: String?
+    public var recordingStatusCallbackMethod: HttpMethod?
+    /// `trim-silence` or `do-not-trim`. Trim leading and trailing silence from the participant recording.
+    public var trim: String?
+    /// `true`, `false`, `record-from-start` or `do-not-record`. Record the conference the participant joins.
+    public var conferenceRecord: String?
+    /// `trim-silence` or `do-not-trim`.
+    public var conferenceTrim: String?
+    /// Requested when the conference recording's status changes.
+    public var conferenceRecordingStatusCallback: String?
+    public var conferenceRecordingStatusCallbackMethod: HttpMethod?
+    /// Conference recording events to report (`in-progress`, `completed`, `failed`, `absent`), sent as one repeated key per value.
+    public var conferenceRecordingStatusCallbackEvent: [String]?
+    /// `Enable` or `DetectMessageEnd`. Detect whether a human, answering machine or fax answered the participant's call.
+    public var machineDetection: String?
+    /// Seconds to attempt detection before answering `unknown`.
+    public var machineDetectionTimeout: Int?
+    /// Milliseconds of speech below which the answerer is taken for a human (1000-6000).
+    public var machineDetectionSpeechThreshold: Int?
+    /// Milliseconds of silence after speech that end it (500-5000).
+    public var machineDetectionSpeechEndThreshold: Int?
+    /// Milliseconds of initial silence after which the verdict is `unknown` (2000-10000).
+    public var machineDetectionSilenceTimeout: Int?
+    /// Requested with the AnsweredBy verdict of the participant's call. Detection on a participant is always asynchronous.
+    public var amdStatusCallback: String?
+    public var amdStatusCallbackMethod: HttpMethod?
 
     public init(
         from: String,
@@ -258,7 +359,29 @@ public struct CreateParticipantRequest: Sendable {
         callSidToCoach: String? = nil,
         clientNotificationUrl: String? = nil,
         coaching: Bool? = nil,
-        timeLimit: Int? = nil
+        timeLimit: Int? = nil,
+        beep: String? = nil,
+        waitUrl: String? = nil,
+        waitMethod: HttpMethod? = nil,
+        maxParticipants: Int? = nil,
+        record: Bool? = nil,
+        recordingChannels: String? = nil,
+        recordingTrack: String? = nil,
+        recordingStatusCallback: String? = nil,
+        recordingStatusCallbackMethod: HttpMethod? = nil,
+        trim: String? = nil,
+        conferenceRecord: String? = nil,
+        conferenceTrim: String? = nil,
+        conferenceRecordingStatusCallback: String? = nil,
+        conferenceRecordingStatusCallbackMethod: HttpMethod? = nil,
+        conferenceRecordingStatusCallbackEvent: [String]? = nil,
+        machineDetection: String? = nil,
+        machineDetectionTimeout: Int? = nil,
+        machineDetectionSpeechThreshold: Int? = nil,
+        machineDetectionSpeechEndThreshold: Int? = nil,
+        machineDetectionSilenceTimeout: Int? = nil,
+        amdStatusCallback: String? = nil,
+        amdStatusCallbackMethod: HttpMethod? = nil
     ) {
         self.from = from
         self.to = to
@@ -277,10 +400,32 @@ public struct CreateParticipantRequest: Sendable {
         self.clientNotificationUrl = clientNotificationUrl
         self.coaching = coaching
         self.timeLimit = timeLimit
+        self.beep = beep
+        self.waitUrl = waitUrl
+        self.waitMethod = waitMethod
+        self.maxParticipants = maxParticipants
+        self.record = record
+        self.recordingChannels = recordingChannels
+        self.recordingTrack = recordingTrack
+        self.recordingStatusCallback = recordingStatusCallback
+        self.recordingStatusCallbackMethod = recordingStatusCallbackMethod
+        self.trim = trim
+        self.conferenceRecord = conferenceRecord
+        self.conferenceTrim = conferenceTrim
+        self.conferenceRecordingStatusCallback = conferenceRecordingStatusCallback
+        self.conferenceRecordingStatusCallbackMethod = conferenceRecordingStatusCallbackMethod
+        self.conferenceRecordingStatusCallbackEvent = conferenceRecordingStatusCallbackEvent
+        self.machineDetection = machineDetection
+        self.machineDetectionTimeout = machineDetectionTimeout
+        self.machineDetectionSpeechThreshold = machineDetectionSpeechThreshold
+        self.machineDetectionSpeechEndThreshold = machineDetectionSpeechEndThreshold
+        self.machineDetectionSilenceTimeout = machineDetectionSilenceTimeout
+        self.amdStatusCallback = amdStatusCallback
+        self.amdStatusCallbackMethod = amdStatusCallbackMethod
     }
 
     func formFields() -> [FormField] {
-        [
+        var fields: [FormField] = [
             FormField("From", from),
             FormField("To", to),
             FormField("Label", label),
@@ -298,6 +443,31 @@ public struct CreateParticipantRequest: Sendable {
             FormField("ClientNotificationUrl", clientNotificationUrl),
             FormField("Coaching", coaching),
             FormField("TimeLimit", timeLimit),
+            FormField("Beep", beep),
+            FormField("WaitUrl", waitUrl),
+            FormField("WaitMethod", waitMethod?.rawValue),
+            FormField("MaxParticipants", maxParticipants),
+            FormField("Record", record),
+            FormField("RecordingChannels", recordingChannels),
+            FormField("RecordingTrack", recordingTrack),
+            FormField("RecordingStatusCallback", recordingStatusCallback),
+            FormField("RecordingStatusCallbackMethod", recordingStatusCallbackMethod?.rawValue),
+            FormField("Trim", trim),
+            FormField("ConferenceRecord", conferenceRecord),
+            FormField("ConferenceTrim", conferenceTrim),
+            FormField("ConferenceRecordingStatusCallback", conferenceRecordingStatusCallback),
+            FormField("ConferenceRecordingStatusCallbackMethod", conferenceRecordingStatusCallbackMethod?.rawValue),
+            FormField("MachineDetection", machineDetection),
+            FormField("MachineDetectionTimeout", machineDetectionTimeout),
+            FormField("MachineDetectionSpeechThreshold", machineDetectionSpeechThreshold),
+            FormField("MachineDetectionSpeechEndThreshold", machineDetectionSpeechEndThreshold),
+            FormField("MachineDetectionSilenceTimeout", machineDetectionSilenceTimeout),
+            FormField("AmdStatusCallback", amdStatusCallback),
+            FormField("AmdStatusCallbackMethod", amdStatusCallbackMethod?.rawValue),
         ]
+        for event in conferenceRecordingStatusCallbackEvent ?? [] {
+            fields.append(FormField("ConferenceRecordingStatusCallbackEvent", event))
+        }
+        return fields
     }
 }

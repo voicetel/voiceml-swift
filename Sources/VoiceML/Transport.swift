@@ -309,8 +309,12 @@ public final class Transport: Sendable {
     /// are followed manually: the `Authorization` header is **never** sent on a
     /// redirect leg, and a downgrade from https is refused. The first request is an
     /// authenticated GET on the API host; subsequent legs are unauthenticated.
-    func fetchBytes(path: String, jsonSuffix: Bool = true) async throws -> (Data, HTTPURLResponse) {
-        let url = buildURL(path: path, query: [], jsonSuffix: jsonSuffix)
+    func fetchBytes(
+        path: String,
+        query: [QueryItem] = [],
+        jsonSuffix: Bool = true
+    ) async throws -> (Data, HTTPURLResponse) {
+        let url = buildURL(path: path, query: query, jsonSuffix: jsonSuffix)
         var urlReq = URLRequest(url: url)
         urlReq.httpMethod = "GET"
         urlReq.timeoutInterval = resourceTimeout
@@ -474,6 +478,9 @@ public final class Transport: Sendable {
         let sendingForm = req.form != nil && !sendingJSON
 
         applyHeaders(&urlReq, sendingJSON: sendingJSON, sendingForm: sendingForm, authenticated: req.authenticated)
+        if req.method == .post, let key = IdempotencyContext.key {
+            urlReq.setValue(key, forHTTPHeaderField: "Idempotency-Key")
+        }
         for (name, value) in req.headers {
             urlReq.setValue(value, forHTTPHeaderField: name)
         }

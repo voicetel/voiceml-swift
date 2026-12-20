@@ -5,6 +5,8 @@ public struct Queue: Codable, Sendable {
     public var accountSid: String?
     public var friendlyName: String?
     public var currentSize: Int?
+    /// The maximum number of calls that can be in the queue. The default is 1000 and
+    /// the maximum is 5000.
     public var maxSize: Int?
     public var averageWaitTime: Int?
     public var dateCreated: String?
@@ -48,6 +50,7 @@ public struct QueueMemberList: Codable, Sendable {
 
 public struct CreateQueueRequest: Sendable {
     public var friendlyName: String
+    /// The maximum number of calls allowed in the queue (1-5000); omitted = 1000.
     public var maxSize: Int?
 
     public init(friendlyName: String, maxSize: Int? = nil) {
@@ -65,6 +68,8 @@ public struct CreateQueueRequest: Sendable {
 
 public struct UpdateQueueRequest: Sendable {
     public var friendlyName: String?
+    /// The maximum number of calls allowed in the queue (1-5000); omitted leaves it
+    /// unchanged.
     public var maxSize: Int?
 
     public init(friendlyName: String? = nil, maxSize: Int? = nil) {

@@ -10,6 +10,7 @@
           "date_updated": null,
           "friendly_name": null,
           "message_status_callback": null,
+          "public_application_connect_enabled": null,
           "sid": null,
           "sms_fallback_method": "GET",
           "sms_fallback_url": null,
@@ -45,6 +46,7 @@
       "date_updated": null,
       "friendly_name": null,
       "message_status_callback": null,
+      "public_application_connect_enabled": null,
       "sid": null,
       "sms_fallback_method": "GET",
       "sms_fallback_url": null,
@@ -70,6 +72,7 @@
       "date_updated": null,
       "friendly_name": null,
       "message_status_callback": null,
+      "public_application_connect_enabled": null,
       "sid": null,
       "sms_fallback_method": "GET",
       "sms_fallback_url": null,
@@ -95,6 +98,7 @@
       "date_updated": null,
       "friendly_name": null,
       "message_status_callback": null,
+      "public_application_connect_enabled": null,
       "sid": null,
       "sms_fallback_method": "GET",
       "sms_fallback_url": null,
@@ -267,7 +271,10 @@
       "request_method": "GET",
       "request_url": null,
       "sid": null,
-      "uri": null
+      "uri": null,
+      "request_variables": null,
+      "response_body": null,
+      "response_headers": null
     }
   },
   "payments.create": {
@@ -1598,7 +1605,10 @@
       "request_method": "GET",
       "request_url": null,
       "sid": null,
-      "uri": null
+      "uri": null,
+      "request_variables": null,
+      "response_body": null,
+      "response_headers": null
     }
   },
   "outgoing_caller_ids.list": {
@@ -4549,17 +4559,11 @@
   "pricing.v1.phoneNumbers.countries.fetch": {
     "__status__": 200,
     "__body__": {
-      "country": "x",
-      "iso_country": "x",
-      "phone_number_prices": [
-        {
-          "base_price": "x",
-          "current_price": "x",
-          "number_type": "local"
-        }
-      ],
-      "price_unit": "x",
-      "url": "x"
+      "country": null,
+      "iso_country": null,
+      "phone_number_prices": null,
+      "price_unit": null,
+      "url": null
     }
   },
   "assistants.v1.policies.list": {

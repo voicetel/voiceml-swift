@@ -288,6 +288,10 @@ public struct UpdateAccountRequest: Sendable {
     public var awsKmsKeyId: String?
     /// IP allow-list, one CIDR prefix per entry (repeated `AllowCidr` keys).
     public var allowCidr: [String]?
+    /// VoiceML extension: upload each call, message, recording and payment record to
+    /// the account's S3 bucket before retention deletes it. Takes effect only when the
+    /// `aws*` fields are complete. Default false.
+    public var retentionBackupEnabled: Bool?
 
     public init(
         friendlyName: String? = nil,
@@ -309,7 +313,8 @@ public struct UpdateAccountRequest: Sendable {
         awsAccessKeyId: String? = nil,
         awsSecretAccessKey: String? = nil,
         awsKmsKeyId: String? = nil,
-        allowCidr: [String]? = nil
+        allowCidr: [String]? = nil,
+        retentionBackupEnabled: Bool? = nil
     ) {
         self.friendlyName = friendlyName
         self.voiceUrl = voiceUrl
@@ -331,6 +336,7 @@ public struct UpdateAccountRequest: Sendable {
         self.awsSecretAccessKey = awsSecretAccessKey
         self.awsKmsKeyId = awsKmsKeyId
         self.allowCidr = allowCidr
+        self.retentionBackupEnabled = retentionBackupEnabled
     }
 
     func formFields() -> [FormField] {
@@ -354,6 +360,7 @@ public struct UpdateAccountRequest: Sendable {
             FormField("AwsAccessKeyId", awsAccessKeyId),
             FormField("AwsSecretAccessKey", awsSecretAccessKey),
             FormField("AwsKmsKeyId", awsKmsKeyId),
+            FormField("RetentionBackupEnabled", retentionBackupEnabled),
         ]
         if let cidrs = allowCidr {
             for c in cidrs {

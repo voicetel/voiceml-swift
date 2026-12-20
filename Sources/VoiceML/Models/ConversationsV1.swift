@@ -936,14 +936,22 @@ public struct ListParticipantConversationParams: Sendable {
     public var identity: String?
     public var address: String?
     public var pageSize: Int?
-    public init(identity: String? = nil, address: String? = nil, pageSize: Int? = nil) {
+    public var page: Int?
+    public var pageToken: String?
+    public init(
+        identity: String? = nil,
+        address: String? = nil,
+        pageSize: Int? = nil,
+        page: Int? = nil,
+        pageToken: String? = nil
+    ) {
         self.identity = identity; self.address = address; self.pageSize = pageSize
+        self.page = page; self.pageToken = pageToken
     }
     public func queryItems() -> [QueryItem] {
         var q: [QueryItem] = []
         if let v = identity { q.append(QueryItem("Identity", v)) }
         if let v = address { q.append(QueryItem("Address", v)) }
-        if let v = pageSize { q.append(QueryItem("PageSize", String(v))) }
-        return q
+        return q + v1PageQueryItems(pageSize: pageSize, page: page, pageToken: pageToken)
     }
 }

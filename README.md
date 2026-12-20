@@ -2,10 +2,10 @@
 
 The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — Twilio-compatible outbound voice and answering-machine-detection from VoiceTel, with `async/await` throughout and `Sendable` types tuned for Swift Concurrency.
 
-![Version](https://img.shields.io/badge/version-0.9.5-blue)
-![Swift](https://img.shields.io/badge/swift-5.9%2B-orange)
+![Version](https://img.shields.io/badge/version-0.9.8-blue)
+![Swift](https://img.shields.io/badge/swift-6.0%2B-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-131%20unit-brightgreen)
+![Tests](https://img.shields.io/badge/tests-231%20tests-brightgreen)
 ![Platforms](https://img.shields.io/badge/platforms-iOS%2015%20%7C%20macOS%2012%20%7C%20tvOS%2015%20%7C%20watchOS%208%20%7C%20Linux-lightgrey)
 
 ## 📚 Table of Contents
@@ -29,7 +29,7 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 ## ✨ Features
 
 ### 🛡️ Strongly Typed End-to-End
-- **Native Swift `Codable` structs** for every one of the 333 API operations — request bodies encoded to `application/x-www-form-urlencoded`, responses decoded via `Foundation.JSONDecoder`, no reflection or codegen.
+- **Native Swift `Codable` structs** for every one of the 346 API operations — request bodies encoded to `application/x-www-form-urlencoded`, responses decoded via `Foundation.JSONDecoder`, no reflection or codegen.
 - **Autocomplete everywhere.** Your IDE knows the shape of every field — `Call.sid`, `Recording.duration`, `Queue.currentSize` are all typed.
 - **Twilio-compatible wire shapes** — `AccountSid`, `From`, `To`, status callbacks, pagination envelopes — match what Twilio's Programmable Voice API documents, with idiomatic Swift names (`accountSid`, `from`, `to`) on the surface.
 
@@ -42,12 +42,13 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 - Built on `URLSession` — no third-party dependencies, works on Linux via `FoundationNetworking`.
 - **Automatic retry** with exponential backoff on 429 / 5xx — honors `Retry-After` headers.
 - **Configurable timeouts** and `maxRetries` per client.
+- **Idempotency keys** — wrap POSTs in `VoiceMLClient.withIdempotencyKey("…") { … }` to send an `Idempotency-Key` header, so a repeated request with the same body replays the first response for up to 24 hours.
 - **HTTP Basic auth** with `AccountSid:apiKey` — the same HTTP Basic positions the Twilio SDKs use. VoiceML issues its own credentials; Twilio-issued credentials do not work here.
 - **Structured exception hierarchy** — `RateLimitError`, `AuthenticationError`, `NotFoundError`, etc. all subclasses of `ApiError` (itself a `VoiceMLError`) you can catch broadly or narrowly with Swift's typed `catch`.
 
 ### 📞 Complete API Coverage
 - **Calls** — originate, fetch, terminate, update + per-call recordings, streams, siprec, transcriptions, notifications, events, and the `/Calls/{sid}/Payments` lifecycle (Pay TwiML companion).
-- **Conferences** — list, fetch, end conferences, plus participants (mute / hold / kick) and conference-scoped recordings.
+- **Conferences** — list, fetch, end or announce to conferences, plus participants (dial with recording and answering-machine detection, mute / hold / announce / kick) and conference-scoped recordings.
 - **Queues** — create, list, update, delete, peek, dequeue (front or specific member).
 - **Applications** — CRUD on stored TwiML + callback bundles.
 - **Recordings** — account-wide list, metadata fetch, audio fetch (follows S3 redirect), delete.
@@ -61,7 +62,7 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 - **Diagnostics** — `/health` deep probe, OpenAPI spec.
 
 ### 🧪 Tested
-- **54 unit tests** across smoke and conformance suites — every resource method exercised against a `URLProtocol` mock, every error path checked for the correct typed subclass.
+- **231 tests** across smoke, contract, and conformance suites — all 346 API operations exercised against the vendored OpenAPI 0.9.8 spec (including passes with every nullable response field null and with every one populated) and all 229 independent offline response fixtures, with every error path checked for the correct typed subclass.
 - CI builds with `-warnings-as-errors`; no warning suppression anywhere in the source tree.
 
 ### 📦 Clean Distribution
@@ -77,7 +78,7 @@ Add the dependency to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/voicetel/voiceml-swift", from: "0.7.1.1"),
+    .package(url: "https://github.com/voicetel/voiceml-swift", from: "0.9.8"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
@@ -88,7 +89,7 @@ targets: [
 
 ### Requirements
 
-- Swift 5.9 or later
+- Swift 6.0 or later
 - Apple platforms: iOS 15+, macOS 12+, tvOS 15+, watchOS 8+
 - Linux: any distribution with the Swift toolchain (Foundation + `FoundationNetworking` only — no Apple-specific dependencies)
 

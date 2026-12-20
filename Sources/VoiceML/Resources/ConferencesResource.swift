@@ -47,6 +47,18 @@ public final class ConferencesResource: Sendable {
         ))
     }
 
+    /// `POST /Conferences/{sid}` — end the conference or announce to it.
+    public func update(
+        conferenceSid: String,
+        body: UpdateConferenceRequest
+    ) async throws -> Conference {
+        try await transport.request(VoiceMLRequest(
+            method: .post,
+            path: path("Conferences", conferenceSid),
+            form: body.formFields()
+        ))
+    }
+
     public func end(
         conferenceSid: String,
         body: EndConferenceRequest = .init()

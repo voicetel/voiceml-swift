@@ -134,19 +134,34 @@ public struct VoiceV1DialingPermissionsSettings: Codable, Sendable {
     public var url: String?
 }
 
-// MARK: - List query params (shared shape — `PageSize` only)
+// MARK: - List query params (shared shape — `PageSize`, `Page`, `PageToken`)
 
-/// Query params for `/v1/...` list endpoints. The Voice v1 list shape
-/// only documents `PageSize`; cursor pagination follows from the `meta`
-/// envelope's `nextPageUrl`.
+/// Query params for `/v1/...` and `/v2/...` list endpoints. Pagination normally
+/// follows the `meta` envelope's `nextPageUrl` (see ``PageClient``); `page` and
+/// `pageToken` let a caller resume from a known cursor.
 public struct ListV1PageParams: Sendable {
     public var pageSize: Int?
-    public init(pageSize: Int? = nil) { self.pageSize = pageSize }
-    public func queryItems() -> [QueryItem] {
-        var q: [QueryItem] = []
-        if let v = pageSize { q.append(QueryItem("PageSize", String(v))) }
-        return q
+    /// Zero-based page index (`Page`), echoed in `meta.page`.
+    public var page: Int?
+    /// Opaque cursor (`PageToken`) taken from a previous page's URL.
+    public var pageToken: String?
+    public init(pageSize: Int? = nil, page: Int? = nil, pageToken: String? = nil) {
+        self.pageSize = pageSize
+        self.page = page
+        self.pageToken = pageToken
     }
+    public func queryItems() -> [QueryItem] {
+        v1PageQueryItems(pageSize: pageSize, page: page, pageToken: pageToken)
+    }
+}
+
+/// `PageSize`, `Page` and `PageToken`, each omitted when nil.
+func v1PageQueryItems(pageSize: Int?, page: Int?, pageToken: String?) -> [QueryItem] {
+    var q: [QueryItem] = []
+    if let v = pageSize { q.append(QueryItem("PageSize", String(v))) }
+    if let v = page { q.append(QueryItem("Page", String(v))) }
+    if let v = pageToken { q.append(QueryItem("PageToken", v)) }
+    return q
 }
 
 // MARK: - Request bodies — IpRecord

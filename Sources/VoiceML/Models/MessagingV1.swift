@@ -67,6 +67,9 @@ public struct CreateMessagingServiceRequest: Sendable {
     public var validityPeriod: Int?
     public var usecase: String?
     public var useInboundWebhookOnNumber: Bool?
+    /// VoiceML extension: when on, the inbound webhook carries
+    /// OptOutType=START|STOP|HELP for keyword matches.
+    public var advancedOptOut: Bool?
 
     public init(
         friendlyName: String,
@@ -84,7 +87,8 @@ public struct CreateMessagingServiceRequest: Sendable {
         synchronousValidation: Bool? = nil,
         validityPeriod: Int? = nil,
         usecase: String? = nil,
-        useInboundWebhookOnNumber: Bool? = nil
+        useInboundWebhookOnNumber: Bool? = nil,
+        advancedOptOut: Bool? = nil
     ) {
         self.friendlyName = friendlyName
         self.inboundRequestUrl = inboundRequestUrl
@@ -102,6 +106,7 @@ public struct CreateMessagingServiceRequest: Sendable {
         self.validityPeriod = validityPeriod
         self.usecase = usecase
         self.useInboundWebhookOnNumber = useInboundWebhookOnNumber
+        self.advancedOptOut = advancedOptOut
     }
 
     public func formFields() -> [FormField] {
@@ -121,6 +126,7 @@ public struct CreateMessagingServiceRequest: Sendable {
         if let v = validityPeriod { f.append(FormField("ValidityPeriod", v)) }
         if let v = usecase { f.append(FormField("Usecase", v)) }
         if let v = useInboundWebhookOnNumber { f.append(FormField("UseInboundWebhookOnNumber", v)) }
+        if let v = advancedOptOut { f.append(FormField("AdvancedOptOut", v)) }
         return f
     }
 }
@@ -143,6 +149,9 @@ public struct UpdateMessagingServiceRequest: Sendable {
     public var validityPeriod: Int?
     public var usecase: String?
     public var useInboundWebhookOnNumber: Bool?
+    /// VoiceML extension: when on, the inbound webhook carries
+    /// OptOutType=START|STOP|HELP for keyword matches.
+    public var advancedOptOut: Bool?
 
     public init(
         friendlyName: String? = nil,
@@ -160,7 +169,8 @@ public struct UpdateMessagingServiceRequest: Sendable {
         synchronousValidation: Bool? = nil,
         validityPeriod: Int? = nil,
         usecase: String? = nil,
-        useInboundWebhookOnNumber: Bool? = nil
+        useInboundWebhookOnNumber: Bool? = nil,
+        advancedOptOut: Bool? = nil
     ) {
         self.friendlyName = friendlyName
         self.inboundRequestUrl = inboundRequestUrl
@@ -178,6 +188,7 @@ public struct UpdateMessagingServiceRequest: Sendable {
         self.validityPeriod = validityPeriod
         self.usecase = usecase
         self.useInboundWebhookOnNumber = useInboundWebhookOnNumber
+        self.advancedOptOut = advancedOptOut
     }
 
     public func formFields() -> [FormField] {
@@ -198,6 +209,7 @@ public struct UpdateMessagingServiceRequest: Sendable {
         if let v = validityPeriod { f.append(FormField("ValidityPeriod", v)) }
         if let v = usecase { f.append(FormField("Usecase", v)) }
         if let v = useInboundWebhookOnNumber { f.append(FormField("UseInboundWebhookOnNumber", v)) }
+        if let v = advancedOptOut { f.append(FormField("AdvancedOptOut", v)) }
         return f
     }
 }
