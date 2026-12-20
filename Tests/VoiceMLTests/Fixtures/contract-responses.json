@@ -1671,7 +1671,7 @@
       "uri": null
     }
   },
-  "callTranscriptions.create": {
+  "transcriptions.create": {
     "__status__": 200,
     "__body__": {
       "sid": null,
@@ -1683,7 +1683,7 @@
       "uri": null
     }
   },
-  "callTranscriptions.update": {
+  "transcriptions.update": {
     "__status__": 200,
     "__body__": {
       "sid": null,

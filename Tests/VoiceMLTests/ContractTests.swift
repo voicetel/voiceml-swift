@@ -19,8 +19,8 @@ import FoundationNetworking
 //   5. the synthesized spec response decodes into the SDK's response model
 //      (nullability / unknown-enum tolerance).
 //
-// The final assertion is coverage: every one of the spec's 333 operations must be
-// exercised (333/333).
+// The final assertion is coverage: every one of the spec's 346 operations must be
+// exercised (346/346).
 
 final class VoiceMLContractTests: XCTestCase {
 
@@ -304,8 +304,8 @@ final class VoiceMLContractTests: XCTestCase {
         reg("streams.update") { c in _ = try await c.calls.stopStream(callSid: Self.callSid, streamSid: Self.sid) }
         reg("siprec.create") { c in _ = try await c.calls.startSiprec(callSid: Self.callSid) }
         reg("siprec.update") { c in _ = try await c.calls.stopSiprec(callSid: Self.callSid, siprecSid: Self.sid) }
-        reg("callTranscriptions.create") { c in _ = try await c.calls.startTranscription(callSid: Self.callSid) }
-        reg("callTranscriptions.update") { c in _ = try await c.calls.stopTranscription(callSid: Self.callSid, transcriptionSid: Self.sid) }
+        reg("transcriptions.create") { c in _ = try await c.calls.startTranscription(callSid: Self.callSid) }
+        reg("transcriptions.update") { c in _ = try await c.calls.stopTranscription(callSid: Self.callSid, transcriptionSid: Self.sid) }
         reg("transcriptions.listAccount") { c in _ = try await c.transcriptions.list() }
         reg("transcription.fetch") { c in _ = try await c.transcriptions.fetch(sid: Self.sid) }
         reg("transcription.delete") { c in try await c.transcriptions.delete(sid: Self.sid) }
@@ -313,15 +313,15 @@ final class VoiceMLContractTests: XCTestCase {
         reg("recording.transcription.fetch") { c in _ = try await c.recordings.transcriptions(recordingSid: Self.recordingSid).fetch(sid: Self.sid) }
         reg("recording.transcription.delete") { c in try await c.recordings.transcriptions(recordingSid: Self.recordingSid).delete(sid: Self.sid) }
         // -- Payments
-        reg("payments.create") { c in _ = try await c.calls.startPayment(callSid: Self.callSid) }
-        reg("payments.update") { c in _ = try await c.calls.updatePayment(callSid: Self.callSid, paymentSid: Self.paymentSid, .init(status: .complete)) }
+        reg("payments.create") { c in _ = try await c.calls.startPayment(callSid: Self.callSid, .init(idempotencyKey: "contract-payment-create", statusCallback: "https://example.com/payment-status")) }
+        reg("payments.update") { c in _ = try await c.calls.updatePayment(callSid: Self.callSid, paymentSid: Self.paymentSid, .init(idempotencyKey: "contract-payment-update", statusCallback: "https://example.com/payment-status", status: .complete)) }
         // -- Notifications / Events
         reg("callNotifications.list") { c in _ = try await c.calls.listNotifications(callSid: Self.callSid) }
         reg("callNotifications.fetch") { c in _ = try await c.calls.getNotification(callSid: Self.callSid, notificationSid: Self.sid) }
         reg("notifications.list") { c in _ = try await c.notifications.list() }
         reg("notifications.fetch") { c in _ = try await c.notifications.get(Self.sid) }
         reg("callEvents.list") { c in _ = try await c.calls.listEvents(callSid: Self.callSid) }
-        reg("userDefinedMessages.create") { c in try await c.calls.sendUserDefinedMessage(callSid: Self.callSid) }
+        reg("userDefinedMessages.create") { c in try await c.calls.sendUserDefinedMessage(callSid: Self.callSid, payload: ["Content": "{\"hello\":\"world\"}"]) }
         // -- Conference recordings
         reg("conferenceRecordings.list") { c in _ = try await c.conferences.listRecordings(conferenceSid: Self.conferenceSid) }
         reg("conferenceRecordings.create") { c in _ = try await c.conferences.startRecording(conferenceSid: Self.conferenceSid) }
@@ -569,8 +569,8 @@ final class VoiceMLContractTests: XCTestCase {
         let regIds = Set(entries.map(\.opId))
         XCTAssertEqual(specIds.subtracting(regIds).sorted(), [], "spec ops with no SDK invocation")
         XCTAssertEqual(regIds.subtracting(specIds).sorted(), [], "registry entries matching no spec op")
-        XCTAssertEqual(specIds.count, 333, "expected 333 spec operations")
-        XCTAssertEqual(entries.count, specIds.count, "333/333 coverage")
+        XCTAssertEqual(specIds.count, 346, "expected 346 spec operations")
+        XCTAssertEqual(entries.count, specIds.count, "346/346 coverage")
 
         let cfg = URLSessionConfiguration.ephemeral
         cfg.protocolClasses = [MockURLProtocol.self]
