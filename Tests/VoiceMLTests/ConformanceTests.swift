@@ -571,8 +571,8 @@ final class ConformanceTests: XCTestCase {
                 XCTAssertFalse(record.apiVersion?.isEmpty ?? true, "\(label): UsageRecord.api_version")
                 XCTAssertFalse(record.asOf?.isEmpty ?? true, "\(label): UsageRecord.as_of")
                 XCTAssertFalse(record.category?.isEmpty ?? true, "\(label): UsageRecord.category")
-                // These live Twilio values are intentionally outside b6ee86d1's
-                // narrower enum; the open model preserves the observed wire shape.
+                // Canonical 0.9.7 keeps category open; pin these observed wire
+                // values so the model cannot be narrowed again.
                 if opId == "ListUsageRecord" {
                     XCTAssertEqual(record.category, "calleridlookups", "\(label): observed Usage category")
                 } else {
