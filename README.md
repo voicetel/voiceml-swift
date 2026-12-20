@@ -46,7 +46,7 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 - **HTTP Basic auth** with `AccountSid:apiKey` — the same HTTP Basic positions the Twilio SDKs use. VoiceML issues its own credentials; Twilio-issued credentials do not work here.
 - **Structured exception hierarchy** — `RateLimitError`, `AuthenticationError`, `NotFoundError`, etc. all subclasses of `ApiError` (itself a `VoiceMLError`) you can catch broadly or narrowly with Swift's typed `catch`.
 
-### 📞 Complete API Coverage
+### 📞 API Resources
 - **Calls** — originate, fetch, terminate, update + per-call recordings, streams, siprec, transcriptions, notifications, events, and the `/Calls/{sid}/Payments` lifecycle (Pay TwiML companion).
 - **Conferences** — list, fetch, end or announce to conferences, plus participants (dial with recording and answering-machine detection, mute / hold / announce / kick) and conference-scoped recordings.
 - **Queues** — create, list, update, delete, peek, dequeue (front or specific member).
@@ -62,7 +62,7 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 - **Diagnostics** — `/health` deep probe, OpenAPI spec.
 
 ### 🧪 Tested
-- **231 tests** across smoke, contract, and conformance suites — all 346 API operations exercised against the vendored OpenAPI 0.9.8 spec (including passes with every nullable response field null and with every one populated) and all 229 independent offline response fixtures, with every error path checked for the correct typed subclass.
+- **Verified source snapshot:** at [`0c06909`](https://github.com/voicetel/voiceml-swift/commit/0c069096b2019045d30779d8f4d11a370d3a495a), **231 tests** pass across smoke, contract, and conformance suites: **346/346 operations** against the vendored OpenAPI 0.9.8 document (including nullable-response passes) and **229/229 offline fixtures** (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not establish live runtime parity.
 - CI builds with `-warnings-as-errors`; no warning suppression anywhere in the source tree.
 
 ### 📦 Clean Distribution
