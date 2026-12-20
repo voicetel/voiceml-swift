@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.9.9] - 2026-12-20
+
+Rebuilt against canonical OpenAPI 0.9.9. The vendored spec declares 346 operations.
+
+### Added
+- `trim` on `StartRecordingRequest` (`POST /Calls/{sid}/Recordings`): an open
+  string matching canonical 0.9.9. `trim-silence` trims leading and trailing
+  silence from the finished recording; `do-not-trim` (the REST default, unlike
+  the `<Record>` verb) trims nothing; any other spelling is forwarded verbatim
+  and trims nothing, as live Twilio accepts every spelling.
+
 ## [0.9.8] - 2026-12-20
 
 Rebuilt against canonical OpenAPI 0.9.8; 0.9.6 and 0.9.7 were never released, so
