@@ -1,0 +1,6 @@
+{
+  "code": 20404,
+  "message": "The requested resource /2010-04-01/Accounts/\u003caccount\u003e/Recordings/\u003cRE#1\u003e.json was not found",
+  "more_info": "https://www.twilio.com/docs/errors/20404",
+  "status": 404
+}

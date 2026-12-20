@@ -1,0 +1,63 @@
+{
+  "conferences": [
+    {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "api_version": "2010-04-01",
+      "call_sid_ending_conference": null,
+      "date_created": "Tue, 07 Jul 2020 11:23:45 +0000",
+      "date_updated": "Tue, 07 Jul 2020 11:23:45 +0000",
+      "friendly_name": "friendly_name",
+      "reason_conference_ended": null,
+      "region": "jp1",
+      "sid": "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "in-progress",
+      "subresource_uris": {
+        "participants": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Participants.json",
+        "recordings": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Recordings.json"
+      },
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
+    },
+    {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "api_version": "2010-04-01",
+      "call_sid_ending_conference": null,
+      "date_created": "Tue, 07 Jul 2020 11:23:45 +0000",
+      "date_updated": "Tue, 07 Jul 2020 11:23:45 +0000",
+      "friendly_name": "MyRoom",
+      "reason_conference_ended": null,
+      "region": "de1",
+      "sid": "CFbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "status": "in-progress",
+      "subresource_uris": {
+        "participants": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/Participants.json",
+        "recordings": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/Recordings.json"
+      },
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.json"
+    },
+    {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "api_version": "2010-04-01",
+      "call_sid_ending_conference": "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "date_created": "Tue, 07 Jul 2020 11:23:45 +0000",
+      "date_updated": "Tue, 07 Jul 2020 11:23:45 +0000",
+      "friendly_name": "FRIEND",
+      "reason_conference_ended": "participant-with-end-conference-on-exit-left",
+      "region": "br1",
+      "sid": "CFcccccccccccccccccccccccccccccccc",
+      "status": "completed",
+      "subresource_uris": {
+        "participants": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFcccccccccccccccccccccccccccccccc/Participants.json",
+        "recordings": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFcccccccccccccccccccccccccccccccc/Recordings.json"
+      },
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFcccccccccccccccccccccccccccccccc.json"
+    }
+  ],
+  "end": 2,
+  "first_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences.json?DateCreated=2020-07-07\u0026PageSize=3\u0026Page=0",
+  "next_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences.json?DateCreated=2020-07-07\u0026PageSize=3\u0026Page=1\u0026PageToken=PACFcccccccccccccccccccccccccccccccc",
+  "page": 0,
+  "page_size": 3,
+  "previous_page_uri": null,
+  "start": 0,
+  "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences.json?DateCreated=2020-07-07\u0026PageSize=3\u0026Page=0"
+}

@@ -172,7 +172,7 @@ final class VoiceMLSmokeTests: XCTestCase {
     // MARK: - Module surface
 
     func testVersion() {
-        XCTAssertEqual(voiceMLVersion, "0.9.5")
+        XCTAssertEqual(voiceMLVersion, "0.9.6")
     }
 
     func testRequiresAccountSidAndApiKey() {
@@ -385,7 +385,7 @@ final class VoiceMLSmokeTests: XCTestCase {
         let c = try makeClient(maxRetries: 0)
 
         do {
-            try await c.calls.sendUserDefinedMessage(callSid: sid, payload: ["hello": "world"])
+            _ = try await c.calls.sendUserDefinedMessage(callSid: sid, payload: ["hello": "world"])
             XCTFail("expected throw")
         } catch is NotImplementedAPIError {
             // ok
@@ -1107,6 +1107,7 @@ final class VoiceMLSmokeTests: XCTestCase {
             "notifications": [] as [Any],
             "page": 0,
             "page_size": 50,
+            "uri": "/Calls/\(callSid)/Notifications.json",
         ])
         let c = try makeClient()
 
@@ -1282,14 +1283,13 @@ final class VoiceMLSmokeTests: XCTestCase {
     // MARK: - Payments (v0.7.0)
 
     private func paymentPayload(
-        sid: String = "PY" + String(repeating: "0", count: 32),
+        sid: String = "PK" + String(repeating: "0", count: 32),
         callSid: String = "CA" + String(repeating: "1", count: 32)
     ) -> [String: Any] {
         [
             "sid": sid,
             "account_sid": Self.accountSid,
             "call_sid": callSid,
-            "api_version": "2010-04-01",
             "date_created": "Mon, 19 May 2026 12:00:00 +0000",
             "date_updated": "Mon, 19 May 2026 12:00:00 +0000",
             "uri": "/2010-04-01/Accounts/\(Self.accountSid)/Calls/\(callSid)/Payments/\(sid).json",
@@ -1317,7 +1317,7 @@ final class VoiceMLSmokeTests: XCTestCase {
             validCardTypes: "visa mastercard",
             confirmation: true
         ))
-        XCTAssertTrue(result.sid.hasPrefix("PY"))
+        XCTAssertTrue(result.sid?.hasPrefix("PK") == true)
         XCTAssertEqual(result.callSid, callSid)
 
         let r = MockResponses.shared.captured[0]
@@ -1350,7 +1350,7 @@ final class VoiceMLSmokeTests: XCTestCase {
 
     func testCallsUpdatePaymentStatusComplete() async throws {
         let callSid = "CA" + String(repeating: "2", count: 32)
-        let paySid = "PY" + String(repeating: "1", count: 32)
+        let paySid = "PK" + String(repeating: "1", count: 32)
         enqueueJSON(paymentPayload(sid: paySid, callSid: callSid), status: 202)
         let c = try makeClient()
 
@@ -1375,7 +1375,7 @@ final class VoiceMLSmokeTests: XCTestCase {
 
     func testCallsUpdatePaymentCaptureSecurityCode() async throws {
         let callSid = "CA" + String(repeating: "3", count: 32)
-        let paySid = "PY" + String(repeating: "2", count: 32)
+        let paySid = "PK" + String(repeating: "2", count: 32)
         enqueueJSON(paymentPayload(sid: paySid, callSid: callSid), status: 202)
         let c = try makeClient()
 

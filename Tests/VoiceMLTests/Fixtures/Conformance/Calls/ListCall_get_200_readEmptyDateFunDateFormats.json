@@ -1,0 +1,11 @@
+{
+  "calls": [],
+  "end": 0,
+  "first_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls.json?EndTime%3C=2019-06-11+22%3A05%3A25.000\u0026Status=completed\u0026From=%2B987654321\u0026To=%2B123456789\u0026ParentCallSid=CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u0026StartTime%3C=06%2F11%2F2019+22%3A05%3A25+MST\u0026PageSize=2\u0026Page=0",
+  "next_page_uri": null,
+  "page": 0,
+  "page_size": 2,
+  "previous_page_uri": null,
+  "start": 0,
+  "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls.json?EndTime%3C=2019-06-11+22%3A05%3A25.000\u0026Status=completed\u0026From=%2B987654321\u0026To=%2B123456789\u0026ParentCallSid=CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u0026StartTime%3C=06%2F11%2F2019+22%3A05%3A25+MST\u0026PageSize=2\u0026Page=0"
+}

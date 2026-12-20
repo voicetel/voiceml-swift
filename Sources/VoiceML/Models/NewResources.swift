@@ -11,7 +11,9 @@ public struct UsageRecord: Codable, Sendable {
     public var accountSid: String?
     public var apiVersion: String?
     public var asOf: String?
-    /// Usage category (`calls`, `sms`, `totalprice`, …).
+    /// Usage category. Kept open because the origin/master Twilio fixtures include
+    /// `calleridlookups` and `sms-inbound-shortcode`, which are absent from the
+    /// canonical 0.9.6 enum.
     public var category: String?
     /// Number of usage events, as a string.
     public var count: String?
@@ -33,8 +35,8 @@ public struct UsageRecord: Codable, Sendable {
 /// Page of usage records in the standard envelope.
 public struct UsageRecordList: Codable, Sendable {
     public var usageRecords: [UsageRecord]
-    public var page: Int?
-    public var pageSize: Int?
+    public var page: Int
+    public var pageSize: Int
     public var start: Int?
     public var end: Int?
     public var firstPageUri: String?

@@ -1,0 +1,6 @@
+{
+  "code": 16028,
+  "message": "Participant to be whispered is not present in the conference",
+  "more_info": "https://www.twilio.com/docs/errors/16028",
+  "status": 409
+}

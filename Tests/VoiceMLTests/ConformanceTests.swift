@@ -5,11 +5,12 @@ import XCTest
 // Go (voiceml-go-sdk@d6ac75c), Python (voiceml-python-sdk), TypeScript
 // (voiceml-node-sdk@a11b0a1), Java (voiceml-java-sdk@9178659), C#
 // (voiceml-csharp-sdk@087679f), PHP (voiceml-php-sdk@4267511), and Ruby
-// (voiceml-ruby-sdk@203e555) harnesses: load 132 canonical Twilio
+// (voiceml-ruby-sdk@203e555) harnesses: load all 229 canonical Twilio
 // response examples from callBroadcast's
 // cmd/twilio-conformance-fixtures, decode each into the matching SDK
-// model via JSONDecoder, assert key fields. SKIPPED unless
-// VOICEML_CONFORMANCE_FIXTURES env points at the corpus.
+// model via JSONDecoder, assert key fields. The exact origin/master corpus is
+// vendored under Fixtures/Conformance; VOICEML_CONFORMANCE_FIXTURES can override
+// it with another read-only export. No operation is skipped.
 //
 // Strictness: Codable + JSONDecoder throws on type mismatch, missing
 // required (non-optional) properties, and unknown enum values — same
@@ -24,20 +25,6 @@ import XCTest
 final class ConformanceTests: XCTestCase {
 
     private static let fixturesEnv = "VOICEML_CONFORMANCE_FIXTURES"
-
-    // Operation IDs with no SDK model — same skip set as the other SDKs.
-    private static let skipOps: Set<String> = [
-        "ListCallEvent",
-        "ListCallNotification",
-        "FetchCallNotification",
-        "ListNotification",
-        "FetchNotification",
-        "CreateUserDefinedMessage",
-        "CreateMessage",
-        "FetchMessage",
-        "ListMessage",
-        "UpdateMessage",
-    ]
 
     private struct ConformanceEntry: Decodable {
         let resource: String
@@ -122,13 +109,20 @@ final class ConformanceTests: XCTestCase {
     }
 
     func testTwilioFixtureConformance() throws {
-        guard let root = ProcessInfo.processInfo.environment[Self.fixturesEnv], !root.isEmpty else {
-            throw XCTSkip("\(Self.fixturesEnv) not set; skipping conformance fixtures")
+        let root: String
+        if let configured = ProcessInfo.processInfo.environment[Self.fixturesEnv], !configured.isEmpty {
+            root = configured
+        } else {
+            root = URL(fileURLWithPath: #filePath, isDirectory: false)
+                .deletingLastPathComponent()
+                .appendingPathComponent("Fixtures/Conformance")
+                .path
         }
         let rootURL = URL(fileURLWithPath: root)
         let indexURL = rootURL.appendingPathComponent("index.json")
         guard FileManager.default.fileExists(atPath: indexURL.path) else {
-            throw XCTSkip("index.json missing at \(indexURL.path)")
+            XCTFail("index.json missing at \(indexURL.path)")
+            return
         }
 
         // index.json uses snake_case keys for the entry metadata.
@@ -136,7 +130,9 @@ final class ConformanceTests: XCTestCase {
         indexDecoder.keyDecodingStrategy = .useDefaultKeys
         let indexData = try Data(contentsOf: indexURL)
         let entries = try indexDecoder.decode([ConformanceEntry].self, from: indexData)
-        XCTAssertFalse(entries.isEmpty, "empty fixture corpus")
+        XCTAssertEqual(entries.count, 229, "the complete origin/master fixture index must be present")
+        let successCount = entries.filter { (Int($0.status) ?? 0) < 400 }.count
+        XCTAssertEqual(successCount, 224, "every successful origin/master fixture must be present")
         let errorCount = entries.filter { (Int($0.status) ?? 0) >= 400 }.count
         guard errorCount == Self.errorFixtures.count else {
             XCTFail("error fixture count = \(errorCount), want \(Self.errorFixtures.count) explicit expectations")
@@ -147,7 +143,6 @@ final class ConformanceTests: XCTestCase {
 
         for entry in entries {
             let isError = (Int(entry.status) ?? 0) >= 400
-            if !isError && Self.skipOps.contains(entry.operationId) { continue }
             let fixtureURL = rootURL.appendingPathComponent(entry.file)
             let body: Data
             do {
@@ -319,9 +314,9 @@ final class ConformanceTests: XCTestCase {
 
         case "CreatePayments", "UpdatePayments":
             let v = try decoder.decode(CallPayment.self, from: body)
-            XCTAssertFalse(v.sid.isEmpty, "\(label): CallPayment.sid")
-            XCTAssertFalse(v.accountSid.isEmpty, "\(label): CallPayment.account_sid")
-            XCTAssertFalse(v.callSid.isEmpty, "\(label): CallPayment.call_sid")
+            XCTAssertFalse(v.sid?.isEmpty ?? true, "\(label): CallPayment.sid")
+            XCTAssertFalse(v.accountSid?.isEmpty ?? true, "\(label): CallPayment.account_sid")
+            XCTAssertFalse(v.callSid?.isEmpty ?? true, "\(label): CallPayment.call_sid")
 
         case "FetchOutgoingCallerId", "UpdateOutgoingCallerId":
             let v = try decoder.decode(OutgoingCallerId.self, from: body)
@@ -435,10 +430,168 @@ final class ConformanceTests: XCTestCase {
              "ListSipAuthCallsIpAccessControlListMapping",
              "ListSipAuthRegistrationsCredentialListMapping":
             let v = try decoder.decode(SipAuthMappingList.self, from: body)
+            XCTAssertTrue(v.pageSize > 0, "\(label): SipAuthMappingList.page_size")
             XCTAssertFalse((v.uri ?? "").isEmpty, "\(label): SipAuthMappingList.uri")
 
+        case "CreateUserDefinedMessage":
+            let v = try decoder.decode(UserDefinedMessage.self, from: body)
+            XCTAssertFalse(v.sid?.isEmpty ?? true, "\(label): UserDefinedMessage.sid")
+            XCTAssertFalse(v.accountSid?.isEmpty ?? true, "\(label): UserDefinedMessage.account_sid")
+            XCTAssertFalse(v.callSid?.isEmpty ?? true, "\(label): UserDefinedMessage.call_sid")
+            XCTAssertFalse(v.dateCreated?.isEmpty ?? true, "\(label): UserDefinedMessage.date_created")
+
+        case "FetchCallNotification", "FetchNotification":
+            let v = try decoder.decode(Notification.self, from: body)
+            XCTAssertFalse(v.sid?.isEmpty ?? true, "\(label): Notification.sid")
+            XCTAssertFalse(v.accountSid?.isEmpty ?? true, "\(label): Notification.account_sid")
+            XCTAssertFalse(v.callSid?.isEmpty ?? true, "\(label): Notification.call_sid")
+            XCTAssertFalse(v.apiVersion?.isEmpty ?? true, "\(label): Notification.api_version")
+            XCTAssertFalse(v.errorCode?.isEmpty ?? true, "\(label): Notification.error_code")
+            XCTAssertFalse(v.log?.isEmpty ?? true, "\(label): Notification.log")
+            XCTAssertFalse(v.messageDate?.isEmpty ?? true, "\(label): Notification.message_date")
+            XCTAssertFalse(v.messageText?.isEmpty ?? true, "\(label): Notification.message_text")
+            XCTAssertFalse(v.moreInfo?.isEmpty ?? true, "\(label): Notification.more_info")
+            XCTAssertNotNil(v.requestUrl, "\(label): Notification.request_url presence")
+            XCTAssertNotNil(v.requestVariables, "\(label): Notification.request_variables presence")
+            XCTAssertNotNil(v.responseBody, "\(label): Notification.response_body presence")
+            XCTAssertNotNil(v.responseHeaders, "\(label): Notification.response_headers presence")
+            XCTAssertFalse(v.uri?.isEmpty ?? true, "\(label): Notification.uri")
+            XCTAssertFalse(v.dateCreated?.isEmpty ?? true, "\(label): Notification.date_created")
+            XCTAssertFalse(v.dateUpdated?.isEmpty ?? true, "\(label): Notification.date_updated")
+
+        case "ListCallNotification", "ListNotification":
+            let v = try decoder.decode(NotificationsList.self, from: body)
+            XCTAssertTrue(v.pageSize > 0, "\(label): NotificationsList.page_size")
+            XCTAssertFalse(v.uri.isEmpty, "\(label): NotificationsList.uri")
+            for notification in v.notifications {
+                XCTAssertFalse(notification.sid?.isEmpty ?? true, "\(label): Notification.sid")
+                XCTAssertFalse(notification.accountSid?.isEmpty ?? true, "\(label): Notification.account_sid")
+                XCTAssertFalse(notification.callSid?.isEmpty ?? true, "\(label): Notification.call_sid")
+                XCTAssertFalse(notification.errorCode?.isEmpty ?? true, "\(label): Notification.error_code")
+                XCTAssertFalse(notification.messageDate?.isEmpty ?? true, "\(label): Notification.message_date")
+                XCTAssertFalse(notification.uri?.isEmpty ?? true, "\(label): Notification.uri")
+            }
+
+        case "ListCallEvent":
+            let v = try decoder.decode(EventsList.self, from: body)
+            XCTAssertTrue(v.pageSize > 0, "\(label): EventsList.page_size")
+            XCTAssertFalse(v.uri.isEmpty, "\(label): EventsList.uri")
+            for event in v.events {
+                let request = try XCTUnwrap(event.request, "\(label): CallEvent.request presence")
+                let response = try XCTUnwrap(event.response, "\(label): CallEvent.response presence")
+                XCTAssertFalse(request.method.isEmpty, "\(label): CallEvent.request.method")
+                XCTAssertFalse(request.parameters.isEmpty, "\(label): CallEvent.request.parameters")
+                XCTAssertFalse(request.url.isEmpty, "\(label): CallEvent.request.url")
+                XCTAssertFalse(response.contentType.isEmpty, "\(label): CallEvent.response.content_type")
+                XCTAssertFalse(response.dateCreated.isEmpty, "\(label): CallEvent.response.date_created")
+                XCTAssertTrue(response.requestDuration >= 0, "\(label): CallEvent.response.request_duration")
+                XCTAssertFalse(response.responseBody.isEmpty, "\(label): CallEvent.response.response_body")
+                XCTAssertTrue(response.responseCode >= 100, "\(label): CallEvent.response.response_code")
+            }
+
+        case "CreateMessage", "FetchMessage", "UpdateMessage":
+            let v = try decoder.decode(Message.self, from: body)
+            XCTAssertFalse(v.sid?.isEmpty ?? true, "\(label): Message.sid")
+            XCTAssertFalse(v.accountSid?.isEmpty ?? true, "\(label): Message.account_sid")
+            XCTAssertFalse(v.apiVersion?.isEmpty ?? true, "\(label): Message.api_version")
+            XCTAssertFalse(v.to?.isEmpty ?? true, "\(label): Message.to")
+            XCTAssertFalse(v.status.isEmpty, "\(label): Message.status")
+            XCTAssertFalse(v.numSegments?.isEmpty ?? true, "\(label): Message.num_segments")
+            XCTAssertFalse(v.numMedia?.isEmpty ?? true, "\(label): Message.num_media")
+            XCTAssertFalse(v.direction.isEmpty, "\(label): Message.direction")
+            XCTAssertFalse(v.dateCreated?.isEmpty ?? true, "\(label): Message.date_created")
+            XCTAssertFalse(v.dateUpdated?.isEmpty ?? true, "\(label): Message.date_updated")
+            XCTAssertFalse(v.uri?.isEmpty ?? true, "\(label): Message.uri")
+
+        case "ListMessage":
+            let v = try decoder.decode(MessageList.self, from: body)
+            XCTAssertTrue(v.pageSize > 0, "\(label): MessageList.page_size")
+            XCTAssertFalse(v.uri?.isEmpty ?? true, "\(label): MessageList.uri")
+            for message in v.messages {
+                XCTAssertFalse(message.sid?.isEmpty ?? true, "\(label): Message.sid")
+                XCTAssertFalse(message.accountSid?.isEmpty ?? true, "\(label): Message.account_sid")
+                XCTAssertFalse(message.to?.isEmpty ?? true, "\(label): Message.to")
+                XCTAssertFalse(message.status.isEmpty, "\(label): Message.status")
+                XCTAssertFalse(message.direction.isEmpty, "\(label): Message.direction")
+                XCTAssertFalse(message.uri?.isEmpty ?? true, "\(label): Message.uri")
+            }
+
+        case "CreateUserDefinedMessageSubscription":
+            let v = try decoder.decode(UserDefinedMessageSubscription.self, from: body)
+            XCTAssertFalse(v.sid?.isEmpty ?? true, "\(label): UserDefinedMessageSubscription.sid")
+            XCTAssertFalse(v.accountSid?.isEmpty ?? true, "\(label): UserDefinedMessageSubscription.account_sid")
+            XCTAssertFalse(v.callSid?.isEmpty ?? true, "\(label): UserDefinedMessageSubscription.call_sid")
+            XCTAssertFalse(v.dateCreated?.isEmpty ?? true, "\(label): UserDefinedMessageSubscription.date_created")
+            XCTAssertFalse(v.uri?.isEmpty ?? true, "\(label): UserDefinedMessageSubscription.uri")
+
+        case "CreateNewKey":
+            let v = try decoder.decode(NewKey.self, from: body)
+            XCTAssertFalse(v.sid?.isEmpty ?? true, "\(label): NewKey.sid")
+            XCTAssertFalse(v.friendlyName?.isEmpty ?? true, "\(label): NewKey.friendly_name")
+            XCTAssertFalse(v.dateCreated?.isEmpty ?? true, "\(label): NewKey.date_created")
+            XCTAssertFalse(v.dateUpdated?.isEmpty ?? true, "\(label): NewKey.date_updated")
+            XCTAssertFalse(v.secret?.isEmpty ?? true, "\(label): NewKey.secret")
+
+        case "FetchKey", "UpdateKey":
+            let v = try decoder.decode(Key.self, from: body)
+            XCTAssertFalse(v.sid?.isEmpty ?? true, "\(label): Key.sid")
+            XCTAssertFalse(v.friendlyName?.isEmpty ?? true, "\(label): Key.friendly_name")
+            XCTAssertFalse(v.dateCreated?.isEmpty ?? true, "\(label): Key.date_created")
+            XCTAssertFalse(v.dateUpdated?.isEmpty ?? true, "\(label): Key.date_updated")
+
+        case "ListKey":
+            let v = try decoder.decode(KeyList.self, from: body)
+            XCTAssertEqual(v.pageSize, 50, "\(label): KeyList.page_size")
+            XCTAssertFalse(v.firstPageUri?.isEmpty ?? true, "\(label): KeyList.first_page_uri")
+            XCTAssertFalse(v.uri?.isEmpty ?? true, "\(label): KeyList.uri")
+            for key in v.keys {
+                XCTAssertFalse(key.sid?.isEmpty ?? true, "\(label): KeyList.keys[].sid")
+                XCTAssertFalse(key.friendlyName?.isEmpty ?? true, "\(label): KeyList.keys[].friendly_name")
+            }
+
+        case "CreateMessageFeedback":
+            let v = try decoder.decode(MessageFeedback.self, from: body)
+            XCTAssertFalse(v.accountSid?.isEmpty ?? true, "\(label): MessageFeedback.account_sid")
+            XCTAssertFalse(v.messageSid?.isEmpty ?? true, "\(label): MessageFeedback.message_sid")
+            XCTAssertFalse(v.outcome.isEmpty, "\(label): MessageFeedback.outcome")
+            XCTAssertFalse(v.dateCreated?.isEmpty ?? true, "\(label): MessageFeedback.date_created")
+            XCTAssertFalse(v.dateUpdated?.isEmpty ?? true, "\(label): MessageFeedback.date_updated")
+            XCTAssertFalse(v.uri?.isEmpty ?? true, "\(label): MessageFeedback.uri")
+
+        case "ListUsageRecord", "ListUsageRecordAllTime", "ListUsageRecordDaily",
+             "ListUsageRecordLastMonth", "ListUsageRecordMonthly", "ListUsageRecordThisMonth",
+             "ListUsageRecordToday", "ListUsageRecordYearly", "ListUsageRecordYesterday":
+            let v = try decoder.decode(UsageRecordList.self, from: body)
+            XCTAssertTrue(v.page >= 0, "\(label): UsageRecordList.page")
+            XCTAssertTrue(v.pageSize > 0, "\(label): UsageRecordList.page_size")
+            XCTAssertFalse(v.firstPageUri?.isEmpty ?? true, "\(label): UsageRecordList.first_page_uri")
+            XCTAssertFalse(v.uri?.isEmpty ?? true, "\(label): UsageRecordList.uri")
+            for record in v.usageRecords {
+                XCTAssertFalse(record.accountSid?.isEmpty ?? true, "\(label): UsageRecord.account_sid")
+                XCTAssertFalse(record.apiVersion?.isEmpty ?? true, "\(label): UsageRecord.api_version")
+                XCTAssertFalse(record.asOf?.isEmpty ?? true, "\(label): UsageRecord.as_of")
+                XCTAssertFalse(record.category?.isEmpty ?? true, "\(label): UsageRecord.category")
+                // These live Twilio values are intentionally outside b6ee86d1's
+                // narrower enum; the open model preserves the observed wire shape.
+                if opId == "ListUsageRecord" {
+                    XCTAssertEqual(record.category, "calleridlookups", "\(label): observed Usage category")
+                } else {
+                    XCTAssertEqual(record.category, "sms-inbound-shortcode", "\(label): observed Usage category")
+                }
+                XCTAssertNotNil(record.countUnit, "\(label): UsageRecord.count_unit")
+                XCTAssertFalse(record.description?.isEmpty ?? true, "\(label): UsageRecord.description")
+                XCTAssertFalse(record.startDate?.isEmpty ?? true, "\(label): UsageRecord.start_date")
+                XCTAssertFalse(record.endDate?.isEmpty ?? true, "\(label): UsageRecord.end_date")
+                XCTAssertFalse(record.price?.isEmpty ?? true, "\(label): UsageRecord.price")
+                XCTAssertFalse(record.priceUnit?.isEmpty ?? true, "\(label): UsageRecord.price_unit")
+                XCTAssertEqual(record.subresourceUris?.count, 8, "\(label): UsageRecord.subresource_uris")
+                XCTAssertFalse(record.uri?.isEmpty ?? true, "\(label): UsageRecord.uri")
+                XCTAssertFalse(record.usage?.isEmpty ?? true, "\(label): UsageRecord.usage")
+                XCTAssertFalse(record.usageUnit?.isEmpty ?? true, "\(label): UsageRecord.usage_unit")
+            }
+
         default:
-            XCTFail("conformance harness: no mapping for operation_id=\(opId). Add a case or extend skipOps.")
+            XCTFail("conformance harness: no mapping for operation_id=\(opId). Add an explicit mapping; operations are never skipped.")
         }
     }
 }

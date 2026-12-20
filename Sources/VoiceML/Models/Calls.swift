@@ -90,6 +90,7 @@ public struct Call: Codable, Sendable {
     public var groupSid: String?
     public var queueTime: String?
     public var trunkSid: String?
+    public var stirVerstat: String?
     public var dateCreated: String?
     public var dateUpdated: String?
     public var uri: String?
@@ -154,6 +155,8 @@ public struct CreateCallRequest: Sendable {
     public var byoc: String?
     public var asyncAmd: Bool?
     public var callToken: String?
+    public var callerDisplayName: String?
+    public var clientNotificationUrl: String?
 
     public init(
         to: String,
@@ -190,7 +193,9 @@ public struct CreateCallRequest: Sendable {
         sipAuthPassword: String? = nil,
         byoc: String? = nil,
         asyncAmd: Bool? = nil,
-        callToken: String? = nil
+        callToken: String? = nil,
+        callerDisplayName: String? = nil,
+        clientNotificationUrl: String? = nil
     ) {
         self.to = to
         self.from = from
@@ -227,6 +232,8 @@ public struct CreateCallRequest: Sendable {
         self.byoc = byoc
         self.asyncAmd = asyncAmd
         self.callToken = callToken
+        self.callerDisplayName = callerDisplayName
+        self.clientNotificationUrl = clientNotificationUrl
     }
 
     /// Render as form fields in the wire order.
@@ -273,6 +280,8 @@ public struct CreateCallRequest: Sendable {
             FormField("Byoc", byoc),
             FormField("AsyncAmd", asyncAmd),
             FormField("CallToken", callToken),
+            FormField("CallerDisplayName", callerDisplayName),
+            FormField("ClientNotificationUrl", clientNotificationUrl),
         ])
         return fields
     }
@@ -485,6 +494,10 @@ public struct Notification: Codable, Sendable {
     public var moreInfo: String?
     public var requestMethod: String?
     public var requestUrl: String?
+    /// Twilio's notification fixtures also carry these diagnostic details.
+    public var requestVariables: String?
+    public var responseBody: String?
+    public var responseHeaders: String?
     public var uri: String?
     public var dateCreated: String?
     public var dateUpdated: String?
@@ -493,29 +506,29 @@ public struct Notification: Codable, Sendable {
 /// Page of notifications, in the standard list envelope.
 public struct NotificationsList: Codable, Sendable {
     public var notifications: [Notification]
-    public var page: Int?
-    public var pageSize: Int?
+    public var page: Int
+    public var pageSize: Int
     public var start: Int?
     public var end: Int?
     public var firstPageUri: String?
     public var nextPageUri: String?
     public var previousPageUri: String?
-    public var uri: String?
+    public var uri: String
 }
 
 /// One leg of a per-call lifecycle event: the recorded REST request or response.
 public struct CallEventRequest: Codable, Sendable {
-    public var method: String?
-    public var parameters: [String: String]?
-    public var url: String?
+    public var method: String
+    public var parameters: [String: String]
+    public var url: String
 }
 
 public struct CallEventResponse: Codable, Sendable {
-    public var contentType: String?
-    public var dateCreated: String?
-    public var requestDuration: Int?
-    public var responseBody: String?
-    public var responseCode: Int?
+    public var contentType: String
+    public var dateCreated: String
+    public var requestDuration: Int
+    public var responseBody: String
+    public var responseCode: Int
 }
 
 /// Twilio-compatible per-call lifecycle event — one row per REST request/response
@@ -528,12 +541,12 @@ public struct CallEvent: Codable, Sendable {
 /// Page of call events, in the standard list envelope.
 public struct EventsList: Codable, Sendable {
     public var events: [CallEvent]
-    public var page: Int?
-    public var pageSize: Int?
+    public var page: Int
+    public var pageSize: Int
     public var start: Int?
     public var end: Int?
     public var firstPageUri: String?
     public var nextPageUri: String?
     public var previousPageUri: String?
-    public var uri: String?
+    public var uri: String
 }

@@ -457,7 +457,7 @@ final class VoiceMLFixTests: XCTestCase {
         let events = try await c.calls.listEvents(callSid: callSid)
         XCTAssertEqual(events.events.count, 1)
         XCTAssertEqual(events.events[0].request?.method, "POST")
-        XCTAssertEqual(events.events[0].request?.parameters?["To"], "+14155550100")
+        XCTAssertEqual(events.events[0].request?.parameters["To"], "+14155550100")
         XCTAssertEqual(events.events[0].response?.responseCode, 201)
         XCTAssertEqual(events.events[0].response?.requestDuration, 12)
     }

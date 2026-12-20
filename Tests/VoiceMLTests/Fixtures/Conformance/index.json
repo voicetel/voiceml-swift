@@ -1,0 +1,2095 @@
+[
+  {
+    "resource": "Accounts",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchAccount",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{Sid}.json",
+    "file": "Accounts/FetchAccount_get_200_fetch.json"
+  },
+  {
+    "resource": "Accounts",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateAccount",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{Sid}.json",
+    "file": "Accounts/UpdateAccount_post_200_update.json"
+  },
+  {
+    "resource": "Accounts",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateAccount",
+    "example_name": "updateWithNumericStatus",
+    "path": "/2010-04-01/Accounts/{Sid}.json",
+    "file": "Accounts/UpdateAccount_post_200_updateWithNumericStatus.json"
+  },
+  {
+    "resource": "Applications",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateApplication",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Applications.json",
+    "file": "Applications/CreateApplication_post_201_create.json"
+  },
+  {
+    "resource": "Applications",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchApplication",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Applications/{Sid}.json",
+    "file": "Applications/FetchApplication_get_200_fetch.json"
+  },
+  {
+    "resource": "Applications",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListApplication",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Applications.json",
+    "file": "Applications/ListApplication_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Applications",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListApplication",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Applications.json",
+    "file": "Applications/ListApplication_get_200_readFull.json"
+  },
+  {
+    "resource": "Applications",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateApplication",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Applications/{Sid}.json",
+    "file": "Applications/UpdateApplication_post_200_update.json"
+  },
+  {
+    "resource": "Balance",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchBalance",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Balance.json",
+    "file": "Balance/FetchBalance_get_200_fetch.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "CreateCallRecording",
+    "example_name": "create200",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings.json",
+    "file": "Calls/CreateCallRecording_post_200_create200.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateCallRecording",
+    "example_name": "create201",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings.json",
+    "file": "Calls/CreateCallRecording_post_201_create201.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateCall",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls.json",
+    "file": "Calls/CreateCall_post_201_create.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateCall",
+    "example_name": "createWithTwiml",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls.json",
+    "file": "Calls/CreateCall_post_201_createWithTwiml.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreatePayments",
+    "example_name": "startPaymentSessionSuccess",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Payments.json",
+    "file": "Calls/CreatePayments_post_201_startPaymentSessionSuccess.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "CreateRealtimeTranscription",
+    "example_name": "createNoArgs",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Transcriptions.json",
+    "file": "Calls/CreateRealtimeTranscription_post_200_createNoArgs.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "CreateRealtimeTranscription",
+    "example_name": "createWithArgs",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Transcriptions.json",
+    "file": "Calls/CreateRealtimeTranscription_post_200_createWithArgs.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "CreateSiprec",
+    "example_name": "createNoArgs",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Siprec.json",
+    "file": "Calls/CreateSiprec_post_200_createNoArgs.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "CreateSiprec",
+    "example_name": "createWithArgs",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Siprec.json",
+    "file": "Calls/CreateSiprec_post_200_createWithArgs.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "CreateStream",
+    "example_name": "createNoArgs",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Streams.json",
+    "file": "Calls/CreateStream_post_200_createNoArgs.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "CreateStream",
+    "example_name": "createWithArgs",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Streams.json",
+    "file": "Calls/CreateStream_post_200_createWithArgs.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateUserDefinedMessageSubscription",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/UserDefinedMessageSubscriptions.json",
+    "file": "Calls/CreateUserDefinedMessageSubscription_post_201_create.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateUserDefinedMessage",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/UserDefinedMessages.json",
+    "file": "Calls/CreateUserDefinedMessage_post_201_create.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchCallNotification",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Notifications/{Sid}.json",
+    "file": "Calls/FetchCallNotification_get_200_fetch.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchCallRecording",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings/{Sid}.json",
+    "file": "Calls/FetchCallRecording_get_200_fetch.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchCall",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{Sid}.json",
+    "file": "Calls/FetchCall_get_200_fetch.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListCallEvent",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Events.json",
+    "file": "Calls/ListCallEvent_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListCallEvent",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Events.json",
+    "file": "Calls/ListCallEvent_get_200_readFull.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListCallNotification",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Notifications.json",
+    "file": "Calls/ListCallNotification_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListCallNotification",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Notifications.json",
+    "file": "Calls/ListCallNotification_get_200_readFull.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListCallRecording",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings.json",
+    "file": "Calls/ListCallRecording_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListCallRecording",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings.json",
+    "file": "Calls/ListCallRecording_get_200_readFull.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListCall",
+    "example_name": "readEmptyDateFunDateFormats",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls.json",
+    "file": "Calls/ListCall_get_200_readEmptyDateFunDateFormats.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListCall",
+    "example_name": "readEmptyDatesGreater",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls.json",
+    "file": "Calls/ListCall_get_200_readEmptyDatesGreater.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListCall",
+    "example_name": "readEmptyDatesLess",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls.json",
+    "file": "Calls/ListCall_get_200_readEmptyDatesLess.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListCall",
+    "example_name": "readFullPage1",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls.json",
+    "file": "Calls/ListCall_get_200_readFullPage1.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListCall",
+    "example_name": "readFullPage2",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls.json",
+    "file": "Calls/ListCall_get_200_readFullPage2.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "400",
+    "operation_id": "ListCall",
+    "example_name": "validationAfterSid",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls.json",
+    "file": "Calls/ListCall_get_400_validationAfterSid.json",
+    "headers": {
+      "Content-Type": "application/json;charset=utf-8"
+    },
+    "source": "parity-golden",
+    "evidence": "cmd/parity-probe/golden/rest-validation/list-paging-token-validation.json#step=0",
+    "captured_at": "2026-09-20T15:03:00Z"
+  },
+  {
+    "resource": "Calls",
+    "method": "get",
+    "status": "401",
+    "operation_id": "ListCall",
+    "example_name": "authenticationMissing",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls.json",
+    "file": "Calls/ListCall_get_401_authenticationMissing.json",
+    "headers": {
+      "Content-Type": "application/json",
+      "WWW-Authenticate": "Basic realm=\"Twilio API\"",
+      "X-Twilio-Error-Code": "20003"
+    },
+    "source": "live-capture",
+    "evidence": "cmd/twilio-conformance-fixtures/evidence/authentication-401.json",
+    "captured_at": "2026-12-19T11:58:20Z"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateCallRecording",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings/{Sid}.json",
+    "file": "Calls/UpdateCallRecording_post_200_update.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateCall",
+    "example_name": "cancel",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{Sid}.json",
+    "file": "Calls/UpdateCall_post_200_cancel.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateCall",
+    "example_name": "posttwiml",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{Sid}.json",
+    "file": "Calls/UpdateCall_post_200_posttwiml.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateCall",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{Sid}.json",
+    "file": "Calls/UpdateCall_post_200_update.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateCall",
+    "example_name": "updatetimelimit",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{Sid}.json",
+    "file": "Calls/UpdateCall_post_200_updatetimelimit.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "202",
+    "operation_id": "UpdatePayments",
+    "example_name": "collectCreditCardExpiryDate",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Payments/{Sid}.json",
+    "file": "Calls/UpdatePayments_post_202_collectCreditCardExpiryDate.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "202",
+    "operation_id": "UpdatePayments",
+    "example_name": "collectCreditCardNumber",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Payments/{Sid}.json",
+    "file": "Calls/UpdatePayments_post_202_collectCreditCardNumber.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "202",
+    "operation_id": "UpdatePayments",
+    "example_name": "completePayment",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Payments/{Sid}.json",
+    "file": "Calls/UpdatePayments_post_202_completePayment.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateRealtimeTranscription",
+    "example_name": "updateByName",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Transcriptions/{Sid}.json",
+    "file": "Calls/UpdateRealtimeTranscription_post_200_updateByName.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateRealtimeTranscription",
+    "example_name": "updateBySid",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Transcriptions/{Sid}.json",
+    "file": "Calls/UpdateRealtimeTranscription_post_200_updateBySid.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateSiprec",
+    "example_name": "updateByName",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Siprec/{Sid}.json",
+    "file": "Calls/UpdateSiprec_post_200_updateByName.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateSiprec",
+    "example_name": "updateBySid",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Siprec/{Sid}.json",
+    "file": "Calls/UpdateSiprec_post_200_updateBySid.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateStream",
+    "example_name": "updateByName",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Streams/{Sid}.json",
+    "file": "Calls/UpdateStream_post_200_updateByName.json"
+  },
+  {
+    "resource": "Calls",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateStream",
+    "example_name": "updateBySid",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Streams/{Sid}.json",
+    "file": "Calls/UpdateStream_post_200_updateBySid.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithFriendlyName",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithFriendlyName.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithFriendlyNameByoc",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithFriendlyNameByoc.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithFriendlyNameCallerId",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithFriendlyNameCallerId.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithFriendlyNameJitterBufferSize",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithFriendlyNameJitterBufferSize.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithFriendlyNameReason",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithFriendlyNameReason.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithFriendlyNameRecordingTrack",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithFriendlyNameRecordingTrack.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithFromToClient",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithFromToClient.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithFromToSip",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithFromToSip.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithFromToTwimlapp",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithFromToTwimlapp.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithNonE164Number",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithNonE164Number.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithSid",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithSid.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateParticipant",
+    "example_name": "createWithSidAsCoach",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_201_createWithSidAsCoach.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "409",
+    "operation_id": "CreateParticipant",
+    "example_name": "conflictWhisperParticipantMissing",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/CreateParticipant_post_409_conflictWhisperParticipantMissing.json",
+    "headers": {
+      "Content-Type": "application/json;charset=utf-8"
+    },
+    "source": "parity-golden",
+    "evidence": "cmd/parity-probe/golden/conference/conference-coach.json#step=22",
+    "captured_at": "2026-12-11T23:50:17Z"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchConferenceRecording",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Recordings/{Sid}.json",
+    "file": "Conferences/FetchConferenceRecording_get_200_fetch.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchConference",
+    "example_name": "fetchUnknownMixerZoneInitIntegerStatus",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{Sid}.json",
+    "file": "Conferences/FetchConference_get_200_fetchUnknownMixerZoneInitIntegerStatus.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchConference",
+    "example_name": "fetchValidMixerZone",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{Sid}.json",
+    "file": "Conferences/FetchConference_get_200_fetchValidMixerZone.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchConference",
+    "example_name": "fetchValidRegionInProgress",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{Sid}.json",
+    "file": "Conferences/FetchConference_get_200_fetchValidRegionInProgress.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchConference",
+    "example_name": "fetchWithoutMixerZoneIntegerStatus",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{Sid}.json",
+    "file": "Conferences/FetchConference_get_200_fetchWithoutMixerZoneIntegerStatus.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchParticipant",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants/{CallSid}.json",
+    "file": "Conferences/FetchParticipant_get_200_fetch.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchParticipant",
+    "example_name": "fetchByLabel",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants/{CallSid}.json",
+    "file": "Conferences/FetchParticipant_get_200_fetchByLabel.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListConferenceRecording",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Recordings.json",
+    "file": "Conferences/ListConferenceRecording_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListConferenceRecording",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Recordings.json",
+    "file": "Conferences/ListConferenceRecording_get_200_readFull.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListConference",
+    "example_name": "readDateCreatedEquals",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences.json",
+    "file": "Conferences/ListConference_get_200_readDateCreatedEquals.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListConference",
+    "example_name": "readDateCreatedOnOrAfter",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences.json",
+    "file": "Conferences/ListConference_get_200_readDateCreatedOnOrAfter.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListConference",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences.json",
+    "file": "Conferences/ListConference_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListConference",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences.json",
+    "file": "Conferences/ListConference_get_200_readFull.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListConference",
+    "example_name": "readMyroom",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences.json",
+    "file": "Conferences/ListConference_get_200_readMyroom.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListConference",
+    "example_name": "readNext",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences.json",
+    "file": "Conferences/ListConference_get_200_readNext.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListConference",
+    "example_name": "readPrevious",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences.json",
+    "file": "Conferences/ListConference_get_200_readPrevious.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListParticipant",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/ListParticipant_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListParticipant",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/ListParticipant_get_200_readFull.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListParticipant",
+    "example_name": "readNext",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/ListParticipant_get_200_readNext.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListParticipant",
+    "example_name": "readPrevious",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants.json",
+    "file": "Conferences/ListParticipant_get_200_readPrevious.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateConferenceRecording",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Recordings/{Sid}.json",
+    "file": "Conferences/UpdateConferenceRecording_post_200_update.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateConference",
+    "example_name": "announceToConference",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{Sid}.json",
+    "file": "Conferences/UpdateConference_post_200_announceToConference.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateConference",
+    "example_name": "updateEndConference",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{Sid}.json",
+    "file": "Conferences/UpdateConference_post_200_updateEndConference.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateParticipant",
+    "example_name": "announceToParticipant",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants/{CallSid}.json",
+    "file": "Conferences/UpdateParticipant_post_200_announceToParticipant.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateParticipant",
+    "example_name": "holdParticipantWithMusic",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants/{CallSid}.json",
+    "file": "Conferences/UpdateParticipant_post_200_holdParticipantWithMusic.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateParticipant",
+    "example_name": "modifyParticipant",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants/{CallSid}.json",
+    "file": "Conferences/UpdateParticipant_post_200_modifyParticipant.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateParticipant",
+    "example_name": "modifyParticipantByLabel",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants/{CallSid}.json",
+    "file": "Conferences/UpdateParticipant_post_200_modifyParticipantByLabel.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateParticipant",
+    "example_name": "muteParticipant",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants/{CallSid}.json",
+    "file": "Conferences/UpdateParticipant_post_200_muteParticipant.json"
+  },
+  {
+    "resource": "Conferences",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateParticipant",
+    "example_name": "muteParticipantByLabel",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants/{CallSid}.json",
+    "file": "Conferences/UpdateParticipant_post_200_muteParticipantByLabel.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateIncomingPhoneNumberLocal",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/Local.json",
+    "file": "IncomingPhoneNumbers/CreateIncomingPhoneNumberLocal_post_201_create.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateIncomingPhoneNumberMobile",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/Mobile.json",
+    "file": "IncomingPhoneNumbers/CreateIncomingPhoneNumberMobile_post_201_create.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateIncomingPhoneNumberTollFree",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/TollFree.json",
+    "file": "IncomingPhoneNumbers/CreateIncomingPhoneNumberTollFree_post_201_create.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateIncomingPhoneNumber",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers.json",
+    "file": "IncomingPhoneNumbers/CreateIncomingPhoneNumber_post_201_create.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchIncomingPhoneNumber",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{Sid}.json",
+    "file": "IncomingPhoneNumbers/FetchIncomingPhoneNumber_get_200_fetch.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListIncomingPhoneNumberLocal",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/Local.json",
+    "file": "IncomingPhoneNumbers/ListIncomingPhoneNumberLocal_get_200_readEmpty.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListIncomingPhoneNumberLocal",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/Local.json",
+    "file": "IncomingPhoneNumbers/ListIncomingPhoneNumberLocal_get_200_readFull.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListIncomingPhoneNumberMobile",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/Mobile.json",
+    "file": "IncomingPhoneNumbers/ListIncomingPhoneNumberMobile_get_200_readEmpty.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListIncomingPhoneNumberMobile",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/Mobile.json",
+    "file": "IncomingPhoneNumbers/ListIncomingPhoneNumberMobile_get_200_readFull.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListIncomingPhoneNumberTollFree",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/TollFree.json",
+    "file": "IncomingPhoneNumbers/ListIncomingPhoneNumberTollFree_get_200_readEmpty.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListIncomingPhoneNumberTollFree",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/TollFree.json",
+    "file": "IncomingPhoneNumbers/ListIncomingPhoneNumberTollFree_get_200_readFull.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListIncomingPhoneNumber",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers.json",
+    "file": "IncomingPhoneNumbers/ListIncomingPhoneNumber_get_200_readEmpty.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListIncomingPhoneNumber",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers.json",
+    "file": "IncomingPhoneNumbers/ListIncomingPhoneNumber_get_200_readFull.json"
+  },
+  {
+    "resource": "IncomingPhoneNumbers",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateIncomingPhoneNumber",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{Sid}.json",
+    "file": "IncomingPhoneNumbers/UpdateIncomingPhoneNumber_post_200_update.json"
+  },
+  {
+    "resource": "IpRecords",
+    "method": "post",
+    "status": "403",
+    "operation_id": "voice.v1.ipRecords.create",
+    "example_name": "authorizationClaimRefused",
+    "path": "/v1/IpRecords",
+    "file": "IpRecords/voice_v1_ipRecords_create_post_403_authorizationClaimRefused.json",
+    "headers": {
+      "Content-Type": "application/json;charset=utf-8"
+    },
+    "source": "parity-golden",
+    "evidence": "cmd/parity-probe/golden/rest-validation/ip-records-claim-gate.json#step=4",
+    "captured_at": "2026-11-06T16:23:01Z"
+  },
+  {
+    "resource": "Keys",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateNewKey",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Keys.json",
+    "file": "Keys/CreateNewKey_post_201_create.json"
+  },
+  {
+    "resource": "Keys",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchKey",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Keys/{Sid}.json",
+    "file": "Keys/FetchKey_get_200_fetch.json"
+  },
+  {
+    "resource": "Keys",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListKey",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Keys.json",
+    "file": "Keys/ListKey_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Keys",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListKey",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Keys.json",
+    "file": "Keys/ListKey_get_200_readFull.json"
+  },
+  {
+    "resource": "Keys",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateKey",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Keys/{Sid}.json",
+    "file": "Keys/UpdateKey_post_200_update.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "post",
+    "status": "200",
+    "operation_id": "CreateMessageFeedback",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages/{MessageSid}/Feedback.json",
+    "file": "Messages/CreateMessageFeedback_post_200_create.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateMessage",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/CreateMessage_post_201_create.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateMessage",
+    "example_name": "createScheduledMessageMms",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/CreateMessage_post_201_createScheduledMessageMms.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateMessage",
+    "example_name": "createScheduledMessageSms",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/CreateMessage_post_201_createScheduledMessageSms.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateMessage",
+    "example_name": "createScheduledMessageWhatsapp",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/CreateMessage_post_201_createScheduledMessageWhatsapp.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateMessage",
+    "example_name": "createWithMessagingService",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/CreateMessage_post_201_createWithMessagingService.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateMessage",
+    "example_name": "createWithQueuedStatus",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/CreateMessage_post_201_createWithQueuedStatus.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateMessage",
+    "example_name": "createWoService",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/CreateMessage_post_201_createWoService.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchMedia",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages/{MessageSid}/Media/{Sid}.json",
+    "file": "Messages/FetchMedia_get_200_fetch.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchMessage",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages/{Sid}.json",
+    "file": "Messages/FetchMessage_get_200_fetch.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListMedia",
+    "example_name": "readEmptyDatecreatedLess",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages/{MessageSid}/Media.json",
+    "file": "Messages/ListMedia_get_200_readEmptyDatecreatedLess.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListMedia",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages/{MessageSid}/Media.json",
+    "file": "Messages/ListMedia_get_200_readFull.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListMessage",
+    "example_name": "readEmptySentdateEquals",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/ListMessage_get_200_readEmptySentdateEquals.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListMessage",
+    "example_name": "readEmptySentdateGreater",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/ListMessage_get_200_readEmptySentdateGreater.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListMessage",
+    "example_name": "readEmptySentdateGreaterFormat1",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/ListMessage_get_200_readEmptySentdateGreaterFormat1.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListMessage",
+    "example_name": "readEmptySentdateGreaterFormat2",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/ListMessage_get_200_readEmptySentdateGreaterFormat2.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListMessage",
+    "example_name": "readEmptySentdateGreaterFormat3",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/ListMessage_get_200_readEmptySentdateGreaterFormat3.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListMessage",
+    "example_name": "readEmptySentdateLess",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/ListMessage_get_200_readEmptySentdateLess.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListMessage",
+    "example_name": "readFullPage1",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+    "file": "Messages/ListMessage_get_200_readFullPage1.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateMessage",
+    "example_name": "cancelMessage",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages/{Sid}.json",
+    "file": "Messages/UpdateMessage_post_200_cancelMessage.json"
+  },
+  {
+    "resource": "Messages",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateMessage",
+    "example_name": "redactBody",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Messages/{Sid}.json",
+    "file": "Messages/UpdateMessage_post_200_redactBody.json"
+  },
+  {
+    "resource": "Notifications",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchNotification",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Notifications/{Sid}.json",
+    "file": "Notifications/FetchNotification_get_200_fetch.json"
+  },
+  {
+    "resource": "Notifications",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListNotification",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Notifications.json",
+    "file": "Notifications/ListNotification_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Notifications",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListNotification",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Notifications.json",
+    "file": "Notifications/ListNotification_get_200_readFull.json"
+  },
+  {
+    "resource": "OutgoingCallerIds",
+    "method": "post",
+    "status": "200",
+    "operation_id": "CreateValidationRequest",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/OutgoingCallerIds.json",
+    "file": "OutgoingCallerIds/CreateValidationRequest_post_200_create.json"
+  },
+  {
+    "resource": "OutgoingCallerIds",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchOutgoingCallerId",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/OutgoingCallerIds/{Sid}.json",
+    "file": "OutgoingCallerIds/FetchOutgoingCallerId_get_200_fetch.json"
+  },
+  {
+    "resource": "OutgoingCallerIds",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListOutgoingCallerId",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/OutgoingCallerIds.json",
+    "file": "OutgoingCallerIds/ListOutgoingCallerId_get_200_readEmpty.json"
+  },
+  {
+    "resource": "OutgoingCallerIds",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListOutgoingCallerId",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/OutgoingCallerIds.json",
+    "file": "OutgoingCallerIds/ListOutgoingCallerId_get_200_readFull.json"
+  },
+  {
+    "resource": "OutgoingCallerIds",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateOutgoingCallerId",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/OutgoingCallerIds/{Sid}.json",
+    "file": "OutgoingCallerIds/UpdateOutgoingCallerId_post_200_update.json"
+  },
+  {
+    "resource": "Queues",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateQueue",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Queues.json",
+    "file": "Queues/CreateQueue_post_201_create.json"
+  },
+  {
+    "resource": "Queues",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchMember",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Queues/{QueueSid}/Members/{CallSid}.json",
+    "file": "Queues/FetchMember_get_200_fetch.json"
+  },
+  {
+    "resource": "Queues",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchMember",
+    "example_name": "fetchFront",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Queues/{QueueSid}/Members/{CallSid}.json",
+    "file": "Queues/FetchMember_get_200_fetchFront.json"
+  },
+  {
+    "resource": "Queues",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchQueue",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Queues/{Sid}.json",
+    "file": "Queues/FetchQueue_get_200_fetch.json"
+  },
+  {
+    "resource": "Queues",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListMember",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Queues/{QueueSid}/Members.json",
+    "file": "Queues/ListMember_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Queues",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListMember",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Queues/{QueueSid}/Members.json",
+    "file": "Queues/ListMember_get_200_readFull.json"
+  },
+  {
+    "resource": "Queues",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListQueue",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Queues.json",
+    "file": "Queues/ListQueue_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Queues",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListQueue",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Queues.json",
+    "file": "Queues/ListQueue_get_200_readFull.json"
+  },
+  {
+    "resource": "Queues",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateMember",
+    "example_name": "dequeueFront",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Queues/{QueueSid}/Members/{CallSid}.json",
+    "file": "Queues/UpdateMember_post_200_dequeueFront.json"
+  },
+  {
+    "resource": "Queues",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateMember",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Queues/{QueueSid}/Members/{CallSid}.json",
+    "file": "Queues/UpdateMember_post_200_update.json"
+  },
+  {
+    "resource": "Queues",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateQueue",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Queues/{Sid}.json",
+    "file": "Queues/UpdateQueue_post_200_update.json"
+  },
+  {
+    "resource": "Recordings",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchRecordingTranscription",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Recordings/{RecordingSid}/Transcriptions/{Sid}.json",
+    "file": "Recordings/FetchRecordingTranscription_get_200_fetch.json"
+  },
+  {
+    "resource": "Recordings",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchRecording",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Recordings/{Sid}.json",
+    "file": "Recordings/FetchRecording_get_200_fetch.json"
+  },
+  {
+    "resource": "Recordings",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchRecording",
+    "example_name": "fetchIncludeSoftDeleted",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Recordings/{Sid}.json",
+    "file": "Recordings/FetchRecording_get_200_fetchIncludeSoftDeleted.json"
+  },
+  {
+    "resource": "Recordings",
+    "method": "get",
+    "status": "404",
+    "operation_id": "FetchRecording",
+    "example_name": "notFound",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Recordings/{Sid}.json",
+    "file": "Recordings/FetchRecording_get_404_notFound.json",
+    "headers": {
+      "Content-Type": "application/json;charset=utf-8"
+    },
+    "source": "parity-golden",
+    "evidence": "cmd/parity-probe/golden/rest-validation/recording-media-not-found.json#step=3",
+    "captured_at": "2026-10-24T18:29:31Z"
+  },
+  {
+    "resource": "Recordings",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListRecordingTranscription",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Recordings/{RecordingSid}/Transcriptions.json",
+    "file": "Recordings/ListRecordingTranscription_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Recordings",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListRecordingTranscription",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Recordings/{RecordingSid}/Transcriptions.json",
+    "file": "Recordings/ListRecordingTranscription_get_200_readFull.json"
+  },
+  {
+    "resource": "Recordings",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListRecording",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Recordings.json",
+    "file": "Recordings/ListRecording_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Recordings",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListRecording",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Recordings.json",
+    "file": "Recordings/ListRecording_get_200_readFull.json"
+  },
+  {
+    "resource": "Recordings",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListRecording",
+    "example_name": "readIncludeSoftDeleted",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Recordings.json",
+    "file": "Recordings/ListRecording_get_200_readIncludeSoftDeleted.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateSipAuthCallsCredentialListMapping",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/CredentialListMappings.json",
+    "file": "SIP/CreateSipAuthCallsCredentialListMapping_post_201_create.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateSipAuthCallsIpAccessControlListMapping",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/IpAccessControlListMappings.json",
+    "file": "SIP/CreateSipAuthCallsIpAccessControlListMapping_post_201_create.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateSipAuthRegistrationsCredentialListMapping",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Registrations/CredentialListMappings.json",
+    "file": "SIP/CreateSipAuthRegistrationsCredentialListMapping_post_201_create.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateSipCredentialListMapping",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/CredentialListMappings.json",
+    "file": "SIP/CreateSipCredentialListMapping_post_201_create.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateSipCredentialList",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists.json",
+    "file": "SIP/CreateSipCredentialList_post_201_create.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateSipCredential",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{CredentialListSid}/Credentials.json",
+    "file": "SIP/CreateSipCredential_post_201_create.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateSipDomain",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains.json",
+    "file": "SIP/CreateSipDomain_post_201_create.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateSipIpAccessControlListMapping",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/IpAccessControlListMappings.json",
+    "file": "SIP/CreateSipIpAccessControlListMapping_post_201_create.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateSipIpAccessControlList",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists.json",
+    "file": "SIP/CreateSipIpAccessControlList_post_201_create.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "201",
+    "operation_id": "CreateSipIpAddress",
+    "example_name": "create",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses.json",
+    "file": "SIP/CreateSipIpAddress_post_201_create.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchSipAuthCallsCredentialListMapping",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/CredentialListMappings/{Sid}.json",
+    "file": "SIP/FetchSipAuthCallsCredentialListMapping_get_200_fetch.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchSipAuthCallsIpAccessControlListMapping",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/IpAccessControlListMappings/{Sid}.json",
+    "file": "SIP/FetchSipAuthCallsIpAccessControlListMapping_get_200_fetch.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchSipAuthRegistrationsCredentialListMapping",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Registrations/CredentialListMappings/{Sid}.json",
+    "file": "SIP/FetchSipAuthRegistrationsCredentialListMapping_get_200_fetch.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchSipCredentialListMapping",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/CredentialListMappings/{Sid}.json",
+    "file": "SIP/FetchSipCredentialListMapping_get_200_fetch.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchSipCredentialList",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{Sid}.json",
+    "file": "SIP/FetchSipCredentialList_get_200_fetch.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchSipCredential",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{CredentialListSid}/Credentials/{Sid}.json",
+    "file": "SIP/FetchSipCredential_get_200_fetch.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchSipDomain",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{Sid}.json",
+    "file": "SIP/FetchSipDomain_get_200_fetch.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchSipIpAccessControlListMapping",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/IpAccessControlListMappings/{Sid}.json",
+    "file": "SIP/FetchSipIpAccessControlListMapping_get_200_fetch.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchSipIpAccessControlList",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{Sid}.json",
+    "file": "SIP/FetchSipIpAccessControlList_get_200_fetch.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchSipIpAddress",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses/{Sid}.json",
+    "file": "SIP/FetchSipIpAddress_get_200_fetch.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipAuthCallsCredentialListMapping",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/CredentialListMappings.json",
+    "file": "SIP/ListSipAuthCallsCredentialListMapping_get_200_readEmpty.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipAuthCallsCredentialListMapping",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/CredentialListMappings.json",
+    "file": "SIP/ListSipAuthCallsCredentialListMapping_get_200_readFull.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipAuthCallsIpAccessControlListMapping",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/IpAccessControlListMappings.json",
+    "file": "SIP/ListSipAuthCallsIpAccessControlListMapping_get_200_readEmpty.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipAuthCallsIpAccessControlListMapping",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/IpAccessControlListMappings.json",
+    "file": "SIP/ListSipAuthCallsIpAccessControlListMapping_get_200_readFull.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipAuthRegistrationsCredentialListMapping",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Registrations/CredentialListMappings.json",
+    "file": "SIP/ListSipAuthRegistrationsCredentialListMapping_get_200_readEmpty.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipAuthRegistrationsCredentialListMapping",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Registrations/CredentialListMappings.json",
+    "file": "SIP/ListSipAuthRegistrationsCredentialListMapping_get_200_readFull.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipCredentialListMapping",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/CredentialListMappings.json",
+    "file": "SIP/ListSipCredentialListMapping_get_200_readEmpty.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipCredentialListMapping",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/CredentialListMappings.json",
+    "file": "SIP/ListSipCredentialListMapping_get_200_readFull.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipCredentialList",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists.json",
+    "file": "SIP/ListSipCredentialList_get_200_readEmpty.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipCredentialList",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists.json",
+    "file": "SIP/ListSipCredentialList_get_200_readFull.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipCredential",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{CredentialListSid}/Credentials.json",
+    "file": "SIP/ListSipCredential_get_200_readEmpty.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipCredential",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{CredentialListSid}/Credentials.json",
+    "file": "SIP/ListSipCredential_get_200_readFull.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipDomain",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains.json",
+    "file": "SIP/ListSipDomain_get_200_readEmpty.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipDomain",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains.json",
+    "file": "SIP/ListSipDomain_get_200_readFull.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipIpAccessControlListMapping",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/IpAccessControlListMappings.json",
+    "file": "SIP/ListSipIpAccessControlListMapping_get_200_readEmpty.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipIpAccessControlListMapping",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/IpAccessControlListMappings.json",
+    "file": "SIP/ListSipIpAccessControlListMapping_get_200_readFull.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipIpAccessControlList",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists.json",
+    "file": "SIP/ListSipIpAccessControlList_get_200_readEmpty.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipIpAccessControlList",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists.json",
+    "file": "SIP/ListSipIpAccessControlList_get_200_readFull.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipIpAddress",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses.json",
+    "file": "SIP/ListSipIpAddress_get_200_readEmpty.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListSipIpAddress",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses.json",
+    "file": "SIP/ListSipIpAddress_get_200_readFull.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateSipCredentialList",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{Sid}.json",
+    "file": "SIP/UpdateSipCredentialList_post_200_update.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateSipCredential",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{CredentialListSid}/Credentials/{Sid}.json",
+    "file": "SIP/UpdateSipCredential_post_200_update.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateSipDomain",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{Sid}.json",
+    "file": "SIP/UpdateSipDomain_post_200_update.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateSipIpAccessControlList",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{Sid}.json",
+    "file": "SIP/UpdateSipIpAccessControlList_post_200_update.json"
+  },
+  {
+    "resource": "SIP",
+    "method": "post",
+    "status": "200",
+    "operation_id": "UpdateSipIpAddress",
+    "example_name": "update",
+    "path": "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses/{Sid}.json",
+    "file": "SIP/UpdateSipIpAddress_post_200_update.json"
+  },
+  {
+    "resource": "Transcriptions",
+    "method": "get",
+    "status": "200",
+    "operation_id": "FetchTranscription",
+    "example_name": "fetch",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Transcriptions/{Sid}.json",
+    "file": "Transcriptions/FetchTranscription_get_200_fetch.json"
+  },
+  {
+    "resource": "Transcriptions",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListTranscription",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Transcriptions.json",
+    "file": "Transcriptions/ListTranscription_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Transcriptions",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListTranscription",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Transcriptions.json",
+    "file": "Transcriptions/ListTranscription_get_200_readFull.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordAllTime",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/AllTime.json",
+    "file": "Usage/ListUsageRecordAllTime_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordAllTime",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/AllTime.json",
+    "file": "Usage/ListUsageRecordAllTime_get_200_readFull.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordDaily",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/Daily.json",
+    "file": "Usage/ListUsageRecordDaily_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordDaily",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/Daily.json",
+    "file": "Usage/ListUsageRecordDaily_get_200_readFull.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordLastMonth",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/LastMonth.json",
+    "file": "Usage/ListUsageRecordLastMonth_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordLastMonth",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/LastMonth.json",
+    "file": "Usage/ListUsageRecordLastMonth_get_200_readFull.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordMonthly",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/Monthly.json",
+    "file": "Usage/ListUsageRecordMonthly_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordMonthly",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/Monthly.json",
+    "file": "Usage/ListUsageRecordMonthly_get_200_readFull.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordThisMonth",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/ThisMonth.json",
+    "file": "Usage/ListUsageRecordThisMonth_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordThisMonth",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/ThisMonth.json",
+    "file": "Usage/ListUsageRecordThisMonth_get_200_readFull.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordToday",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/Today.json",
+    "file": "Usage/ListUsageRecordToday_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordToday",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/Today.json",
+    "file": "Usage/ListUsageRecordToday_get_200_readFull.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordYearly",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/Yearly.json",
+    "file": "Usage/ListUsageRecordYearly_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordYearly",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/Yearly.json",
+    "file": "Usage/ListUsageRecordYearly_get_200_readFull.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordYesterday",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/Yesterday.json",
+    "file": "Usage/ListUsageRecordYesterday_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecordYesterday",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records/Yesterday.json",
+    "file": "Usage/ListUsageRecordYesterday_get_200_readFull.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecord",
+    "example_name": "readEmpty",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records.json",
+    "file": "Usage/ListUsageRecord_get_200_readEmpty.json"
+  },
+  {
+    "resource": "Usage",
+    "method": "get",
+    "status": "200",
+    "operation_id": "ListUsageRecord",
+    "example_name": "readFull",
+    "path": "/2010-04-01/Accounts/{AccountSid}/Usage/Records.json",
+    "file": "Usage/ListUsageRecord_get_200_readFull.json"
+  }
+]

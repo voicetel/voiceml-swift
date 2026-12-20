@@ -1,8 +1,8 @@
 import Foundation
 
-// Twilio Voice v1 (voice.twilio.com/v1) — six resources (#420):
-//   IpRecord, SourceIpMapping, ByocTrunk, ConnectionPolicy,
-//   ConnectionPolicyTarget, DialingPermissions Settings.
+// Twilio Voice v1 (voice.twilio.com/v1) — IpRecord, SourceIpMapping,
+// ByocTrunk, ConnectionPolicy, ConnectionPolicyTarget, and DialingPermissions
+// Settings. Country and bulk-update models live in VoiceV1DialingPermissions.swift.
 //
 // All /v1 paths bypass the /2010-04-01/Accounts/{Sid}/ prefix — the
 // account is resolved from HTTP Basic auth. List responses use the

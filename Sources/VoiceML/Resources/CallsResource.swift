@@ -230,18 +230,64 @@ public final class CallsResource: Sendable {
         ))
     }
 
-    /// `POST /Calls/{sid}/UserDefinedMessages` — server returns 501 (`NotImplementedAPIError`).
-    /// Mounted for API completeness so consumers get a clean exception rather than discovering
-    /// the gap at runtime.
+    /// `POST /Calls/{sid}/UserDefinedMessages` — sends the payload as the
+    /// canonical stringified JSON object in `Content`.
     public func sendUserDefinedMessage(
         callSid: String,
-        payload: [String: String] = [:]
-    ) async throws {
-        let fields = payload.map { FormField($0.key, $0.value) }
-        try await transport.requestVoid(VoiceMLRequest(
+        payload: [String: String] = [:],
+        idempotencyKey: String? = nil,
+        idempotencyKeyHeader: String? = nil
+    ) async throws -> UserDefinedMessage {
+        let data = try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
+        guard let content = String(data: data, encoding: .utf8) else {
+            throw ConfigurationError("user-defined message payload is not valid UTF-8")
+        }
+        return try await sendUserDefinedMessage(
+            callSid: callSid,
+            content: content,
+            idempotencyKey: idempotencyKey,
+            idempotencyKeyHeader: idempotencyKeyHeader
+        )
+    }
+
+    /// Sends an already serialized JSON object without restricting its value types.
+    public func sendUserDefinedMessage(
+        callSid: String,
+        content: String,
+        idempotencyKey: String? = nil,
+        idempotencyKeyHeader: String? = nil
+    ) async throws -> UserDefinedMessage {
+        try await transport.request(VoiceMLRequest(
             method: .post,
             path: path("Calls", callSid, "UserDefinedMessages"),
-            form: fields
+            form: [
+                FormField("Content", content),
+                FormField("IdempotencyKey", idempotencyKey),
+            ],
+            headers: idempotencyKeyHeader.map { ["Idempotency-Key": $0] } ?? [:]
+        ))
+    }
+
+    public func createUserDefinedMessageSubscription(
+        callSid: String,
+        _ body: CreateUserDefinedMessageSubscriptionRequest,
+        idempotencyKeyHeader: String? = nil
+    ) async throws -> UserDefinedMessageSubscription {
+        try await transport.request(VoiceMLRequest(
+            method: .post,
+            path: path("Calls", callSid, "UserDefinedMessageSubscriptions"),
+            form: body.formFields(),
+            headers: idempotencyKeyHeader.map { ["Idempotency-Key": $0] } ?? [:]
+        ))
+    }
+
+    public func deleteUserDefinedMessageSubscription(
+        callSid: String,
+        subscriptionSid: String
+    ) async throws {
+        try await transport.requestVoid(VoiceMLRequest(
+            method: .delete,
+            path: path("Calls", callSid, "UserDefinedMessageSubscriptions", subscriptionSid)
         ))
     }
 

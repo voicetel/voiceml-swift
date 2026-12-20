@@ -1,0 +1,36 @@
+{
+  "end": 0,
+  "events": [
+    {
+      "request": {
+        "method": "POST",
+        "parameters": {
+          "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "from": "+987654321",
+          "machine_detection_timeout": "0",
+          "method": "POST",
+          "status_callback_method": "POST",
+          "timeout": "55",
+          "to": "+123456789",
+          "trim": "trim-silence",
+          "twiml": "\u003cResponse\u003e\u003cSay\u003eHi!\u003c/Say\u003e\u003c/Response\u003e"
+        },
+        "url": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
+      },
+      "response": {
+        "content_type": "application/json",
+        "date_created": "Tue, 11 Aug 2020 17:44:08 +0000",
+        "request_duration": 50,
+        "response_body": "{\"sid\": \"CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+        "response_code": 201
+      }
+    }
+  ],
+  "first_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Events.json?PageSize=50\u0026Page=0",
+  "next_page_uri": null,
+  "page": 0,
+  "page_size": 50,
+  "previous_page_uri": null,
+  "start": 0,
+  "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Events.json?PageSize=50\u0026Page=0"
+}

@@ -1,0 +1,20 @@
+{
+  "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "api_version": "2010-04-01",
+  "call_sid": "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "channels": 2,
+  "conference_sid": null,
+  "date_created": "Fri, 14 Oct 2016 21:56:34 +0000",
+  "date_updated": "Fri, 14 Oct 2016 21:56:34 +0000",
+  "duration": null,
+  "encryption_details": null,
+  "error_code": null,
+  "price": null,
+  "price_unit": null,
+  "sid": "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source": "StartCallRecordingAPI",
+  "start_time": "Fri, 14 Oct 2016 21:56:34 +0000",
+  "status": "in-progress",
+  "track": "both",
+  "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Recordings/REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
+}

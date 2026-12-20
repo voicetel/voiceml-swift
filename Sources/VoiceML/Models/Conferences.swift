@@ -100,16 +100,27 @@ public struct EndConferenceRequest: Sendable {
 public struct UpdateParticipantRequest: Sendable {
     public var muted: Bool?
     public var hold: Bool?
+    public var callSidToCoach: String?
+    public var coaching: Bool?
 
-    public init(muted: Bool? = nil, hold: Bool? = nil) {
+    public init(
+        muted: Bool? = nil,
+        hold: Bool? = nil,
+        callSidToCoach: String? = nil,
+        coaching: Bool? = nil
+    ) {
         self.muted = muted
         self.hold = hold
+        self.callSidToCoach = callSidToCoach
+        self.coaching = coaching
     }
 
     func formFields() -> [FormField] {
         [
             FormField("Muted", muted),
             FormField("Hold", hold),
+            FormField("CallSidToCoach", callSidToCoach),
+            FormField("Coaching", coaching),
         ]
     }
 }
@@ -225,6 +236,10 @@ public struct CreateParticipantRequest: Sendable {
     public var conferenceStatusCallbackMethod: HttpMethod?
     /// Space- or comma-separated conference event filter (default `start end`).
     public var conferenceStatusCallbackEvent: String?
+    public var callSidToCoach: String?
+    public var clientNotificationUrl: String?
+    public var coaching: Bool?
+    public var timeLimit: Int?
 
     public init(
         from: String,
@@ -239,7 +254,11 @@ public struct CreateParticipantRequest: Sendable {
         statusCallbackEvent: String? = nil,
         conferenceStatusCallback: String? = nil,
         conferenceStatusCallbackMethod: HttpMethod? = nil,
-        conferenceStatusCallbackEvent: String? = nil
+        conferenceStatusCallbackEvent: String? = nil,
+        callSidToCoach: String? = nil,
+        clientNotificationUrl: String? = nil,
+        coaching: Bool? = nil,
+        timeLimit: Int? = nil
     ) {
         self.from = from
         self.to = to
@@ -254,6 +273,10 @@ public struct CreateParticipantRequest: Sendable {
         self.conferenceStatusCallback = conferenceStatusCallback
         self.conferenceStatusCallbackMethod = conferenceStatusCallbackMethod
         self.conferenceStatusCallbackEvent = conferenceStatusCallbackEvent
+        self.callSidToCoach = callSidToCoach
+        self.clientNotificationUrl = clientNotificationUrl
+        self.coaching = coaching
+        self.timeLimit = timeLimit
     }
 
     func formFields() -> [FormField] {
@@ -271,6 +294,10 @@ public struct CreateParticipantRequest: Sendable {
             FormField("ConferenceStatusCallback", conferenceStatusCallback),
             FormField("ConferenceStatusCallbackMethod", conferenceStatusCallbackMethod?.rawValue),
             FormField("ConferenceStatusCallbackEvent", conferenceStatusCallbackEvent),
+            FormField("CallSidToCoach", callSidToCoach),
+            FormField("ClientNotificationUrl", clientNotificationUrl),
+            FormField("Coaching", coaching),
+            FormField("TimeLimit", timeLimit),
         ]
     }
 }

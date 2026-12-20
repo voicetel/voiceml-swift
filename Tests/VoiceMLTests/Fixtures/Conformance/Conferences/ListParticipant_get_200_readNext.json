@@ -1,0 +1,46 @@
+{
+  "end": 3,
+  "first_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Participants.json?Muted=true\u0026PageSize=2\u0026Page=0",
+  "next_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Participants.json?Muted=true\u0026PageSize=2\u0026Page=2\u0026PageToken=PACPdddddddddddddddddddddddddddddddd",
+  "page": 1,
+  "page_size": 2,
+  "participants": [
+    {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "call_sid": "CAcccccccccccccccccccccccccccccccc",
+      "call_sid_to_coach": null,
+      "coaching": false,
+      "conference_sid": "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "date_created": "Thu, 17 Feb 2011 21:07:19 +0000",
+      "date_updated": "Thu, 17 Feb 2011 21:07:19 +0000",
+      "end_conference_on_exit": false,
+      "hold": false,
+      "label": null,
+      "muted": true,
+      "queue_time": null,
+      "start_conference_on_enter": true,
+      "status": "connected",
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Participants/CAcccccccccccccccccccccccccccccccc.json"
+    },
+    {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "call_sid": "CAdddddddddddddddddddddddddddddddd",
+      "call_sid_to_coach": null,
+      "coaching": false,
+      "conference_sid": "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "date_created": "Wed, 16 Feb 2011 21:07:19 +0000",
+      "date_updated": "Wed, 16 Feb 2011 21:07:19 +0000",
+      "end_conference_on_exit": false,
+      "hold": false,
+      "label": null,
+      "muted": true,
+      "queue_time": null,
+      "start_conference_on_enter": true,
+      "status": "connected",
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Participants/CAdddddddddddddddddddddddddddddddd.json"
+    }
+  ],
+  "previous_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Participants.json?Muted=true\u0026PageSize=2\u0026Page=0\u0026PageToken=PBCPcccccccccccccccccccccccccccccccc",
+  "start": 2,
+  "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Conferences/CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Participants.json?Muted=true\u0026PageSize=2\u0026Page=1\u0026PageToken=PACPbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

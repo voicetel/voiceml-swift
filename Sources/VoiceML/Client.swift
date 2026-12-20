@@ -39,6 +39,7 @@ public final class VoiceMLClient: Sendable {
     public let assistantsV1: AssistantsV1Resource
     public let diagnostics: DiagnosticsResource
     public let accounts: AccountsResource
+    public let keys: KeysResource
     public let outgoingCallerIds: OutgoingCallerIdsResource
     public let transcriptions: TranscriptionsResource
     public let exports: ExportsResource
@@ -93,6 +94,7 @@ public final class VoiceMLClient: Sendable {
         self.assistantsV1 = AssistantsV1Resource(transport: transport)
         self.diagnostics = DiagnosticsResource(transport: transport)
         self.accounts = AccountsResource(transport: transport)
+        self.keys = KeysResource(transport: transport)
         self.outgoingCallerIds = OutgoingCallerIdsResource(transport: transport)
         self.transcriptions = TranscriptionsResource(transport: transport)
         self.exports = ExportsResource(transport: transport)

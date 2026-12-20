@@ -1,0 +1,38 @@
+{
+  "domains": [
+    {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "api_version": "2010-04-01",
+      "auth_type": "IP_ACL",
+      "byoc_trunk_sid": "BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "date_created": "Mon, 20 Jul 2015 17:27:10 +0000",
+      "date_updated": "Mon, 20 Jul 2015 17:27:10 +0000",
+      "domain_name": "dunder-mifflin-scranton.sip.twilio.com",
+      "emergency_caller_sid": "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "emergency_calling_enabled": true,
+      "friendly_name": "Scranton Office",
+      "secure": true,
+      "sid": "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sip_registration": true,
+      "subresource_uris": {
+        "credential_list_mappings": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/SIP/Domains/SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/CredentialListMappings.json",
+        "ip_access_control_list_mappings": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/SIP/Domains/SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/IpAccessControlListMappings.json"
+      },
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/SIP/Domains/SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+      "voice_fallback_method": "POST",
+      "voice_fallback_url": null,
+      "voice_method": "POST",
+      "voice_status_callback_method": "POST",
+      "voice_status_callback_url": null,
+      "voice_url": "https://dundermifflin.example.com/twilio/app.php"
+    }
+  ],
+  "end": 0,
+  "first_page_uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/SIP/Domains.json?PageSize=50\u0026Page=0",
+  "next_page_uri": null,
+  "page": 0,
+  "page_size": 50,
+  "previous_page_uri": null,
+  "start": 0,
+  "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/SIP/Domains.json?PageSize=50\u0026Page=0"
+}

@@ -65,6 +65,24 @@ public final class SipDomainsResource: Sendable {
         try await transport.requestVoid(VoiceMLRequest(method: .delete, path: try path("SIP", "Domains", sid)))
     }
 
+    public func fetchRecording(domainSid: String) async throws -> SipDomainRecording {
+        try await transport.request(VoiceMLRequest(
+            method: .get,
+            path: try path("SIP", "Domains", domainSid, "Recording")
+        ))
+    }
+
+    public func updateRecording(
+        domainSid: String,
+        _ body: UpdateSipDomainRecordingRequest
+    ) async throws -> SipDomainRecording {
+        try await transport.request(VoiceMLRequest(
+            method: .post,
+            path: try path("SIP", "Domains", domainSid, "Recording"),
+            form: body.formFields()
+        ))
+    }
+
     // --- Historical CredentialList mappings ---
     public func listCredentialListMappings(domainSid: String, _ params: ListSipPageParams = .init()) async throws -> SipCredentialListMappingList {
         try await transport.request(VoiceMLRequest(method: .get, path: try path("SIP", "Domains", domainSid, "CredentialListMappings"), query: params.queryItems()))
@@ -94,13 +112,13 @@ public final class SipDomainsResource: Sendable {
     }
 
     // --- Auth/Calls/CredentialListMappings ---
-    public func listAuthCallsCredentialListMappings(domainSid: String, _ params: ListSipPageParams = .init()) async throws -> SipCredentialListMappingList {
+    public func listAuthCallsCredentialListMappings(domainSid: String, _ params: ListSipPageParams = .init()) async throws -> SipAuthDomainMappingList {
         try await transport.request(VoiceMLRequest(method: .get, path: try path("SIP", "Domains", domainSid, "Auth", "Calls", "CredentialListMappings"), query: params.queryItems()))
     }
-    public func createAuthCallsCredentialListMapping(domainSid: String, _ body: CreateSipCredentialListMappingRequest) async throws -> SipDomainMapping {
+    public func createAuthCallsCredentialListMapping(domainSid: String, _ body: CreateSipCredentialListMappingRequest) async throws -> SipAuthDomainMapping {
         try await transport.request(VoiceMLRequest(method: .post, path: try path("SIP", "Domains", domainSid, "Auth", "Calls", "CredentialListMappings"), form: body.formFields()))
     }
-    public func fetchAuthCallsCredentialListMapping(domainSid: String, mappingSid: String) async throws -> SipDomainMapping {
+    public func fetchAuthCallsCredentialListMapping(domainSid: String, mappingSid: String) async throws -> SipAuthDomainMapping {
         try await transport.request(VoiceMLRequest(method: .get, path: try path("SIP", "Domains", domainSid, "Auth", "Calls", "CredentialListMappings", mappingSid)))
     }
     public func deleteAuthCallsCredentialListMapping(domainSid: String, mappingSid: String) async throws {
@@ -108,13 +126,13 @@ public final class SipDomainsResource: Sendable {
     }
 
     // --- Auth/Calls/IpAccessControlListMappings ---
-    public func listAuthCallsIpAccessControlListMappings(domainSid: String, _ params: ListSipPageParams = .init()) async throws -> SipIpAccessControlListMappingList {
+    public func listAuthCallsIpAccessControlListMappings(domainSid: String, _ params: ListSipPageParams = .init()) async throws -> SipAuthDomainMappingList {
         try await transport.request(VoiceMLRequest(method: .get, path: try path("SIP", "Domains", domainSid, "Auth", "Calls", "IpAccessControlListMappings"), query: params.queryItems()))
     }
-    public func createAuthCallsIpAccessControlListMapping(domainSid: String, _ body: CreateSipIpAccessControlListMappingRequest) async throws -> SipDomainMapping {
+    public func createAuthCallsIpAccessControlListMapping(domainSid: String, _ body: CreateSipIpAccessControlListMappingRequest) async throws -> SipAuthDomainMapping {
         try await transport.request(VoiceMLRequest(method: .post, path: try path("SIP", "Domains", domainSid, "Auth", "Calls", "IpAccessControlListMappings"), form: body.formFields()))
     }
-    public func fetchAuthCallsIpAccessControlListMapping(domainSid: String, mappingSid: String) async throws -> SipDomainMapping {
+    public func fetchAuthCallsIpAccessControlListMapping(domainSid: String, mappingSid: String) async throws -> SipAuthDomainMapping {
         try await transport.request(VoiceMLRequest(method: .get, path: try path("SIP", "Domains", domainSid, "Auth", "Calls", "IpAccessControlListMappings", mappingSid)))
     }
     public func deleteAuthCallsIpAccessControlListMapping(domainSid: String, mappingSid: String) async throws {
@@ -122,13 +140,13 @@ public final class SipDomainsResource: Sendable {
     }
 
     // --- Auth/Registrations/CredentialListMappings ---
-    public func listAuthRegistrationsCredentialListMappings(domainSid: String, _ params: ListSipPageParams = .init()) async throws -> SipCredentialListMappingList {
+    public func listAuthRegistrationsCredentialListMappings(domainSid: String, _ params: ListSipPageParams = .init()) async throws -> SipAuthDomainMappingList {
         try await transport.request(VoiceMLRequest(method: .get, path: try path("SIP", "Domains", domainSid, "Auth", "Registrations", "CredentialListMappings"), query: params.queryItems()))
     }
-    public func createAuthRegistrationsCredentialListMapping(domainSid: String, _ body: CreateSipCredentialListMappingRequest) async throws -> SipDomainMapping {
+    public func createAuthRegistrationsCredentialListMapping(domainSid: String, _ body: CreateSipCredentialListMappingRequest) async throws -> SipAuthDomainMapping {
         try await transport.request(VoiceMLRequest(method: .post, path: try path("SIP", "Domains", domainSid, "Auth", "Registrations", "CredentialListMappings"), form: body.formFields()))
     }
-    public func fetchAuthRegistrationsCredentialListMapping(domainSid: String, mappingSid: String) async throws -> SipDomainMapping {
+    public func fetchAuthRegistrationsCredentialListMapping(domainSid: String, mappingSid: String) async throws -> SipAuthDomainMapping {
         try await transport.request(VoiceMLRequest(method: .get, path: try path("SIP", "Domains", domainSid, "Auth", "Registrations", "CredentialListMappings", mappingSid)))
     }
     public func deleteAuthRegistrationsCredentialListMapping(domainSid: String, mappingSid: String) async throws {

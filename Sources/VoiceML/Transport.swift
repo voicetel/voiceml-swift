@@ -61,6 +61,7 @@ struct VoiceMLRequest {
     var query: [QueryItem] = []
     var form: [FormField]? = nil
     var jsonBody: Data? = nil
+    var headers: [String: String] = [:]
     /// When false the request is sent without the `Authorization` header (diagnostics
     /// endpoints are declared `security: []`).
     var authenticated: Bool = true
@@ -473,6 +474,9 @@ public final class Transport: Sendable {
         let sendingForm = req.form != nil && !sendingJSON
 
         applyHeaders(&urlReq, sendingJSON: sendingJSON, sendingForm: sendingForm, authenticated: req.authenticated)
+        for (name, value) in req.headers {
+            urlReq.setValue(value, forHTTPHeaderField: name)
+        }
 
         if let json = req.jsonBody {
             urlReq.httpBody = json

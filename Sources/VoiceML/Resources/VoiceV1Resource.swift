@@ -1,8 +1,8 @@
 import Foundation
 
 /// `client.voiceV1` — Twilio Voice v1 (voice.twilio.com/v1) namespace.
-/// Six resources: IpRecords, SourceIpMappings, ByocTrunks,
-/// ConnectionPolicies (with nested Targets), DialingPermissions Settings.
+/// Resources: IpRecords, SourceIpMappings, ByocTrunks, ConnectionPolicies
+/// (with nested Targets), DialingPermissions Settings, Countries, and BulkCountryUpdates.
 public final class VoiceV1Resource: Sendable {
     public let pages: PageClient
     public let ipRecords: VoiceV1IpRecordsResource
@@ -10,6 +10,8 @@ public final class VoiceV1Resource: Sendable {
     public let byocTrunks: VoiceV1ByocTrunksResource
     public let connectionPolicies: VoiceV1ConnectionPoliciesResource
     public let settings: VoiceV1SettingsResource
+    public let countries: VoiceV1DialingPermissionsCountriesResource
+    public let bulkCountryUpdates: VoiceV1BulkCountryUpdatesResource
 
     init(transport: Transport) {
         self.pages = PageClient(transport: transport)
@@ -18,6 +20,8 @@ public final class VoiceV1Resource: Sendable {
         self.byocTrunks = VoiceV1ByocTrunksResource(transport: transport)
         self.connectionPolicies = VoiceV1ConnectionPoliciesResource(transport: transport)
         self.settings = VoiceV1SettingsResource(transport: transport)
+        self.countries = VoiceV1DialingPermissionsCountriesResource(transport: transport)
+        self.bulkCountryUpdates = VoiceV1BulkCountryUpdatesResource(transport: transport)
     }
 }
 
