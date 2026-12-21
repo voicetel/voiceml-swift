@@ -2,10 +2,10 @@
 
 The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — Twilio-compatible outbound voice and answering-machine-detection from VoiceTel, with `async/await` throughout and `Sendable` types tuned for Swift Concurrency.
 
-![Version](https://img.shields.io/badge/version-0.9.9-blue)
+![Version](https://img.shields.io/badge/version-0.9.11-blue)
 ![Swift](https://img.shields.io/badge/swift-6.0%2B-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-235%20tests-brightgreen)
+![Tests](https://img.shields.io/badge/tests-238%20tests-brightgreen)
 ![Platforms](https://img.shields.io/badge/platforms-iOS%2015%20%7C%20macOS%2012%20%7C%20tvOS%2015%20%7C%20watchOS%208%20%7C%20Linux-lightgrey)
 
 ## 📚 Table of Contents
@@ -62,7 +62,7 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 - **Diagnostics** — `/health` deep probe, OpenAPI spec.
 
 ### 🧪 Tested
-- **Verified source snapshot:** at [`v0.9.9`](https://github.com/voicetel/voiceml-swift/releases/tag/v0.9.9), **235 tests** pass across smoke, contract, and conformance suites: **346/346 operations** against the vendored OpenAPI 0.9.9 document (including nullable-response passes) and **229/229 offline fixtures** (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not establish live runtime parity.
+- **Verified source snapshot:** at [`v0.9.11`](https://github.com/voicetel/voiceml-swift/releases/tag/v0.9.11), **238 tests** pass across smoke, contract, and conformance suites: **346/346 operations** against the vendored OpenAPI 0.9.11 document (including nullable-response passes) and **229/229 offline fixtures** (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not establish live runtime parity.
 - CI builds with `-warnings-as-errors`; no warning suppression anywhere in the source tree.
 
 ### 📦 Clean Distribution
@@ -78,7 +78,7 @@ Add the dependency to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/voicetel/voiceml-swift", from: "0.9.9"),
+    .package(url: "https://github.com/voicetel/voiceml-swift", from: "0.9.11"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [

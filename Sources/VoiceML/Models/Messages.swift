@@ -42,8 +42,8 @@ public struct MessageList: Codable, Sendable {
 }
 
 /// Delivery-quality feedback echoed on `POST /Messages/{sid}/Feedback.json`.
-/// VoiceML records the outcome on the response only; any submitted `Outcome`
-/// other than `"confirmed"` echoes back as `unconfirmed`.
+/// VoiceML records the outcome on the response only; `Outcome` is required
+/// and must be `"confirmed"` or `"unconfirmed"`.
 public struct MessageFeedback: Codable, Sendable {
     public var accountSid: String?
     public var messageSid: String?

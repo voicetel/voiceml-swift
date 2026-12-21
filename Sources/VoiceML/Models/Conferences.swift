@@ -341,6 +341,8 @@ public struct CreateParticipantRequest: Sendable {
     /// Requested with the AnsweredBy verdict of the participant's call. Detection on a participant is always asynchronous.
     public var amdStatusCallback: String?
     public var amdStatusCallbackMethod: HttpMethod?
+    /// BYOC trunk SID used when `to` is a telephone number.
+    public var byoc: String?
 
     public init(
         from: String,
@@ -381,7 +383,8 @@ public struct CreateParticipantRequest: Sendable {
         machineDetectionSpeechEndThreshold: Int? = nil,
         machineDetectionSilenceTimeout: Int? = nil,
         amdStatusCallback: String? = nil,
-        amdStatusCallbackMethod: HttpMethod? = nil
+        amdStatusCallbackMethod: HttpMethod? = nil,
+        byoc: String? = nil
     ) {
         self.from = from
         self.to = to
@@ -422,6 +425,7 @@ public struct CreateParticipantRequest: Sendable {
         self.machineDetectionSilenceTimeout = machineDetectionSilenceTimeout
         self.amdStatusCallback = amdStatusCallback
         self.amdStatusCallbackMethod = amdStatusCallbackMethod
+        self.byoc = byoc
     }
 
     func formFields() -> [FormField] {
@@ -464,6 +468,7 @@ public struct CreateParticipantRequest: Sendable {
             FormField("MachineDetectionSilenceTimeout", machineDetectionSilenceTimeout),
             FormField("AmdStatusCallback", amdStatusCallback),
             FormField("AmdStatusCallbackMethod", amdStatusCallbackMethod?.rawValue),
+            FormField("Byoc", byoc),
         ]
         for event in conferenceRecordingStatusCallbackEvent ?? [] {
             fields.append(FormField("ConferenceRecordingStatusCallbackEvent", event))
