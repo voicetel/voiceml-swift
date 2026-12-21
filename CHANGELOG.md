@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.9.12] - 2026-12-21
+
+Rebuilt against canonical OpenAPI 0.9.12 (349 operations).
+
+### Added
+- `client.voiceV1.archives.delete(date:sid:)`: delete a Bulk Export archived
+  call with `DELETE /v1/Archives/{Date}/Calls/{Sid}`. The endpoint returns 204
+  for deleted, unknown, and repeatedly deleted records and does not delete the
+  live Voice API call.
+- `client.voiceV1.exportDays.list()` and `fetch(day:)`: list Bulk Export Calls
+  Day files and fetch a day's presigned gzip JSON-lines download without
+  forwarding credentials to the storage host.
+
 ## [0.9.11] - 2026-12-21
 
 Rebuilt against canonical OpenAPI 0.9.11 (346 operations), including the 0.9.10

@@ -19,8 +19,8 @@ import FoundationNetworking
 //   5. the synthesized spec response decodes into the SDK's response model
 //      (nullability / unknown-enum tolerance).
 //
-// The final assertion is coverage: every one of the spec's 346 operations must be
-// exercised (346/346).
+// The final assertion is coverage: every one of the spec's 349 operations must be
+// exercised (349/349).
 
 final class VoiceMLContractTests: XCTestCase {
 
@@ -403,6 +403,9 @@ final class VoiceMLContractTests: XCTestCase {
         reg("voice.v1.dialingPermissions.countries.list") { c in _ = try await c.voiceV1.countries.list(.init(isoCode: "US", continent: "North America", countryCode: "+1", lowRiskNumbersEnabled: "true", highRiskSpecialNumbersEnabled: "false", highRiskTollfraudNumbersEnabled: "true", pageSize: 2, page: 1, pageToken: "next")) }
         reg("voice.v1.dialingPermissions.countries.fetch") { c in _ = try await c.voiceV1.countries.fetch(isoCode: Self.isoCountry) }
         reg("voice.v1.dialingPermissions.countries.highRiskSpecialPrefixes.list") { c in _ = try await c.voiceV1.countries.listHighRiskSpecialPrefixes(isoCode: Self.isoCountry, .init(page: 1, pageSize: 2, pageToken: "next")) }
+        reg("voice.v1.archives.delete") { c in try await c.voiceV1.archives.delete(date: Self.exportDate, sid: Self.callSid) }
+        reg("voice.v1.exportDays.list") { c in _ = try await c.voiceV1.exportDays.list() }
+        reg("voice.v1.exportDays.fetch") { c in _ = try await c.voiceV1.exportDays.fetch(day: Self.exportDate) }
 
         // -- Monitor v1 Alerts (default host)
         reg("monitor.v1.alerts.list") { c in _ = try await c.monitorAlerts.list(.init(pageSize: 5, page: 1, pageToken: "PT1")) }
@@ -602,8 +605,8 @@ final class VoiceMLContractTests: XCTestCase {
         let regIds = Set(entries.map(\.opId))
         XCTAssertEqual(specIds.subtracting(regIds).sorted(), [], "spec ops with no SDK invocation")
         XCTAssertEqual(regIds.subtracting(specIds).sorted(), [], "registry entries matching no spec op")
-        XCTAssertEqual(specIds.count, 346, "expected 346 spec operations")
-        XCTAssertEqual(entries.count, specIds.count, "346/346 coverage")
+        XCTAssertEqual(specIds.count, 349, "expected 349 spec operations")
+        XCTAssertEqual(entries.count, specIds.count, "349/349 coverage")
 
         let cfg = URLSessionConfiguration.ephemeral
         cfg.protocolClasses = [MockURLProtocol.self]
@@ -626,7 +629,8 @@ final class VoiceMLContractTests: XCTestCase {
             let fixture = responses[entry.opId]
             let status = (fixture?["__status__"] as? Int) ?? 200
             let isRaw = (fixture?["__raw__"] as? Bool) == true
-            if entry.opId == "exports.download" {
+            let followsRedirect = entry.opId == "exports.download" || entry.opId == "voice.v1.exportDays.fetch"
+            if followsRedirect {
                 MockResponses.shared.enqueue(.init(
                     statusCode: 302,
                     body: Data(),
@@ -662,7 +666,7 @@ final class VoiceMLContractTests: XCTestCase {
             }
 
             let captured = MockResponses.shared.captured
-            let expectedRequests = entry.opId == "exports.download" ? 2 : 1
+            let expectedRequests = followsRedirect ? 2 : 1
             guard captured.count == expectedRequests else {
                 failures.append("\(entryName): expected \(expectedRequests) request(s), saw \(captured.count)")
                 continue
@@ -770,6 +774,7 @@ final class VoiceMLContractTests: XCTestCase {
             "IsoCountry": Self.isoCountry,
             "IsoCode": Self.isoCountry,
             "Date": Self.exportDate,
+            "Day": Self.exportDate,
             "id": Self.assistantId,
             "toolId": Self.toolId,
             "knowledgeId": Self.knowledgeId,
