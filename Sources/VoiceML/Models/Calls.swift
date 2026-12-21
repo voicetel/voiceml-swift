@@ -301,6 +301,8 @@ public struct UpdateCallRequest: Sendable {
     public var statusCallback: String?
     public var statusCallbackMethod: String?
     public var statusCallbackEvent: [CallStatusCallbackEvent]?
+    /// Re-arms the call's maximum duration from answer; `-1` removes the cap.
+    public var timeLimit: Int?
 
     public init(
         status: UpdateCallStatus? = nil,
@@ -311,7 +313,8 @@ public struct UpdateCallRequest: Sendable {
         fallbackMethod: HttpMethod? = nil,
         statusCallback: String? = nil,
         statusCallbackMethod: String? = nil,
-        statusCallbackEvent: [CallStatusCallbackEvent]? = nil
+        statusCallbackEvent: [CallStatusCallbackEvent]? = nil,
+        timeLimit: Int? = nil
     ) {
         self.status = status
         self.twiml = twiml
@@ -322,6 +325,7 @@ public struct UpdateCallRequest: Sendable {
         self.statusCallback = statusCallback
         self.statusCallbackMethod = statusCallbackMethod
         self.statusCallbackEvent = statusCallbackEvent
+        self.timeLimit = timeLimit
     }
 
     func formFields() -> [FormField] {
@@ -334,6 +338,7 @@ public struct UpdateCallRequest: Sendable {
             FormField("FallbackMethod", fallbackMethod?.rawValue),
             FormField("StatusCallback", statusCallback),
             FormField("StatusCallbackMethod", statusCallbackMethod),
+            FormField("TimeLimit", timeLimit),
         ]
         if let events = statusCallbackEvent {
             for e in events {

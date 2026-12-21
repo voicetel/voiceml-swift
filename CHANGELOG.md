@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.9.11] - 2026-12-21
+
+Rebuilt against canonical OpenAPI 0.9.11 (346 operations), including the 0.9.10
+Message Feedback contract update.
+
+### Added
+- `UpdateCallRequest.timeLimit` (`TimeLimit`): re-arms the call's maximum
+  duration from answer; `-1` removes the cap.
+- `CreateParticipantRequest.byoc` (`Byoc`): BYOC trunk SID used when `to` is a
+  telephone number.
+
+### Changed
+- Message Feedback create requires `outcome` (`confirmed` or `unconfirmed`);
+  success is 200 and missing/invalid outcomes or an unknown message return 400
+  errors matching Twilio.
+
 ## [0.9.9] - 2026-12-20
 
 Rebuilt against canonical OpenAPI 0.9.9. The vendored spec declares 346 operations.

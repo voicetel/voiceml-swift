@@ -75,7 +75,7 @@ public final class MessagesResource: Sendable {
     }
 
     /// Submit delivery feedback for a Message. The server echoes the Feedback
-    /// resource back; any outcome other than `"confirmed"` records as
+    /// resource back; `outcome` is required and must be `"confirmed"` or
     /// `"unconfirmed"`.
     public func createFeedback(sid: String, _ body: CreateMessageFeedbackRequest) async throws -> MessageFeedback {
         try await transport.request(VoiceMLRequest(
