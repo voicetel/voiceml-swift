@@ -19,8 +19,8 @@ import FoundationNetworking
 //   5. the synthesized spec response decodes into the SDK's response model
 //      (nullability / unknown-enum tolerance).
 //
-// The final assertion is coverage: every one of the spec's 349 operations must be
-// exercised (349/349).
+// The final assertion is coverage: every one of the spec's 350 operations must be
+// exercised (350/350).
 
 final class VoiceMLContractTests: XCTestCase {
 
@@ -244,6 +244,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("sip_credentials.fetch") { c in _ = try await c.sip.credentialLists.fetchCredential(credentialListSid: Self.credentialListSid, sid: Self.sid) }
         reg("sip_credentials.update") { c in _ = try await c.sip.credentialLists.updateCredential(credentialListSid: Self.credentialListSid, sid: Self.sid, .init(password: "p2")) }
         reg("sip_credentials.delete") { c in try await c.sip.credentialLists.deleteCredential(credentialListSid: Self.credentialListSid, sid: Self.sid) }
+        reg("sip_credentials.provision_codes.create") { c in _ = try await c.sip.credentialLists.createProvisionCode(credentialListSid: Self.credentialListSid, sid: Self.sid, .init(domain: "acme"), idempotencyKey: "contract-provision-code") }
         // -- SIP IP access control lists
         reg("sip_ip_access_control_lists.list") { c in _ = try await c.sip.ipAccessControlLists.list() }
         reg("sip_ip_access_control_lists.create") { c in _ = try await c.sip.ipAccessControlLists.create(.init(friendlyName: "acl")) }
@@ -605,8 +606,8 @@ final class VoiceMLContractTests: XCTestCase {
         let regIds = Set(entries.map(\.opId))
         XCTAssertEqual(specIds.subtracting(regIds).sorted(), [], "spec ops with no SDK invocation")
         XCTAssertEqual(regIds.subtracting(specIds).sorted(), [], "registry entries matching no spec op")
-        XCTAssertEqual(specIds.count, 349, "expected 349 spec operations")
-        XCTAssertEqual(entries.count, specIds.count, "349/349 coverage")
+        XCTAssertEqual(specIds.count, 350, "expected 350 spec operations")
+        XCTAssertEqual(entries.count, specIds.count, "350/350 coverage")
 
         let cfg = URLSessionConfiguration.ephemeral
         cfg.protocolClasses = [MockURLProtocol.self]

@@ -2153,6 +2153,14 @@
     "__status__": 204,
     "__body__": null
   },
+  "sip_credentials.provision_codes.create": {
+    "__status__": 201,
+    "__body__": {
+      "code": "x",
+      "expires_at": "x",
+      "sid": "x"
+    }
+  },
   "sip_credential_lists.fetch": {
     "__status__": 200,
     "__body__": {

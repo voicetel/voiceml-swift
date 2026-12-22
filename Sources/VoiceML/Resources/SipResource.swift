@@ -193,6 +193,21 @@ public final class SipCredentialListsResource: Sendable {
     public func deleteCredential(credentialListSid: String, sid: String) async throws {
         try await transport.requestVoid(VoiceMLRequest(method: .delete, path: try path("SIP", "CredentialLists", credentialListSid, "Credentials", sid)))
     }
+
+    /// Mint a single-use, 30-day device provisioning activation code.
+    public func createProvisionCode(
+        credentialListSid: String,
+        sid: String,
+        _ body: CreateSipProvisionCodeRequest,
+        idempotencyKey: String? = nil
+    ) async throws -> SipProvisionCode {
+        try await transport.request(VoiceMLRequest(
+            method: .post,
+            path: try path("SIP", "CredentialLists", credentialListSid, "Credentials", sid, "ProvisionCodes"),
+            form: body.formFields(),
+            headers: idempotencyKey.map { ["Idempotency-Key": $0] } ?? [:]
+        ))
+    }
 }
 
 /// `/SIP/IpAccessControlLists` + nested /IpAddresses.
