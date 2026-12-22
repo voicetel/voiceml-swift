@@ -3514,6 +3514,38 @@
     "__status__": 204,
     "__body__": null
   },
+  "voice.v1.archives.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
+  "voice.v1.exportDays.list": {
+    "__status__": 200,
+    "__body__": {
+      "days": [
+        {
+          "create_date": "x",
+          "day": "x",
+          "friendly_name": "x",
+          "redirect_to": "x",
+          "resource_type": "x",
+          "size": 1
+        }
+      ],
+      "meta": {
+        "first_page_url": "x",
+        "key": "x",
+        "next_page_url": "x",
+        "page": 1,
+        "page_size": 1,
+        "previous_page_url": "x",
+        "url": "x"
+      }
+    }
+  },
+  "voice.v1.exportDays.fetch": {
+    "__status__": 302,
+    "__body__": null
+  },
   "voice.v1.byocTrunks.list": {
     "__status__": 200,
     "__body__": {

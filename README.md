@@ -2,10 +2,10 @@
 
 The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — Twilio-compatible outbound voice and answering-machine-detection from VoiceTel, with `async/await` throughout and `Sendable` types tuned for Swift Concurrency.
 
-![Version](https://img.shields.io/badge/version-0.9.11-blue)
+![Version](https://img.shields.io/badge/version-0.9.12-blue)
 ![Swift](https://img.shields.io/badge/swift-6.0%2B-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-238%20tests-brightgreen)
+![Tests](https://img.shields.io/badge/tests-242%20tests-brightgreen)
 ![Platforms](https://img.shields.io/badge/platforms-iOS%2015%20%7C%20macOS%2012%20%7C%20tvOS%2015%20%7C%20watchOS%208%20%7C%20Linux-lightgrey)
 
 ## 📚 Table of Contents
@@ -29,7 +29,7 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 ## ✨ Features
 
 ### 🛡️ Strongly Typed End-to-End
-- **Native Swift `Codable` structs** for every one of the 346 API operations — request bodies encoded to `application/x-www-form-urlencoded`, responses decoded via `Foundation.JSONDecoder`, no reflection or codegen.
+- **Native Swift `Codable` structs** for every one of the 349 API operations — request bodies encoded to `application/x-www-form-urlencoded`, responses decoded via `Foundation.JSONDecoder`, no reflection or codegen.
 - **Autocomplete everywhere.** Your IDE knows the shape of every field — `Call.sid`, `Recording.duration`, `Queue.currentSize` are all typed.
 - **Twilio-compatible wire shapes** — `AccountSid`, `From`, `To`, status callbacks, pagination envelopes — match what Twilio's Programmable Voice API documents, with idiomatic Swift names (`accountSid`, `from`, `to`) on the surface.
 
@@ -62,7 +62,7 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 - **Diagnostics** — `/health` deep probe, OpenAPI spec.
 
 ### 🧪 Tested
-- **Verified source snapshot:** at [`v0.9.11`](https://github.com/voicetel/voiceml-swift/releases/tag/v0.9.11), **238 tests** pass across smoke, contract, and conformance suites: **346/346 operations** against the vendored OpenAPI 0.9.11 document (including nullable-response passes) and **229/229 offline fixtures** (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not establish live runtime parity.
+- **Verified source snapshot:** at [`v0.9.12`](https://github.com/voicetel/voiceml-swift/releases/tag/v0.9.12), **242 tests** pass across smoke, contract, and conformance suites: **349/349 operations** against the vendored OpenAPI 0.9.12 document (including nullable-response passes) and **229/229 offline fixtures** (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not establish live runtime parity.
 - CI builds with `-warnings-as-errors`; no warning suppression anywhere in the source tree.
 
 ### 📦 Clean Distribution
@@ -78,7 +78,7 @@ Add the dependency to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/voicetel/voiceml-swift", from: "0.9.11"),
+    .package(url: "https://github.com/voicetel/voiceml-swift", from: "0.9.12"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
@@ -133,6 +133,8 @@ The Swift constructor also accepts `authToken:` as an alias for `apiKey:` (Twili
 | Resource | Methods | Covers |
 |---|---|---|
 | `client.calls` | `create`, `get`, `list`, `iterate`, `update`, `delete` | + per-call recordings, streams, siprec, transcriptions, notifications, events, `startPayment` / `updatePayment` |
+| `client.voiceV1.archives` | `delete` | Delete a Bulk Export archived call by UTC date and Call SID; does not delete the live Voice API call |
+| `client.voiceV1.exportDays` | `list`, `fetch` | List Bulk Export Calls Day files and fetch a day's presigned gzip JSON-lines download |
 | `client.conferences` | `list`, `get`, `end` | participants (mute / hold / kick), conference-scoped recordings |
 | `client.queues` | `create`, `list`, `iterate`, `get`, `update`, `delete` | `peekFront`, `dequeueFront`, `getMember`, `dequeueMember` |
 | `client.applications` | CRUD on TwiML + callback bundles | |

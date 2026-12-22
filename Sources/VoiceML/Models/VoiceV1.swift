@@ -23,6 +23,24 @@ public struct V1Meta: Codable, Sendable {
     public var key: String?
 }
 
+// MARK: - Export Days
+
+/// One Calls Day file from Bulk Export.
+public struct VoiceV1ExportDay: Codable, Sendable {
+    public var createDate: String?
+    public var day: String?
+    public var friendlyName: String?
+    public var redirectTo: String?
+    public var resourceType: String?
+    public var size: Int?
+}
+
+/// A page of exported Calls days, using the shared Voice v1 `meta` envelope.
+public struct VoiceV1ExportDayList: Codable, Sendable {
+    public var days: [VoiceV1ExportDay]
+    public var meta: V1Meta
+}
+
 // MARK: - IpRecord
 
 /// A standalone allowed source IP (Twilio Voice v1). SID is `IL…`.
