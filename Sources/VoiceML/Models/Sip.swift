@@ -98,6 +98,14 @@ public struct SipCredentialListPage: Codable, Sendable {
     public var uri: String?
 }
 
+/// Single-use device provisioning activation code minted for one SIP Credential.
+/// VoiceML extension; the code is shown once and expires after 30 days.
+public struct SipProvisionCode: Codable, Sendable {
+    public var sid: String
+    public var code: String
+    public var expiresAt: String
+}
+
 public struct SipIpAccessControlList: Codable, Sendable {
     public var sid: String?
     public var accountSid: String?
@@ -377,6 +385,15 @@ public struct UpdateSipCredentialRequest: Sendable {
     public var password: String
     public init(password: String) { self.password = password }
     public func formFields() -> [FormField] { [FormField("Password", password)] }
+}
+
+/// Body for `POST .../Credentials/{Sid}/ProvisionCodes.json`.
+/// `domain` accepts a bare label under `vml.voice.tel` or the full
+/// `<label>.vml.voice.tel` name.
+public struct CreateSipProvisionCodeRequest: Sendable {
+    public var domain: String
+    public init(domain: String) { self.domain = domain }
+    public func formFields() -> [FormField] { [FormField("Domain", domain)] }
 }
 
 public struct CreateSipIpAccessControlListRequest: Sendable {

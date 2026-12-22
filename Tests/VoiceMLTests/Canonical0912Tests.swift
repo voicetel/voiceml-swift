@@ -4,7 +4,7 @@ import FoundationNetworking
 #endif
 @testable import VoiceML
 
-/// Wire and fixture coverage for canonical OpenAPI 0.9.12.
+/// Wire and fixture coverage for the previous canonical release.
 final class Canonical0912Tests: XCTestCase {
     private static let accountSid = "AC" + String(repeating: "f", count: 32)
     private static let callSid = "CA" + String(repeating: "2", count: 32)
@@ -48,7 +48,7 @@ final class Canonical0912Tests: XCTestCase {
             .appendingPathComponent("Fixtures/voiceml-openapi.json")
         let spec = try JSONSerialization.jsonObject(with: Data(contentsOf: fixture)) as! [String: Any]
         let info = spec["info"] as! [String: Any]
-        XCTAssertEqual(info["version"] as? String, "0.9.12")
+        XCTAssertEqual(info["version"] as? String, "0.9.13")
 
         let paths = spec["paths"] as! [String: Any]
         let path = paths["/v1/Archives/{Date}/Calls/{Sid}"] as! [String: Any]
@@ -154,7 +154,7 @@ final class Canonical0912Tests: XCTestCase {
                 operationCount += 1
             }
         }
-        XCTAssertEqual(paths.count, 197)
-        XCTAssertEqual(operationCount, 349)
+        XCTAssertEqual(paths.count, 198)
+        XCTAssertEqual(operationCount, 350)
     }
 }
