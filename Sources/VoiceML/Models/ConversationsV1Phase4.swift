@@ -2,7 +2,7 @@ import Foundation
 
 // Twilio Conversations v1 — Phase 4: service-scoped resources under
 // /v1/Services/{ChatServiceSid}/... (v0.9.0 spec). 14 resource families,
-// 44 operations.
+// 48 operations.
 //
 // Field shapes mirror the account-level schemas (most carry an extra
 // `chat_service_sid` SID). Decode-only response structs; request bodies
@@ -465,18 +465,29 @@ public struct CreateServiceConversationScopedWebhookRequest: Sendable {
     public var configurationUrl: String?
     public var configurationMethod: String?
     public var configurationFlowSid: String?
+    public var configurationReplayAfter: Int?
+    public var configurationFilters: [String]?
+    public var configurationTriggers: [String]?
     public init(target: String, configurationUrl: String? = nil,
-                configurationMethod: String? = nil, configurationFlowSid: String? = nil) {
+                configurationMethod: String? = nil, configurationFlowSid: String? = nil,
+                configurationReplayAfter: Int? = nil, configurationFilters: [String]? = nil,
+                configurationTriggers: [String]? = nil) {
         self.target = target
         self.configurationUrl = configurationUrl
         self.configurationMethod = configurationMethod
         self.configurationFlowSid = configurationFlowSid
+        self.configurationReplayAfter = configurationReplayAfter
+        self.configurationFilters = configurationFilters
+        self.configurationTriggers = configurationTriggers
     }
     public func formFields() -> [FormField] {
         var f: [FormField] = [FormField("Target", target)]
         if let v = configurationUrl { f.append(FormField("Configuration.Url", v)) }
         if let v = configurationMethod { f.append(FormField("Configuration.Method", v)) }
         if let v = configurationFlowSid { f.append(FormField("Configuration.FlowSid", v)) }
+        if let v = configurationReplayAfter { f.append(FormField("Configuration.ReplayAfter", v)) }
+        for v in configurationFilters ?? [] { f.append(FormField("Configuration.Filters", v)) }
+        for v in configurationTriggers ?? [] { f.append(FormField("Configuration.Triggers", v)) }
         return f
     }
 }
@@ -485,17 +496,27 @@ public struct UpdateServiceConversationScopedWebhookRequest: Sendable {
     public var configurationUrl: String?
     public var configurationMethod: String?
     public var configurationFlowSid: String?
+    public var configurationReplayAfter: Int?
+    public var configurationFilters: [String]?
+    public var configurationTriggers: [String]?
     public init(configurationUrl: String? = nil, configurationMethod: String? = nil,
-                configurationFlowSid: String? = nil) {
+                configurationFlowSid: String? = nil, configurationReplayAfter: Int? = nil,
+                configurationFilters: [String]? = nil, configurationTriggers: [String]? = nil) {
         self.configurationUrl = configurationUrl
         self.configurationMethod = configurationMethod
         self.configurationFlowSid = configurationFlowSid
+        self.configurationReplayAfter = configurationReplayAfter
+        self.configurationFilters = configurationFilters
+        self.configurationTriggers = configurationTriggers
     }
     public func formFields() -> [FormField] {
         var f: [FormField] = []
         if let v = configurationUrl { f.append(FormField("Configuration.Url", v)) }
         if let v = configurationMethod { f.append(FormField("Configuration.Method", v)) }
         if let v = configurationFlowSid { f.append(FormField("Configuration.FlowSid", v)) }
+        if let v = configurationReplayAfter { f.append(FormField("Configuration.ReplayAfter", v)) }
+        for v in configurationFilters ?? [] { f.append(FormField("Configuration.Filters", v)) }
+        for v in configurationTriggers ?? [] { f.append(FormField("Configuration.Triggers", v)) }
         return f
     }
 }
@@ -568,6 +589,27 @@ public struct UpdateServiceUserRequest: Sendable {
         if let v = friendlyName { f.append(FormField("FriendlyName", v)) }
         if let v = attributes { f.append(FormField("Attributes", v)) }
         if let v = roleSid { f.append(FormField("RoleSid", v)) }
+        return f
+    }
+}
+
+// MARK: - Request bodies — ServiceUserConversation
+
+public struct UpdateServiceUserConversationRequest: Sendable {
+    public var notificationLevel: String?
+    public var lastReadMessageIndex: Int?
+    public var lastReadTimestamp: String?
+    public init(notificationLevel: String? = nil, lastReadMessageIndex: Int? = nil,
+                lastReadTimestamp: String? = nil) {
+        self.notificationLevel = notificationLevel
+        self.lastReadMessageIndex = lastReadMessageIndex
+        self.lastReadTimestamp = lastReadTimestamp
+    }
+    public func formFields() -> [FormField] {
+        var f: [FormField] = []
+        if let v = notificationLevel { f.append(FormField("NotificationLevel", v)) }
+        if let v = lastReadMessageIndex { f.append(FormField("LastReadMessageIndex", v)) }
+        if let v = lastReadTimestamp { f.append(FormField("LastReadTimestamp", v)) }
         return f
     }
 }

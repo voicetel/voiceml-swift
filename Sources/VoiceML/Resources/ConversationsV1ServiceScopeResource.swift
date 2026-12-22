@@ -6,7 +6,7 @@ import Foundation
 // Entry point: `client.conversationsV1.services.scope(chatServiceSid:)`
 // returns a `ConversationsV1ServiceScopeResource` that mirrors the
 // account-level nested layout (conversations, conversations.messages,
-// conversations.messages.receipts, conversations.participants,
+// conversations.messages.channelMetadata, conversations.messages.receipts, conversations.participants,
 // conversations.webhooks, conversationWithParticipants, participantConversations,
 // users, users.conversations, roles, bindings, configuration,
 // configuration.notifications, configuration.webhooks).
@@ -110,6 +110,11 @@ public final class ConversationsV1ServiceConversationMessagesResource: Sendable 
     }
     public func delete(messageSid: String) async throws {
         try await transport.requestVoid(VoiceMLRequest(method: .delete, path: try transport.rootPath(["v1", "Services", chatServiceSid, "Conversations", conversationSid, "Messages", messageSid])))
+    }
+
+    /// Fetch the channel-specific metadata attached to a message.
+    public func channelMetadata(messageSid: String) async throws -> ConversationsV1ConversationMessageChannelMetadata {
+        try await transport.request(VoiceMLRequest(method: .get, path: try transport.rootPath(["v1", "Services", chatServiceSid, "Conversations", conversationSid, "Messages", messageSid, "ChannelMetadata"])))
     }
 
     /// Per-message Receipts sub-resource (read-only).
@@ -252,7 +257,7 @@ public final class ConversationsV1ServiceUsersResource: Sendable {
         try await transport.requestVoid(VoiceMLRequest(method: .delete, path: try transport.rootPath(["v1", "Services", chatServiceSid, "Users", sid])))
     }
 
-    /// Per-user Conversations accessor (read-only join view).
+    /// Per-user Conversations accessor.
     public func conversations(userSid: String) -> ConversationsV1ServiceUserConversationsResource {
         ConversationsV1ServiceUserConversationsResource(transport: transport, chatServiceSid: chatServiceSid, userSid: userSid)
     }
@@ -270,6 +275,15 @@ public final class ConversationsV1ServiceUserConversationsResource: Sendable {
 
     public func list(_ params: ListV1PageParams = .init()) async throws -> ConversationsV1ServiceUserConversationList {
         try await transport.request(VoiceMLRequest(method: .get, path: try transport.rootPath(["v1", "Services", chatServiceSid, "Users", userSid, "Conversations"]), query: params.queryItems()))
+    }
+    public func fetch(conversationSid: String) async throws -> ConversationsV1ServiceUserConversation {
+        try await transport.request(VoiceMLRequest(method: .get, path: try transport.rootPath(["v1", "Services", chatServiceSid, "Users", userSid, "Conversations", conversationSid])))
+    }
+    public func update(conversationSid: String, _ body: UpdateServiceUserConversationRequest = .init()) async throws -> ConversationsV1ServiceUserConversation {
+        try await transport.request(VoiceMLRequest(method: .post, path: try transport.rootPath(["v1", "Services", chatServiceSid, "Users", userSid, "Conversations", conversationSid]), form: body.formFields()))
+    }
+    public func delete(conversationSid: String) async throws {
+        try await transport.requestVoid(VoiceMLRequest(method: .delete, path: try transport.rootPath(["v1", "Services", chatServiceSid, "Users", userSid, "Conversations", conversationSid])))
     }
 }
 

@@ -3520,7 +3520,7 @@
   "conversations.v1.configuration.addresses.list": {
     "__status__": 200,
     "__body__": {
-      "addresses": [
+      "address_configurations": [
         {
           "account_sid": null,
           "address": null,
@@ -3973,6 +3973,16 @@
     "__status__": 204,
     "__body__": null
   },
+  "conversations.v1.conversations.messages.channelMetadata.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "conversation_sid": null,
+      "data": null,
+      "message_sid": null,
+      "type": null,
+      "url": null
+    }
+  },
   "conversations.v1.conversations.messages.receipts.list": {
     "__status__": 200,
     "__body__": {
@@ -3987,7 +3997,7 @@
           "message_sid": null,
           "participant_sid": null,
           "sid": null,
-          "status": "read",
+          "status": null,
           "url": null
         }
       ],
@@ -4014,7 +4024,7 @@
       "message_sid": null,
       "participant_sid": null,
       "sid": null,
-      "status": "read",
+      "status": null,
       "url": null
     }
   },
@@ -5120,6 +5130,16 @@
     "__status__": 204,
     "__body__": null
   },
+  "conversations.v1.services.conversations.messages.channelMetadata.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "conversation_sid": null,
+      "data": null,
+      "message_sid": null,
+      "type": null,
+      "url": null
+    }
+  },
   "conversations.v1.services.conversations.messages.receipts.list": {
     "__status__": 200,
     "__body__": {
@@ -5135,7 +5155,7 @@
           "message_sid": null,
           "participant_sid": null,
           "sid": null,
-          "status": "read",
+          "status": null,
           "url": null
         }
       ],
@@ -5163,7 +5183,7 @@
       "message_sid": null,
       "participant_sid": null,
       "sid": null,
-      "status": "read",
+      "status": null,
       "url": null
     }
   },
@@ -5617,6 +5637,56 @@
         "url": null
       }
     }
+  },
+  "conversations.v1.services.users.userConversations.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "conversation_sid": null,
+      "conversation_state": "inactive",
+      "created_by": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "last_read_message_index": null,
+      "links": null,
+      "notification_level": "default",
+      "participant_sid": null,
+      "timers": null,
+      "unique_name": null,
+      "unread_messages_count": null,
+      "url": null,
+      "user_sid": null
+    }
+  },
+  "conversations.v1.services.users.userConversations.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": null,
+      "attributes": null,
+      "chat_service_sid": null,
+      "conversation_sid": null,
+      "conversation_state": "inactive",
+      "created_by": null,
+      "date_created": null,
+      "date_updated": null,
+      "friendly_name": null,
+      "last_read_message_index": null,
+      "links": null,
+      "notification_level": "default",
+      "participant_sid": null,
+      "timers": null,
+      "unique_name": null,
+      "unread_messages_count": null,
+      "url": null,
+      "user_sid": null
+    }
+  },
+  "conversations.v1.services.users.userConversations.delete": {
+    "__status__": 204,
+    "__body__": null
   },
   "assistants.v1.sessions.list": {
     "__status__": 200,
