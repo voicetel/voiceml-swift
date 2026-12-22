@@ -92,6 +92,11 @@ public final class ConversationsV1ConversationMessagesResource: Sendable {
         try await transport.requestVoid(VoiceMLRequest(method: .delete, path: try transport.rootPath(["v1", "Conversations", conversationSid, "Messages", messageSid])))
     }
 
+    /// Fetch the channel-specific metadata attached to a message.
+    public func channelMetadata(messageSid: String) async throws -> ConversationsV1ConversationMessageChannelMetadata {
+        try await transport.request(VoiceMLRequest(method: .get, path: try transport.rootPath(["v1", "Conversations", conversationSid, "Messages", messageSid, "ChannelMetadata"])))
+    }
+
     /// Per-message Receipts accessor (read-only).
     public func receipts(messageSid: String) -> ConversationsV1ConversationMessageReceiptsResource {
         ConversationsV1ConversationMessageReceiptsResource(

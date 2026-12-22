@@ -1,5 +1,50 @@
 # Changelog
 
+## [0.9.16] - 2026-12-22
+
+Rebuilt against canonical OpenAPI 0.9.16 (201 paths, 355 operations; source
+SHA-256 `7c12f4e936b6905174dfcddd998a8d61d9882e025eb0220715269d88f8e8eff1`).
+This release includes the 0.9.14 and 0.9.15 additions below. The vendored
+fixture uses `https://voiceml.voicetel.com` in both public-base-URL locations
+and has SHA-256 `83f186d65a77fd566070c725fceb89ac23855bd47ebb48d4918a760928cefd2e`.
+Contract response fixtures cover normal, all-null, and populated values; 55
+operations continue to accept `Idempotency-Key`.
+
+### Added
+- Account- and service-scoped Conversation Webhook create/update requests now
+  support `configurationFilters`, `configurationTriggers`, and integer
+  `configurationReplayAfter`, including `ReplayAfter` on updates. Array values
+  are encoded as repeated `Configuration.Filters` and `Configuration.Triggers`
+  form fields.
+- Focused coverage for all 355 operations and all 201 paths.
+
+### Changed
+- Conversation Message Receipt `status` remains nullable at both scopes and is
+  covered explicitly with JSON `null` responses in the generated contract
+  corpora.
+- `ConversationsV1ConfigAddressList.addressConfigurations` decodes the required
+  `address_configurations` response property, replacing `addresses`.
+- The SIP provisioning-code example is the valid `AB23-CDEF`; schema tests
+  verify its pattern and nine-character minimum and maximum lengths.
+
+## [0.9.15] - 2026-12-22
+
+### Added
+- `services.scope(chatServiceSid:).users.conversations(userSid:)` now supports
+  `fetch(conversationSid:)`, `update(conversationSid:_:)`, and
+  `delete(conversationSid:)`. `UpdateServiceUserConversationRequest` accepts
+  optional `LastReadMessageIndex`, `LastReadTimestamp`, and `NotificationLevel`
+  (`default` or `muted`) form fields. Responses reuse
+  `ConversationsV1ServiceUserConversation` and the Conversations host.
+
+## [0.9.14] - 2026-12-22
+
+### Added
+- Account- and service-scoped Conversation Messages expose
+  `channelMetadata(messageSid:)` for `GET .../ChannelMetadata`.
+- `ConversationsV1ConversationMessageChannelMetadata` provides typed nullable
+  SIDs, channel `type`, free-form `data`, and `url` response fields.
+
 ## [0.9.13] - 2026-12-22
 
 Rebuilt against canonical OpenAPI 0.9.13 (198 paths, 350 operations; source

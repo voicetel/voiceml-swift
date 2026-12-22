@@ -19,8 +19,8 @@ import FoundationNetworking
 //   5. the synthesized spec response decodes into the SDK's response model
 //      (nullability / unknown-enum tolerance).
 //
-// The final assertion is coverage: every one of the spec's 350 operations must be
-// exercised (350/350).
+// The final assertion is coverage: every one of the spec's 355 operations must be
+// exercised (355/355).
 
 final class VoiceMLContractTests: XCTestCase {
 
@@ -424,6 +424,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("conversations.v1.conversations.messages.fetch", host: ch) { c in _ = try await c.conversationsV1.conversations.messages(conversationSid: Self.conversationSid).fetch(messageSid: Self.messageSid) }
         reg("conversations.v1.conversations.messages.update", host: ch) { c in _ = try await c.conversationsV1.conversations.messages(conversationSid: Self.conversationSid).update(messageSid: Self.messageSid, .init()) }
         reg("conversations.v1.conversations.messages.delete", host: ch) { c in try await c.conversationsV1.conversations.messages(conversationSid: Self.conversationSid).delete(messageSid: Self.messageSid) }
+        reg("conversations.v1.conversations.messages.channelMetadata.fetch", host: ch) { c in _ = try await c.conversationsV1.conversations.messages(conversationSid: Self.conversationSid).channelMetadata(messageSid: Self.messageSid) }
         reg("conversations.v1.conversations.messages.receipts.list", host: ch) { c in _ = try await c.conversationsV1.conversations.messages(conversationSid: Self.conversationSid).receipts(messageSid: Self.messageSid).list() }
         reg("conversations.v1.conversations.messages.receipts.fetch", host: ch) { c in _ = try await c.conversationsV1.conversations.messages(conversationSid: Self.conversationSid).receipts(messageSid: Self.messageSid).fetch(sid: Self.sid) }
         reg("conversations.v1.conversations.participants.list", host: ch) { c in _ = try await c.conversationsV1.conversations.participants(conversationSid: Self.conversationSid).list() }
@@ -483,6 +484,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("conversations.v1.services.conversations.messages.fetch", host: ch) { c in _ = try await svc(c).conversations.messages(conversationSid: Self.conversationSid).fetch(messageSid: Self.messageSid) }
         reg("conversations.v1.services.conversations.messages.update", host: ch) { c in _ = try await svc(c).conversations.messages(conversationSid: Self.conversationSid).update(messageSid: Self.messageSid, .init()) }
         reg("conversations.v1.services.conversations.messages.delete", host: ch) { c in try await svc(c).conversations.messages(conversationSid: Self.conversationSid).delete(messageSid: Self.messageSid) }
+        reg("conversations.v1.services.conversations.messages.channelMetadata.fetch", host: ch) { c in _ = try await svc(c).conversations.messages(conversationSid: Self.conversationSid).channelMetadata(messageSid: Self.messageSid) }
         reg("conversations.v1.services.conversations.messages.receipts.list", host: ch) { c in _ = try await svc(c).conversations.messages(conversationSid: Self.conversationSid).receipts(messageSid: Self.messageSid).list() }
         reg("conversations.v1.services.conversations.messages.receipts.fetch", host: ch) { c in _ = try await svc(c).conversations.messages(conversationSid: Self.conversationSid).receipts(messageSid: Self.messageSid).fetch(sid: Self.sid) }
         reg("conversations.v1.services.conversations.participants.list", host: ch) { c in _ = try await svc(c).conversations.participants(conversationSid: Self.conversationSid).list() }
@@ -508,6 +510,9 @@ final class VoiceMLContractTests: XCTestCase {
         reg("conversations.v1.services.conversationWithParticipants.create", host: ch) { c in _ = try await svc(c).conversationWithParticipants.create() }
         reg("conversations.v1.services.participantConversations.list", host: ch) { c in _ = try await svc(c).participantConversations.list() }
         reg("conversations.v1.services.users.userConversations.list", host: ch) { c in _ = try await svc(c).users.conversations(userSid: Self.userSid).list() }
+        reg("conversations.v1.services.users.userConversations.fetch", host: ch) { c in _ = try await svc(c).users.conversations(userSid: Self.userSid).fetch(conversationSid: Self.conversationSid) }
+        reg("conversations.v1.services.users.userConversations.update", host: ch) { c in _ = try await svc(c).users.conversations(userSid: Self.userSid).update(conversationSid: Self.conversationSid, .init(notificationLevel: "muted", lastReadMessageIndex: 7, lastReadTimestamp: "2026-12-22T00:00:00Z")) }
+        reg("conversations.v1.services.users.userConversations.delete", host: ch) { c in try await svc(c).users.conversations(userSid: Self.userSid).delete(conversationSid: Self.conversationSid) }
         reg("conversations.v1.services.bindings.list", host: ch) { c in _ = try await svc(c).bindings.list(.init(bindingType: "apn", pageSize: 5, page: 1, pageToken: "PT1")) }
         reg("conversations.v1.services.bindings.fetch", host: ch) { c in _ = try await svc(c).bindings.fetch(sid: Self.sid) }
         reg("conversations.v1.services.bindings.delete", host: ch) { c in try await svc(c).bindings.delete(sid: Self.sid) }
@@ -606,8 +611,8 @@ final class VoiceMLContractTests: XCTestCase {
         let regIds = Set(entries.map(\.opId))
         XCTAssertEqual(specIds.subtracting(regIds).sorted(), [], "spec ops with no SDK invocation")
         XCTAssertEqual(regIds.subtracting(specIds).sorted(), [], "registry entries matching no spec op")
-        XCTAssertEqual(specIds.count, 350, "expected 350 spec operations")
-        XCTAssertEqual(entries.count, specIds.count, "350/350 coverage")
+        XCTAssertEqual(specIds.count, 355, "expected 355 spec operations")
+        XCTAssertEqual(entries.count, specIds.count, "355/355 coverage")
 
         let cfg = URLSessionConfiguration.ephemeral
         cfg.protocolClasses = [MockURLProtocol.self]

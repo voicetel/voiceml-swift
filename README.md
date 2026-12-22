@@ -2,10 +2,10 @@
 
 The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — Twilio-compatible outbound voice and answering-machine-detection from VoiceTel, with `async/await` throughout and `Sendable` types tuned for Swift Concurrency.
 
-![Version](https://img.shields.io/badge/version-0.9.13-blue)
+![Version](https://img.shields.io/badge/version-0.9.16-blue)
 ![Swift](https://img.shields.io/badge/swift-6.0%2B-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-245%20tests-brightgreen)
+![Tests](https://img.shields.io/badge/tests-253%20tests-brightgreen)
 ![Platforms](https://img.shields.io/badge/platforms-iOS%2015%20%7C%20macOS%2012%20%7C%20tvOS%2015%20%7C%20watchOS%208%20%7C%20Linux-lightgrey)
 
 ## 📚 Table of Contents
@@ -29,7 +29,7 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 ## ✨ Features
 
 ### 🛡️ Strongly Typed End-to-End
-- **Native Swift `Codable` structs** for every one of the 350 API operations — request bodies encoded to `application/x-www-form-urlencoded`, responses decoded via `Foundation.JSONDecoder`, no reflection or codegen.
+- **Native Swift `Codable` structs** for every one of the 355 API operations — request bodies encoded to `application/x-www-form-urlencoded`, responses decoded via `Foundation.JSONDecoder`, no reflection or codegen.
 - **Autocomplete everywhere.** Your IDE knows the shape of every field — `Call.sid`, `Recording.duration`, `Queue.currentSize` are all typed.
 - **Twilio-compatible wire shapes** — `AccountSid`, `From`, `To`, status callbacks, pagination envelopes — match what Twilio's Programmable Voice API documents, with idiomatic Swift names (`accountSid`, `from`, `to`) on the surface.
 
@@ -53,6 +53,7 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 - **Applications** — CRUD on stored TwiML + callback bundles.
 - **Recordings** — account-wide list, metadata fetch, audio fetch (follows S3 redirect), delete.
 - **Messages** — create, fetch, list (To/From/DateSent filters + pagination), update (Body redaction; Status=canceled), delete, delivery feedback (`createFeedback`).
+- **Conversations v1** — account and service scopes, message channel metadata, per-user conversation read-state updates, and configurable conversation webhooks.
 - **IncomingPhoneNumbers** — list, fetch, update.
 - **Notifications** — fetch, list.
 - **Monitor Alerts** — `client.monitorAlerts` list (severity + date-window filters) and fetch over the `/v1` `meta` envelope.
@@ -62,7 +63,7 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 - **Diagnostics** — `/health` deep probe, OpenAPI spec.
 
 ### 🧪 Tested
-- **Verified source snapshot:** at [`v0.9.13`](https://github.com/voicetel/voiceml-swift/releases/tag/v0.9.13), **245 tests** pass across smoke, contract, and conformance suites: **350/350 operations** across 198 paths against the vendored OpenAPI 0.9.13 document (canonical snapshot SHA-256 `ea1344b9994190cd4c3047341c7a217283b16978b6412d8f56030abd24395612`, including nullable-response passes) and **229/229 offline fixtures** (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not verify live service behavior.
+- **Verified source snapshot:** at [`v0.9.16`](https://github.com/voicetel/voiceml-swift/releases/tag/v0.9.16), **253 tests** pass across smoke, contract, and conformance suites: **355/355 operations** across 201 paths against the vendored OpenAPI 0.9.16 document (canonical snapshot SHA-256 `7c12f4e936b6905174dfcddd998a8d61d9882e025eb0220715269d88f8e8eff1`, including nullable-response passes) and **229/229 offline fixtures** (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not verify live service behavior.
 - CI builds with `-warnings-as-errors`; no warning suppression anywhere in the source tree.
 
 ### 📦 Clean Distribution
@@ -78,7 +79,7 @@ Add the dependency to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/voicetel/voiceml-swift", from: "0.9.13"),
+    .package(url: "https://github.com/voicetel/voiceml-swift", from: "0.9.16"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [

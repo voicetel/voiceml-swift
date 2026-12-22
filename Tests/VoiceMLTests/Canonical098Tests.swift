@@ -425,7 +425,7 @@ final class Canonical098Tests: XCTestCase {
             .appendingPathComponent("Fixtures/voiceml-openapi.json")
         let spec = try JSONSerialization.jsonObject(with: Data(contentsOf: fixture)) as! [String: Any]
         let info = spec["info"] as! [String: Any]
-        XCTAssertEqual(info["version"] as? String, "0.9.13")
+        XCTAssertEqual(info["version"] as? String, "0.9.16")
         XCTAssertEqual(info["version"] as? String, voiceMLVersion)
     }
 }

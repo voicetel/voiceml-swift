@@ -4,7 +4,7 @@ import FoundationNetworking
 #endif
 @testable import VoiceML
 
-/// Wire and fixture coverage for canonical OpenAPI 0.9.13.
+/// Wire and fixture coverage for SIP device provisioning codes.
 final class Canonical0913Tests: XCTestCase {
     private static let accountSid = "AC" + String(repeating: "f", count: 32)
     private static let credentialListSid = "CL" + String(repeating: "8", count: 32)
@@ -33,7 +33,7 @@ final class Canonical0913Tests: XCTestCase {
     private func enqueueProvisionCode() {
         let body: [String: Any] = [
             "sid": Self.provisionCodeSid,
-            "code": "AB12-CD34",
+            "code": "AB23-CDEF",
             "expires_at": "2027-01-21T10:00:00Z",
         ]
         MockResponses.shared.enqueue(.init(
@@ -60,7 +60,7 @@ final class Canonical0913Tests: XCTestCase {
         XCTAssertEqual(String(decoding: request.body, as: UTF8.self), "Domain=acme")
         XCTAssertEqual(request.headers["Idempotency-Key"], "mint-1")
         XCTAssertEqual(code.sid, Self.provisionCodeSid)
-        XCTAssertEqual(code.code, "AB12-CD34")
+        XCTAssertEqual(code.code, "AB23-CDEF")
         XCTAssertEqual(code.expiresAt, "2027-01-21T10:00:00Z")
     }
 
@@ -86,11 +86,11 @@ final class Canonical0913Tests: XCTestCase {
             .appendingPathComponent("Fixtures/voiceml-openapi.json")
         let spec = try JSONSerialization.jsonObject(with: Data(contentsOf: fixture)) as! [String: Any]
         let info = spec["info"] as! [String: Any]
-        XCTAssertEqual(info["version"] as? String, "0.9.13")
+        XCTAssertEqual(info["version"] as? String, "0.9.16")
         XCTAssertEqual(info["version"] as? String, voiceMLVersion)
 
         let paths = spec["paths"] as! [String: Any]
-        XCTAssertEqual(paths.count, 198)
+        XCTAssertEqual(paths.count, 201)
         var operationCount = 0
         for path in paths.values {
             let item = path as! [String: Any]
@@ -98,7 +98,7 @@ final class Canonical0913Tests: XCTestCase {
                 operationCount += 1
             }
         }
-        XCTAssertEqual(operationCount, 350)
+        XCTAssertEqual(operationCount, 355)
 
         let template = "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{CredentialListSid}/Credentials/{Sid}/ProvisionCodes.json"
         let path = try XCTUnwrap(paths[template] as? [String: Any])
@@ -131,7 +131,12 @@ final class Canonical0913Tests: XCTestCase {
         let code = try XCTUnwrap(properties["code"] as? [String: Any])
         let expiresAt = try XCTUnwrap(properties["expires_at"] as? [String: Any])
         XCTAssertEqual(sid["pattern"] as? String, "^PG[0-9a-f]{32}$")
-        XCTAssertEqual(code["pattern"] as? String, "^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$")
+        let pattern = try XCTUnwrap(code["pattern"] as? String)
+        XCTAssertEqual(code["example"] as? String, "AB23-CDEF")
+        XCTAssertEqual(code["minLength"] as? Int, 9)
+        XCTAssertEqual(code["maxLength"] as? Int, 9)
+        XCTAssertEqual(pattern, "^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$")
+        XCTAssertNotNil("AB23-CDEF".range(of: pattern, options: .regularExpression))
         XCTAssertEqual(expiresAt["format"] as? String, "date-time")
     }
 }

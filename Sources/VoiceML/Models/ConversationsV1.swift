@@ -115,6 +115,16 @@ public struct ConversationsV1ConversationMessageList: Decodable, Sendable {
     public var meta: V1Meta
 }
 
+/// Channel-specific data attached to a Conversation Message.
+/// Chat messages decode `type` and `data` as `nil`.
+public struct ConversationsV1ConversationMessageChannelMetadata: Decodable, Sendable {
+    public var conversationSid: String?
+    public var messageSid: String?
+    public var type: String?
+    public var data: FreeformJSONObject?
+    public var url: String?
+}
+
 // MARK: - ConversationParticipant
 
 /// One participant in a conversation. SID is `MB…`.
@@ -293,7 +303,7 @@ public struct ConversationsV1ConfigAddress: Decodable, Sendable {
 }
 
 public struct ConversationsV1ConfigAddressList: Decodable, Sendable {
-    public var addresses: [ConversationsV1ConfigAddress]
+    public var addressConfigurations: [ConversationsV1ConfigAddress]
     public var meta: V1Meta
 }
 
@@ -577,14 +587,19 @@ public struct CreateConversationScopedWebhookRequest: Sendable {
     public var configurationMethod: String?
     public var configurationFlowSid: String?
     public var configurationReplayAfter: Int?
+    public var configurationFilters: [String]?
+    public var configurationTriggers: [String]?
     public init(target: String, configurationUrl: String? = nil,
                 configurationMethod: String? = nil, configurationFlowSid: String? = nil,
-                configurationReplayAfter: Int? = nil) {
+                configurationReplayAfter: Int? = nil, configurationFilters: [String]? = nil,
+                configurationTriggers: [String]? = nil) {
         self.target = target
         self.configurationUrl = configurationUrl
         self.configurationMethod = configurationMethod
         self.configurationFlowSid = configurationFlowSid
         self.configurationReplayAfter = configurationReplayAfter
+        self.configurationFilters = configurationFilters
+        self.configurationTriggers = configurationTriggers
     }
     public func formFields() -> [FormField] {
         var f: [FormField] = [FormField("Target", target)]
@@ -592,6 +607,8 @@ public struct CreateConversationScopedWebhookRequest: Sendable {
         if let v = configurationMethod { f.append(FormField("Configuration.Method", v)) }
         if let v = configurationFlowSid { f.append(FormField("Configuration.FlowSid", v)) }
         if let v = configurationReplayAfter { f.append(FormField("Configuration.ReplayAfter", v)) }
+        for v in configurationFilters ?? [] { f.append(FormField("Configuration.Filters", v)) }
+        for v in configurationTriggers ?? [] { f.append(FormField("Configuration.Triggers", v)) }
         return f
     }
 }
@@ -600,17 +617,27 @@ public struct UpdateConversationScopedWebhookRequest: Sendable {
     public var configurationUrl: String?
     public var configurationMethod: String?
     public var configurationFlowSid: String?
+    public var configurationReplayAfter: Int?
+    public var configurationFilters: [String]?
+    public var configurationTriggers: [String]?
     public init(configurationUrl: String? = nil, configurationMethod: String? = nil,
-                configurationFlowSid: String? = nil) {
+                configurationFlowSid: String? = nil, configurationReplayAfter: Int? = nil,
+                configurationFilters: [String]? = nil, configurationTriggers: [String]? = nil) {
         self.configurationUrl = configurationUrl
         self.configurationMethod = configurationMethod
         self.configurationFlowSid = configurationFlowSid
+        self.configurationReplayAfter = configurationReplayAfter
+        self.configurationFilters = configurationFilters
+        self.configurationTriggers = configurationTriggers
     }
     public func formFields() -> [FormField] {
         var f: [FormField] = []
         if let v = configurationUrl { f.append(FormField("Configuration.Url", v)) }
         if let v = configurationMethod { f.append(FormField("Configuration.Method", v)) }
         if let v = configurationFlowSid { f.append(FormField("Configuration.FlowSid", v)) }
+        if let v = configurationReplayAfter { f.append(FormField("Configuration.ReplayAfter", v)) }
+        for v in configurationFilters ?? [] { f.append(FormField("Configuration.Filters", v)) }
+        for v in configurationTriggers ?? [] { f.append(FormField("Configuration.Triggers", v)) }
         return f
     }
 }

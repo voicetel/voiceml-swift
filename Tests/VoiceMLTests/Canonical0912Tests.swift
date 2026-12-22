@@ -48,7 +48,7 @@ final class Canonical0912Tests: XCTestCase {
             .appendingPathComponent("Fixtures/voiceml-openapi.json")
         let spec = try JSONSerialization.jsonObject(with: Data(contentsOf: fixture)) as! [String: Any]
         let info = spec["info"] as! [String: Any]
-        XCTAssertEqual(info["version"] as? String, "0.9.13")
+        XCTAssertEqual(info["version"] as? String, "0.9.16")
 
         let paths = spec["paths"] as! [String: Any]
         let path = paths["/v1/Archives/{Date}/Calls/{Sid}"] as! [String: Any]
@@ -154,7 +154,7 @@ final class Canonical0912Tests: XCTestCase {
                 operationCount += 1
             }
         }
-        XCTAssertEqual(paths.count, 198)
-        XCTAssertEqual(operationCount, 350)
+        XCTAssertEqual(paths.count, 201)
+        XCTAssertEqual(operationCount, 355)
     }
 }
