@@ -40,6 +40,8 @@ public struct MessagingService: Codable, Sendable {
     /// VoiceML extension: when on, the inbound webhook carries OptOutType=START|STOP|HELP
     /// for keyword matches.
     public var advancedOptOut: Bool?
+    public var links: [String: String]?
+    public var usAppToPersonRegistered: Bool?
 }
 
 public struct MessagingServiceList: Codable, Sendable {
