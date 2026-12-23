@@ -33,6 +33,8 @@ extension VoiceMLClient {
         guard !key.isEmpty else {
             throw ConfigurationError("Idempotency-Key must not be empty")
         }
-        return try await IdempotencyContext.$key.withValue(key, operation: operation)
+        return try await IdempotencyContext.$key.withValue(key) {
+            try await operation()
+        }
     }
 }

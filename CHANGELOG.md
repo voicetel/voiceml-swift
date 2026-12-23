@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Idempotency scopes now select the current `TaskLocal.withValue` overload on
+  Swift 6.4 without deprecation warnings, while retaining Swift 6.0 support.
+- CI builds and tests on Swift 6.0.3 and 6.4.4 with all warnings treated as errors.
+
 ## [0.9.18] - 2026-12-23
 
 This release includes the canonical 0.9.18 API changes.
