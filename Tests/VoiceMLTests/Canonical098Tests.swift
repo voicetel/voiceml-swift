@@ -311,7 +311,7 @@ final class Canonical098Tests: XCTestCase {
 
         enqueueJSON(["bindings": [], "meta": meta])
         _ = try await client.conversationsV1.services.scope(chatServiceSid: Self.serviceSid).bindings.list(
-            .init(bindingType: "apn", pageSize: 5, page: 2, pageToken: "PT1")
+            .init(bindingType: ["apn", "gcm"], pageSize: 5, page: 2, pageToken: "PT1")
         )
         XCTAssertEqual(query(lastRequest.url), expected.merging(["BindingType": "apn"]) { $1 })
 
@@ -425,7 +425,7 @@ final class Canonical098Tests: XCTestCase {
             .appendingPathComponent("Fixtures/voiceml-openapi.json")
         let spec = try JSONSerialization.jsonObject(with: Data(contentsOf: fixture)) as! [String: Any]
         let info = spec["info"] as! [String: Any]
-        XCTAssertEqual(info["version"] as? String, "0.9.18")
+        XCTAssertEqual(info["version"] as? String, "0.9.19")
         XCTAssertEqual(info["version"] as? String, voiceMLVersion)
     }
 }

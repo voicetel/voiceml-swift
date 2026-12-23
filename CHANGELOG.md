@@ -8,6 +8,20 @@
   Swift 6.4 without deprecation warnings, while retaining Swift 6.0 support.
 - CI builds and tests on Swift 6.0.3 and 6.4.4 with all warnings treated as errors.
 
+## [0.9.19] - 2026-12-23
+
+This release includes the canonical 0.9.19 API changes.
+
+### Changed
+
+- Service-scoped Bindings list now accepts repeatable `BindingType` and `Identity`
+  query parameters, encoded as repeated form fields.
+- Conversations error and 202 responses are documented more precisely.
+- Synchronized the vendored public OpenAPI fixture with canonical 0.9.19
+  (canonical snapshot SHA-256 `a6522c9861e87cfa445d066b4669bf15bcba15aa58a0580cdf0ec21740771406`;
+  vendored fixture SHA-256 `c205ab88f6a5c0c87e91be1a92cfa1873145963c22f244277c674f076030ea00`),
+  covering 201 paths and 355 operations.
+
 ## [0.9.18] - 2026-12-23
 
 This release includes the canonical 0.9.18 API changes.

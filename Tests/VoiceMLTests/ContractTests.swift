@@ -513,7 +513,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("conversations.v1.services.users.userConversations.fetch", host: ch) { c in _ = try await svc(c).users.conversations(userSid: Self.userSid).fetch(conversationSid: Self.conversationSid) }
         reg("conversations.v1.services.users.userConversations.update", host: ch) { c in _ = try await svc(c).users.conversations(userSid: Self.userSid).update(conversationSid: Self.conversationSid, .init(notificationLevel: "muted", lastReadMessageIndex: 7, lastReadTimestamp: "2026-12-22T00:00:00Z")) }
         reg("conversations.v1.services.users.userConversations.delete", host: ch) { c in try await svc(c).users.conversations(userSid: Self.userSid).delete(conversationSid: Self.conversationSid) }
-        reg("conversations.v1.services.bindings.list", host: ch) { c in _ = try await svc(c).bindings.list(.init(bindingType: "apn", pageSize: 5, page: 1, pageToken: "PT1")) }
+        reg("conversations.v1.services.bindings.list", host: ch) { c in _ = try await svc(c).bindings.list(.init(bindingType: ["apn"], pageSize: 5, page: 1, pageToken: "PT1")) }
         reg("conversations.v1.services.bindings.fetch", host: ch) { c in _ = try await svc(c).bindings.fetch(sid: Self.sid) }
         reg("conversations.v1.services.bindings.delete", host: ch) { c in try await svc(c).bindings.delete(sid: Self.sid) }
         reg("conversations.v1.services.configuration.fetch", host: ch) { c in _ = try await svc(c).configuration.fetch() }

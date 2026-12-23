@@ -684,14 +684,14 @@ public struct ListServiceParticipantConversationParams: Sendable {
 
 public struct ListServiceBindingParams: Sendable {
     /// One of `apn`, `gcm`, `fcm`, `twilsock`.
-    public var bindingType: String?
-    public var identity: String?
+    public var bindingType: [String]?
+    public var identity: [String]?
     public var pageSize: Int?
     public var page: Int?
     public var pageToken: String?
     public init(
-        bindingType: String? = nil,
-        identity: String? = nil,
+        bindingType: [String]? = nil,
+        identity: [String]? = nil,
         pageSize: Int? = nil,
         page: Int? = nil,
         pageToken: String? = nil
@@ -701,8 +701,12 @@ public struct ListServiceBindingParams: Sendable {
     }
     public func queryItems() -> [QueryItem] {
         var q: [QueryItem] = []
-        if let v = bindingType { q.append(QueryItem("BindingType", v)) }
-        if let v = identity { q.append(QueryItem("Identity", v)) }
+        if let values = bindingType {
+            for value in values { q.append(QueryItem("BindingType", value)) }
+        }
+        if let values = identity {
+            for value in values { q.append(QueryItem("Identity", value)) }
+        }
         return q + v1PageQueryItems(pageSize: pageSize, page: page, pageToken: pageToken)
     }
 }

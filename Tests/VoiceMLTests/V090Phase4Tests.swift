@@ -502,10 +502,12 @@ final class V090Phase4Tests: XCTestCase {
         ])
         let c = try makeClient()
         let svc = c.conversationsV1.services.scope(chatServiceSid: Self.chatServiceSid)
-        _ = try await svc.bindings.list(.init(bindingType: "apn", identity: "alice"))
+        _ = try await svc.bindings.list(.init(bindingType: ["apn", "gcm"], identity: ["alice", "bob"]))
         let url = MockResponses.shared.captured[0].url.absoluteString
         XCTAssertTrue(url.contains("BindingType=apn"))
+        XCTAssertTrue(url.contains("BindingType=gcm"))
         XCTAssertTrue(url.contains("Identity=alice"))
+        XCTAssertTrue(url.contains("Identity=bob"))
         XCTAssertTrue(url.hasPrefix(
             "https://conversations.voicetel.com/v1/Services/\(Self.chatServiceSid)/Bindings"
         ))
