@@ -208,6 +208,18 @@ public final class SipCredentialListsResource: Sendable {
             headers: idempotencyKey.map { ["Idempotency-Key": $0] } ?? [:]
         ))
     }
+
+    /// Revoke a device provisioning activation code without rotating the SIP password.
+    public func deleteProvisionCode(
+        credentialListSid: String,
+        sid: String,
+        provisionCodeSid: String
+    ) async throws {
+        try await transport.requestVoid(VoiceMLRequest(
+            method: .delete,
+            path: try path("SIP", "CredentialLists", credentialListSid, "Credentials", sid, "ProvisionCodes", provisionCodeSid)
+        ))
+    }
 }
 
 /// `/SIP/IpAccessControlLists` + nested /IpAddresses.

@@ -8,6 +8,23 @@
   Swift 6.4 without deprecation warnings, while retaining Swift 6.0 support.
 - CI builds and tests on Swift 6.0.3 and 6.4.4 with all warnings treated as errors.
 
+## [0.9.20] - 2026-12-24
+
+This release includes the canonical 0.9.20 API changes.
+
+### Added
+
+- `client.sip.credentialLists.deleteProvisionCode(credentialListSid:sid:provisionCodeSid:)`
+  revokes a device provisioning activation code with an empty-body DELETE and
+  completes on HTTP 204.
+
+### Changed
+
+- Synchronized the vendored public OpenAPI fixture with canonical 0.9.20
+  (canonical snapshot SHA-256 `7f67ea08224056f2c0c42935ed27a88c308690185a56cbe253c75d6408599dda`;
+  vendored fixture SHA-256 `d1db8af1c775f0d4820dc42275024baf17533f60e616cb04aa92a5752fbf0260`),
+  covering 202 paths and 356 operations.
+
 ## [0.9.19] - 2026-12-23
 
 This release includes the canonical 0.9.19 API changes.

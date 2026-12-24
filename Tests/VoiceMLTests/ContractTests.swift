@@ -19,8 +19,8 @@ import FoundationNetworking
 //   5. the synthesized spec response decodes into the SDK's response model
 //      (nullability / unknown-enum tolerance).
 //
-// The final assertion is coverage: every one of the spec's 355 operations must be
-// exercised (355/355).
+// The final assertion is coverage: every one of the spec's 356 operations must be
+// exercised (356/356).
 
 final class VoiceMLContractTests: XCTestCase {
 
@@ -39,6 +39,7 @@ final class VoiceMLContractTests: XCTestCase {
     static let keySid = "SK" + String(repeating: "f", count: 32)
     static let subscriptionSid = "ZY" + String(repeating: "1", count: 32)
     static let credentialListSid = "CL" + String(repeating: "8", count: 32)
+    static let provisionCodeSid = "PG" + String(repeating: "7", count: 32)
     static let aclSid = "AL" + String(repeating: "9", count: 32)
     static let queueSid = "QU" + String(repeating: "a", count: 32)
     static let chatServiceSid = "MG" + String(repeating: "b", count: 32)
@@ -245,6 +246,7 @@ final class VoiceMLContractTests: XCTestCase {
         reg("sip_credentials.update") { c in _ = try await c.sip.credentialLists.updateCredential(credentialListSid: Self.credentialListSid, sid: Self.sid, .init(password: "p2")) }
         reg("sip_credentials.delete") { c in try await c.sip.credentialLists.deleteCredential(credentialListSid: Self.credentialListSid, sid: Self.sid) }
         reg("sip_credentials.provision_codes.create") { c in _ = try await c.sip.credentialLists.createProvisionCode(credentialListSid: Self.credentialListSid, sid: Self.sid, .init(domain: "acme"), idempotencyKey: "contract-provision-code") }
+        reg("sip_credentials.provision_codes.delete") { c in try await c.sip.credentialLists.deleteProvisionCode(credentialListSid: Self.credentialListSid, sid: Self.sid, provisionCodeSid: Self.provisionCodeSid) }
         // -- SIP IP access control lists
         reg("sip_ip_access_control_lists.list") { c in _ = try await c.sip.ipAccessControlLists.list() }
         reg("sip_ip_access_control_lists.create") { c in _ = try await c.sip.ipAccessControlLists.create(.init(friendlyName: "acl")) }
@@ -611,8 +613,8 @@ final class VoiceMLContractTests: XCTestCase {
         let regIds = Set(entries.map(\.opId))
         XCTAssertEqual(specIds.subtracting(regIds).sorted(), [], "spec ops with no SDK invocation")
         XCTAssertEqual(regIds.subtracting(specIds).sorted(), [], "registry entries matching no spec op")
-        XCTAssertEqual(specIds.count, 355, "expected 355 spec operations")
-        XCTAssertEqual(entries.count, specIds.count, "355/355 coverage")
+        XCTAssertEqual(specIds.count, 356, "expected 356 spec operations")
+        XCTAssertEqual(entries.count, specIds.count, "356/356 coverage")
 
         let cfg = URLSessionConfiguration.ephemeral
         cfg.protocolClasses = [MockURLProtocol.self]
@@ -765,6 +767,7 @@ final class VoiceMLContractTests: XCTestCase {
             "MessageSid": Self.messageSid,
             "DomainSid": Self.domainSid,
             "CredentialListSid": Self.credentialListSid,
+            "ProvisionCodeSid": Self.provisionCodeSid,
             "IpAccessControlListSid": Self.aclSid,
             "QueueSid": Self.queueSid,
             "ChatServiceSid": Self.chatServiceSid,
