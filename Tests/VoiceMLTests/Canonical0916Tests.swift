@@ -5,7 +5,7 @@ import FoundationNetworking
 #endif
 @testable import VoiceML
 
-/// Focused wire and schema coverage for OpenAPI 0.9.14 through 0.9.19.
+/// Focused wire and schema coverage for OpenAPI 0.9.14 through 0.9.20.
 final class Canonical0916Tests: XCTestCase {
     private static let accountSid = "AC" + String(repeating: "0", count: 31) + "1"
     private static let conversationSid = "CH" + String(repeating: "1", count: 32)
@@ -260,13 +260,13 @@ final class Canonical0916Tests: XCTestCase {
         XCTAssertFalse(raw.contains("__VOICEML_BASE_URL__"))
         let spec = try JSONSerialization.jsonObject(with: data) as! [String: Any]
         let info = spec["info"] as! [String: Any]
-        XCTAssertEqual(info["version"] as? String, "0.9.19")
+        XCTAssertEqual(info["version"] as? String, "0.9.20")
         XCTAssertEqual(info["version"] as? String, voiceMLVersion)
         XCTAssertEqual((info["contact"] as? [String: Any])?["url"] as? String, "https://voiceml.voicetel.com")
         XCTAssertEqual(((spec["servers"] as? [[String: Any]])?.first)?["url"] as? String, "https://voiceml.voicetel.com")
 
         let paths = spec["paths"] as! [String: Any]
-        XCTAssertEqual(paths.count, 201)
+        XCTAssertEqual(paths.count, 202)
         var operationCount = 0
         var idempotencyOperationCount = 0
         for value in paths.values {
@@ -280,7 +280,7 @@ final class Canonical0916Tests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(operationCount, 355)
+        XCTAssertEqual(operationCount, 356)
         XCTAssertEqual(idempotencyOperationCount, 55)
 
         let accountMetadata = try XCTUnwrap(paths["/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/ChannelMetadata"] as? [String: Any])

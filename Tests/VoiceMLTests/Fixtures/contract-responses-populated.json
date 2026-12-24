@@ -2161,6 +2161,10 @@
       "sid": "x"
     }
   },
+  "sip_credentials.provision_codes.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
   "sip_credential_lists.fetch": {
     "__status__": 200,
     "__body__": {
