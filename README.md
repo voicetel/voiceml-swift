@@ -2,10 +2,10 @@
 
 The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — Twilio-compatible outbound voice and answering-machine-detection from VoiceTel, with `async/await` throughout and `Sendable` types tuned for Swift Concurrency.
 
-![Version](https://img.shields.io/badge/version-0.9.20-blue)
+![Version](https://img.shields.io/badge/version-0.9.21-blue)
 ![Swift](https://img.shields.io/badge/swift-6.0%2B-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-256%20tests-brightgreen)
+![Tests](https://img.shields.io/badge/tests-263%20tests-brightgreen)
 ![Platforms](https://img.shields.io/badge/platforms-iOS%2015%20%7C%20macOS%2012%20%7C%20tvOS%2015%20%7C%20watchOS%208%20%7C%20Linux-lightgrey)
 
 ## 📚 Table of Contents
@@ -29,7 +29,7 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 ## ✨ Features
 
 ### 🛡️ Strongly Typed End-to-End
-- **Native Swift `Codable` structs** for every one of the 356 API operations — request bodies encoded to `application/x-www-form-urlencoded`, responses decoded via `Foundation.JSONDecoder`, no reflection or codegen.
+- **Native Swift `Codable` structs** for every one of the 361 API operations — request bodies encoded to `application/x-www-form-urlencoded`, responses decoded via `Foundation.JSONDecoder`, no reflection or codegen.
 - **Autocomplete everywhere.** Your IDE knows the shape of every field — `Call.sid`, `Recording.duration`, `Queue.currentSize` are all typed.
 - **Twilio-compatible wire shapes** — `AccountSid`, `From`, `To`, status callbacks, pagination envelopes — match what Twilio's Programmable Voice API documents, with idiomatic Swift names (`accountSid`, `from`, `to`) on the surface.
 
@@ -60,10 +60,11 @@ The official Swift client for the [VoiceML REST API](https://voicetel.com/docs/a
 - **Accounts** — `client.accounts.fetch` / `update` / `balance` / `rotateKey` (key rotation returns the new key on `AccountWithKey.apiKey`).
 - **SIP** — SIP Trunking: Domains (CRUD), CredentialLists + Credentials (CRUD), device provisioning activation code minting and revocation, IpAccessControlLists + IpAddresses (CRUD), Domain↔ACL/CredentialList mappings (historical, Auth/Calls, Auth/Registrations namespaces).
 - **Routes V2** — Twilio Inbound Processing Region API: `client.routesV2.sipDomains.fetch(domainName:)` / `update(domainName:_:)`.
+- **Voice v2 Recording Configurations** — `client.voiceV2RecordingConfigurations` CRUD (`create`, `fetch(idOrUniqueName:)`, `list(pageSize:pageToken:)`, `update(id:_:)`, `delete(id:)`) on `/v2/Configurations/Recording` with JSON bodies and `content`/`meta` list envelope.
 - **Diagnostics** — `/health` deep probe, OpenAPI spec.
 
 ### 🧪 Tested
-- **Verified source snapshot:** at [`v0.9.20`](https://github.com/voicetel/voiceml-swift/releases/tag/v0.9.20), **256 tests** pass across smoke, contract, and conformance suites: **356/356 operations** across 202 paths against the vendored OpenAPI 0.9.20 document (canonical snapshot SHA-256 `7f67ea08224056f2c0c42935ed27a88c308690185a56cbe253c75d6408599dda`, including nullable-response passes) and **229/229 offline fixtures** (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not verify live service behavior.
+- **Verified source snapshot:** at the 0.9.21 source snapshot, **263 tests** pass across smoke, contract, and conformance suites: **361/361 operations** across 204 paths against the vendored OpenAPI 0.9.21 document (canonical snapshot SHA-256 `08a01232fad6d3ee6d64f2e942b57b9b8e1de25ea8f6cac6e9dbee6640c07018`, including nullable-response passes) and **229/229 offline fixtures** (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not verify live service behavior.
 - CI builds with `-warnings-as-errors`; no warning suppression anywhere in the source tree.
 
 ### 📦 Clean Distribution
@@ -79,7 +80,7 @@ Add the dependency to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/voicetel/voiceml-swift", from: "0.9.20"),
+    .package(url: "https://github.com/voicetel/voiceml-swift", from: "0.9.21"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
