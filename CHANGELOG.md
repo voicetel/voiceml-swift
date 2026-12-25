@@ -8,6 +8,24 @@
   Swift 6.4 without deprecation warnings, while retaining Swift 6.0 support.
 - CI builds and tests on Swift 6.0.3 and 6.4.4 with all warnings treated as errors.
 
+## [0.9.21] - 2026-12-25
+
+This release includes the canonical 0.9.21 API changes.
+
+### Added
+
+- `client.voiceV2RecordingConfigurations` with `create`, `fetch(idOrUniqueName:)`,
+  `list(pageSize:pageToken:)`, `update(id:_:)`, and `delete(id:)` for
+  `/v2/Configurations/Recording` and `/v2/Configurations/Recording/{IdOrUniqueName}`
+  on the default host with JSON request bodies and typed `Codable` models.
+
+### Changed
+
+- Synchronized the vendored public OpenAPI fixture with canonical 0.9.21
+  (canonical snapshot SHA-256 `08a01232fad6d3ee6d64f2e942b57b9b8e1de25ea8f6cac6e9dbee6640c07018`;
+  vendored fixture SHA-256 `dc90b51a09f7e524ef03901327b356a29221bc6bad7427c14e0e2e88228a5c69`),
+  covering 204 paths and 361 operations.
+
 ## [0.9.20] - 2026-12-24
 
 This release includes the canonical 0.9.20 API changes.

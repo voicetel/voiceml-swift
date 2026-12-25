@@ -19,8 +19,8 @@ import FoundationNetworking
 //   5. the synthesized spec response decodes into the SDK's response model
 //      (nullability / unknown-enum tolerance).
 //
-// The final assertion is coverage: every one of the spec's 356 operations must be
-// exercised (356/356).
+// The final assertion is coverage: every one of the spec's 361 operations must be
+// exercised (361/361).
 
 final class VoiceMLContractTests: XCTestCase {
 
@@ -39,6 +39,7 @@ final class VoiceMLContractTests: XCTestCase {
     static let keySid = "SK" + String(repeating: "f", count: 32)
     static let subscriptionSid = "ZY" + String(repeating: "1", count: 32)
     static let credentialListSid = "CL" + String(repeating: "8", count: 32)
+    static let recordingConfigId = "voice_recordingconfiguration_01manqhpqnfa38k84en03gqd4b"
     static let provisionCodeSid = "PG" + String(repeating: "7", count: 32)
     static let aclSid = "AL" + String(repeating: "9", count: 32)
     static let queueSid = "QU" + String(repeating: "a", count: 32)
@@ -374,6 +375,11 @@ final class VoiceMLContractTests: XCTestCase {
         reg("routes.v2.sipDomains.update") { c in _ = try await c.routesV2.sipDomains.update(domainName: Self.sipDomain, .init(voiceRegion: "us1")) }
         reg("routes.v2.phoneNumbers.fetch") { c in _ = try await c.routesV2.phoneNumbers.fetch(phoneNumber: Self.phoneNumber) }
         reg("routes.v2.phoneNumbers.update") { c in _ = try await c.routesV2.phoneNumbers.update(phoneNumber: Self.phoneNumber, .init(voiceRegion: "us1")) }
+        reg("voice.v2.recordingConfigurations.list") { c in _ = try await c.voiceV2RecordingConfigurations.list(pageSize: 10, pageToken: "tok") }
+        reg("voice.v2.recordingConfigurations.create") { c in _ = try await c.voiceV2RecordingConfigurations.create(.init(configuration: .init(configurationType: "Recording"), description: "contract", uniqueName: "contract_rec")) }
+        reg("voice.v2.recordingConfigurations.fetch") { c in _ = try await c.voiceV2RecordingConfigurations.fetch(idOrUniqueName: Self.recordingConfigId) }
+        reg("voice.v2.recordingConfigurations.update") { c in _ = try await c.voiceV2RecordingConfigurations.update(id: Self.recordingConfigId, .init(configuration: .init(configurationType: "Recording"), description: "contract", uniqueName: "contract_rec")) }
+        reg("voice.v2.recordingConfigurations.delete") { c in try await c.voiceV2RecordingConfigurations.delete(id: Self.recordingConfigId) }
         // -- Voice v1
         reg("voice.v1.ipRecords.list") { c in _ = try await c.voiceV1.ipRecords.list(.init(pageSize: 5, page: 1, pageToken: "PT1")) }
         reg("voice.v1.ipRecords.create") { c in _ = try await c.voiceV1.ipRecords.create(.init(ipAddress: "10.0.0.1")) }
@@ -613,8 +619,8 @@ final class VoiceMLContractTests: XCTestCase {
         let regIds = Set(entries.map(\.opId))
         XCTAssertEqual(specIds.subtracting(regIds).sorted(), [], "spec ops with no SDK invocation")
         XCTAssertEqual(regIds.subtracting(specIds).sorted(), [], "registry entries matching no spec op")
-        XCTAssertEqual(specIds.count, 356, "expected 356 spec operations")
-        XCTAssertEqual(entries.count, specIds.count, "356/356 coverage")
+        XCTAssertEqual(specIds.count, 361, "expected 361 spec operations")
+        XCTAssertEqual(entries.count, specIds.count, "361/361 coverage")
 
         let cfg = URLSessionConfiguration.ephemeral
         cfg.protocolClasses = [MockURLProtocol.self]
@@ -768,6 +774,7 @@ final class VoiceMLContractTests: XCTestCase {
             "DomainSid": Self.domainSid,
             "CredentialListSid": Self.credentialListSid,
             "ProvisionCodeSid": Self.provisionCodeSid,
+            "IdOrUniqueName": Self.recordingConfigId,
             "IpAccessControlListSid": Self.aclSid,
             "QueueSid": Self.queueSid,
             "ChatServiceSid": Self.chatServiceSid,

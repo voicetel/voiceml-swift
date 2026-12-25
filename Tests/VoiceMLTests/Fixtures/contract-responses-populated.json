@@ -6044,6 +6044,209 @@
     "__status__": 204,
     "__body__": null
   },
+  "voice.v2.recordingConfigurations.list": {
+    "__status__": 200,
+    "__body__": {
+      "content": [
+        {
+          "account_sid": "x",
+          "configuration": {
+            "callRecordingStatusCallback": {
+              "events": [
+                "in-progress"
+              ],
+              "method": "GET",
+              "url": "x"
+            },
+            "compositionPolicy": {
+              "channels": "dual",
+              "track": "inbound",
+              "trim": "trim-silence"
+            },
+            "conferenceRecordingStatusCallback": {
+              "events": [
+                "in-progress"
+              ],
+              "method": "GET",
+              "url": "x"
+            },
+            "configurationType": "Recording",
+            "features": [
+              {
+                "description": "x",
+                "featureId": "x",
+                "type": "transcriptionConfiguration"
+              }
+            ],
+            "mediaTransformations": [
+              {
+                "description": "x",
+                "mediaTransformationId": "x",
+                "type": "redactionConfiguration"
+              }
+            ]
+          },
+          "date_created": "x",
+          "date_updated": "x",
+          "description": "x",
+          "id": "x",
+          "unique_name": "x"
+        }
+      ],
+      "meta": {
+        "direct_token": true,
+        "list_key": "x",
+        "next_token": "x",
+        "page_size": 1,
+        "previous_token": "x"
+      }
+    }
+  },
+  "voice.v2.recordingConfigurations.create": {
+    "__status__": 201,
+    "__body__": {
+      "account_sid": "x",
+      "configuration": {
+        "callRecordingStatusCallback": {
+          "events": [
+            "in-progress"
+          ],
+          "method": "GET",
+          "url": "x"
+        },
+        "compositionPolicy": {
+          "channels": "dual",
+          "track": "inbound",
+          "trim": "trim-silence"
+        },
+        "conferenceRecordingStatusCallback": {
+          "events": [
+            "in-progress"
+          ],
+          "method": "GET",
+          "url": "x"
+        },
+        "configurationType": "Recording",
+        "features": [
+          {
+            "description": "x",
+            "featureId": "x",
+            "type": "transcriptionConfiguration"
+          }
+        ],
+        "mediaTransformations": [
+          {
+            "description": "x",
+            "mediaTransformationId": "x",
+            "type": "redactionConfiguration"
+          }
+        ]
+      },
+      "date_created": "x",
+      "date_updated": "x",
+      "description": "x",
+      "id": "x",
+      "unique_name": "x"
+    }
+  },
+  "voice.v2.recordingConfigurations.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "configuration": {
+        "callRecordingStatusCallback": {
+          "events": [
+            "in-progress"
+          ],
+          "method": "GET",
+          "url": "x"
+        },
+        "compositionPolicy": {
+          "channels": "dual",
+          "track": "inbound",
+          "trim": "trim-silence"
+        },
+        "conferenceRecordingStatusCallback": {
+          "events": [
+            "in-progress"
+          ],
+          "method": "GET",
+          "url": "x"
+        },
+        "configurationType": "Recording",
+        "features": [
+          {
+            "description": "x",
+            "featureId": "x",
+            "type": "transcriptionConfiguration"
+          }
+        ],
+        "mediaTransformations": [
+          {
+            "description": "x",
+            "mediaTransformationId": "x",
+            "type": "redactionConfiguration"
+          }
+        ]
+      },
+      "date_created": "x",
+      "date_updated": "x",
+      "description": "x",
+      "id": "x",
+      "unique_name": "x"
+    }
+  },
+  "voice.v2.recordingConfigurations.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "configuration": {
+        "callRecordingStatusCallback": {
+          "events": [
+            "in-progress"
+          ],
+          "method": "GET",
+          "url": "x"
+        },
+        "compositionPolicy": {
+          "channels": "dual",
+          "track": "inbound",
+          "trim": "trim-silence"
+        },
+        "conferenceRecordingStatusCallback": {
+          "events": [
+            "in-progress"
+          ],
+          "method": "GET",
+          "url": "x"
+        },
+        "configurationType": "Recording",
+        "features": [
+          {
+            "description": "x",
+            "featureId": "x",
+            "type": "transcriptionConfiguration"
+          }
+        ],
+        "mediaTransformations": [
+          {
+            "description": "x",
+            "mediaTransformationId": "x",
+            "type": "redactionConfiguration"
+          }
+        ]
+      },
+      "date_created": "x",
+      "date_updated": "x",
+      "description": "x",
+      "id": "x",
+      "unique_name": "x"
+    }
+  },
+  "voice.v2.recordingConfigurations.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
   "assistants.v1.tools.list": {
     "__status__": 200,
     "__body__": {
