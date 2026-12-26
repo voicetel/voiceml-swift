@@ -260,13 +260,13 @@ final class Canonical0916Tests: XCTestCase {
         XCTAssertFalse(raw.contains("__VOICEML_BASE_URL__"))
         let spec = try JSONSerialization.jsonObject(with: data) as! [String: Any]
         let info = spec["info"] as! [String: Any]
-        XCTAssertEqual(info["version"] as? String, "0.9.21")
+        XCTAssertEqual(info["version"] as? String, "0.9.22")
         XCTAssertEqual(info["version"] as? String, voiceMLVersion)
         XCTAssertEqual((info["contact"] as? [String: Any])?["url"] as? String, "https://voiceml.voicetel.com")
         XCTAssertEqual(((spec["servers"] as? [[String: Any]])?.first)?["url"] as? String, "https://voiceml.voicetel.com")
 
         let paths = spec["paths"] as! [String: Any]
-        XCTAssertEqual(paths.count, 204)
+        XCTAssertEqual(paths.count, 205)
         var operationCount = 0
         var idempotencyOperationCount = 0
         for value in paths.values {
@@ -280,7 +280,7 @@ final class Canonical0916Tests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(operationCount, 361)
+        XCTAssertEqual(operationCount, 364)
         XCTAssertEqual(idempotencyOperationCount, 55)
 
         let accountMetadata = try XCTUnwrap(paths["/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/ChannelMetadata"] as? [String: Any])

@@ -207,11 +207,11 @@ final class Canonical0921Tests: XCTestCase {
             .deletingLastPathComponent()
             .appendingPathComponent("Fixtures/voiceml-openapi.json")
         let spec = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as! [String: Any]
-        XCTAssertEqual((spec["info"] as? [String: Any])?["version"] as? String, "0.9.21")
-        XCTAssertEqual(voiceMLVersion, "0.9.21")
+        XCTAssertEqual((spec["info"] as? [String: Any])?["version"] as? String, "0.9.22")
+        XCTAssertEqual(voiceMLVersion, "0.9.22")
 
         let paths = try XCTUnwrap(spec["paths"] as? [String: Any])
-        XCTAssertEqual(paths.count, 204)
+        XCTAssertEqual(paths.count, 205)
         let col = try XCTUnwrap(paths[Self.root] as? [String: Any])
         let item = try XCTUnwrap(paths["\(Self.root)/{IdOrUniqueName}"] as? [String: Any])
         XCTAssertEqual((col["get"] as? [String: Any])?["operationId"] as? String, "voice.v2.recordingConfigurations.list")

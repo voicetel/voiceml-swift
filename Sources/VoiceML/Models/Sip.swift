@@ -232,6 +232,19 @@ public struct SipDomainRecording: Codable, Sendable {
     public var trim: TrimMode
 }
 
+/// A SIP domain user's voicemail message-waiting counts (VoiceML extension):
+/// what the user's subscribed phones show as the message-waiting lamp (RFC 3842).
+public struct SipMessageWaiting: Codable, Sendable {
+    public var accountSid: String?
+    public var domainSid: String?
+    public var username: String?
+    public var newMessages: Int?
+    public var oldMessages: Int?
+    public var messagesWaiting: Bool?
+    public var dateUpdated: String?
+    public var uri: String?
+}
+
 // MARK: - Request bodies
 
 /// Body for `POST /SIP/Domains`. `domainName` is required.
@@ -467,6 +480,25 @@ public struct UpdateSipDomainRecordingRequest: Sendable {
         [
             FormField("Mode", mode?.rawValue),
             FormField("Trim", trim?.rawValue),
+        ]
+    }
+}
+
+/// Body for `POST /SIP/Domains/{DomainSid}/MessageWaiting/{Username}.json`.
+/// Whole numbers 0-99999; name at least one count (an unnamed one keeps its stored value).
+public struct UpdateSipMessageWaitingRequest: Sendable {
+    public var newMessages: Int?
+    public var oldMessages: Int?
+
+    public init(newMessages: Int? = nil, oldMessages: Int? = nil) {
+        self.newMessages = newMessages
+        self.oldMessages = oldMessages
+    }
+
+    func formFields() -> [FormField] {
+        [
+            FormField("NewMessages", newMessages),
+            FormField("OldMessages", oldMessages),
         ]
     }
 }

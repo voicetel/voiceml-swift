@@ -478,7 +478,8 @@ public final class Transport: Sendable {
         let sendingForm = req.form != nil && !sendingJSON
 
         applyHeaders(&urlReq, sendingJSON: sendingJSON, sendingForm: sendingForm, authenticated: req.authenticated)
-        if req.method == .post, let key = IdempotencyContext.key {
+        if req.method == .post, let key = IdempotencyContext.key,
+           Self.acceptsIdempotencyKey(Self.applyJSONSuffix(req.path)) {
             urlReq.setValue(key, forHTTPHeaderField: "Idempotency-Key")
         }
         for (name, value) in req.headers {
@@ -491,6 +492,25 @@ public final class Transport: Sendable {
             urlReq.httpBody = Self.encodeForm(form)
         }
         return urlReq
+    }
+
+    /// Whether an operation declares the optional `Idempotency-Key` request header:
+    /// every `/2010-04-01` POST except the SIP Domain recording settings update and
+    /// the SIP Domain message-waiting update.
+    static func acceptsIdempotencyKey(_ path: String) -> Bool {
+        let parts = path.split(separator: "/", omittingEmptySubsequences: false).map(String.init)
+        guard parts.count >= 8, parts[1] == "2010-04-01", parts[2] == "Accounts" else {
+            return true
+        }
+        if parts.count == 8, parts[4] == "SIP", parts[5] == "Domains",
+           parts[7] == "Recording.json" {
+            return false
+        }
+        if parts.count == 9, parts[4] == "SIP", parts[5] == "Domains",
+           parts[7] == "MessageWaiting", parts[8].hasSuffix(".json") {
+            return false
+        }
+        return true
     }
 
     private func applyHeaders(
