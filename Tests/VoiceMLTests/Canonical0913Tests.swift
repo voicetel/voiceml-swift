@@ -86,11 +86,11 @@ final class Canonical0913Tests: XCTestCase {
             .appendingPathComponent("Fixtures/voiceml-openapi.json")
         let spec = try JSONSerialization.jsonObject(with: Data(contentsOf: fixture)) as! [String: Any]
         let info = spec["info"] as! [String: Any]
-        XCTAssertEqual(info["version"] as? String, "0.9.21")
+        XCTAssertEqual(info["version"] as? String, "0.9.22")
         XCTAssertEqual(info["version"] as? String, voiceMLVersion)
 
         let paths = spec["paths"] as! [String: Any]
-        XCTAssertEqual(paths.count, 204)
+        XCTAssertEqual(paths.count, 205)
         var operationCount = 0
         for path in paths.values {
             let item = path as! [String: Any]
@@ -98,7 +98,7 @@ final class Canonical0913Tests: XCTestCase {
                 operationCount += 1
             }
         }
-        XCTAssertEqual(operationCount, 361)
+        XCTAssertEqual(operationCount, 364)
 
         let template = "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{CredentialListSid}/Credentials/{Sid}/ProvisionCodes.json"
         let path = try XCTUnwrap(paths[template] as? [String: Any])

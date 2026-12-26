@@ -83,6 +83,35 @@ public final class SipDomainsResource: Sendable {
         ))
     }
 
+    /// Fetch a SIP domain user's voicemail message-waiting counts.
+    public func fetchMessageWaiting(domainSid: String, username: String) async throws -> SipMessageWaiting {
+        try await transport.request(VoiceMLRequest(
+            method: .get,
+            path: try path("SIP", "Domains", domainSid, "MessageWaiting", username)
+        ))
+    }
+
+    /// Report a SIP domain user's voicemail message-waiting counts.
+    public func updateMessageWaiting(
+        domainSid: String,
+        username: String,
+        _ body: UpdateSipMessageWaitingRequest
+    ) async throws -> SipMessageWaiting {
+        try await transport.request(VoiceMLRequest(
+            method: .post,
+            path: try path("SIP", "Domains", domainSid, "MessageWaiting", username),
+            form: body.formFields()
+        ))
+    }
+
+    /// Forget a SIP domain user's message-waiting counts and turn the lamp off.
+    public func deleteMessageWaiting(domainSid: String, username: String) async throws {
+        try await transport.requestVoid(VoiceMLRequest(
+            method: .delete,
+            path: try path("SIP", "Domains", domainSid, "MessageWaiting", username)
+        ))
+    }
+
     // --- Historical CredentialList mappings ---
     public func listCredentialListMappings(domainSid: String, _ params: ListSipPageParams = .init()) async throws -> SipCredentialListMappingList {
         try await transport.request(VoiceMLRequest(method: .get, path: try path("SIP", "Domains", domainSid, "CredentialListMappings"), query: params.queryItems()))

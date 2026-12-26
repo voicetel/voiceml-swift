@@ -16,8 +16,10 @@ extension VoiceMLClient {
     /// Keys are scoped to the account, not the URL, so use a distinct key for each
     /// logical operation. The header alone does not make retries exactly-once.
     ///
-    /// GET and DELETE requests never carry the header, and a header a method sets
-    /// explicitly (such as `idempotencyKeyHeader:` on user-defined messages) wins.
+    /// GET and DELETE requests never carry the header; the SIP Domain recording-settings
+    /// and message-waiting updates do not declare it and never receive the automatic header;
+    /// a header a method sets explicitly (such as `idempotencyKeyHeader:` on user-defined
+    /// messages) wins.
     ///
     /// ```swift
     /// let call = try await VoiceMLClient.withIdempotencyKey("order-1234-call") {

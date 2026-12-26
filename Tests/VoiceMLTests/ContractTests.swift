@@ -19,8 +19,8 @@ import FoundationNetworking
 //   5. the synthesized spec response decodes into the SDK's response model
 //      (nullability / unknown-enum tolerance).
 //
-// The final assertion is coverage: every one of the spec's 361 operations must be
-// exercised (361/361).
+// The final assertion is coverage: every one of the spec's 364 operations must be
+// exercised (364/364).
 
 final class VoiceMLContractTests: XCTestCase {
 
@@ -36,6 +36,7 @@ final class VoiceMLContractTests: XCTestCase {
     static let messageSid = "SM" + String(repeating: "5", count: 32)
     static let paymentSid = "PK" + String(repeating: "6", count: 32)
     static let domainSid = "SD" + String(repeating: "7", count: 32)
+    static let messageWaitingUsername = "alice.1"
     static let keySid = "SK" + String(repeating: "f", count: 32)
     static let subscriptionSid = "ZY" + String(repeating: "1", count: 32)
     static let credentialListSid = "CL" + String(repeating: "8", count: 32)
@@ -235,6 +236,9 @@ final class VoiceMLContractTests: XCTestCase {
         reg("sip_domains.delete") { c in try await c.sip.domains.delete(sid: Self.domainSid) }
         reg("sip_domain_recording.fetch") { c in _ = try await c.sip.domains.fetchRecording(domainSid: Self.domainSid) }
         reg("sip_domain_recording.update") { c in _ = try await c.sip.domains.updateRecording(domainSid: Self.domainSid, .init(mode: .recordFromAnswer, trim: .doNotTrim)) }
+        reg("sip_message_waiting.fetch") { c in _ = try await c.sip.domains.fetchMessageWaiting(domainSid: Self.domainSid, username: Self.messageWaitingUsername) }
+        reg("sip_message_waiting.update") { c in _ = try await c.sip.domains.updateMessageWaiting(domainSid: Self.domainSid, username: Self.messageWaitingUsername, .init(newMessages: 3, oldMessages: 1)) }
+        reg("sip_message_waiting.delete") { c in try await c.sip.domains.deleteMessageWaiting(domainSid: Self.domainSid, username: Self.messageWaitingUsername) }
         // -- SIP credential lists
         reg("sip_credential_lists.list") { c in _ = try await c.sip.credentialLists.list() }
         reg("sip_credential_lists.create") { c in _ = try await c.sip.credentialLists.create(.init(friendlyName: "cl")) }
@@ -619,8 +623,8 @@ final class VoiceMLContractTests: XCTestCase {
         let regIds = Set(entries.map(\.opId))
         XCTAssertEqual(specIds.subtracting(regIds).sorted(), [], "spec ops with no SDK invocation")
         XCTAssertEqual(regIds.subtracting(specIds).sorted(), [], "registry entries matching no spec op")
-        XCTAssertEqual(specIds.count, 361, "expected 361 spec operations")
-        XCTAssertEqual(entries.count, specIds.count, "361/361 coverage")
+        XCTAssertEqual(specIds.count, 364, "expected 364 spec operations")
+        XCTAssertEqual(entries.count, specIds.count, "364/364 coverage")
 
         let cfg = URLSessionConfiguration.ephemeral
         cfg.protocolClasses = [MockURLProtocol.self]
@@ -772,6 +776,7 @@ final class VoiceMLContractTests: XCTestCase {
             "RecordingSid": Self.recordingSid,
             "MessageSid": Self.messageSid,
             "DomainSid": Self.domainSid,
+            "Username": Self.messageWaitingUsername,
             "CredentialListSid": Self.credentialListSid,
             "ProvisionCodeSid": Self.provisionCodeSid,
             "IdOrUniqueName": Self.recordingConfigId,

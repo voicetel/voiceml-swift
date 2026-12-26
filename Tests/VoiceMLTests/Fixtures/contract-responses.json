@@ -2445,6 +2445,36 @@
       "trim": "trim-silence"
     }
   },
+  "sip_message_waiting.fetch": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "domain_sid": "x",
+      "username": "x",
+      "new_messages": 3,
+      "old_messages": 1,
+      "messages_waiting": true,
+      "date_updated": "x",
+      "uri": "x"
+    }
+  },
+  "sip_message_waiting.update": {
+    "__status__": 200,
+    "__body__": {
+      "account_sid": "x",
+      "domain_sid": "x",
+      "username": "x",
+      "new_messages": 3,
+      "old_messages": 1,
+      "messages_waiting": true,
+      "date_updated": "x",
+      "uri": "x"
+    }
+  },
+  "sip_message_waiting.delete": {
+    "__status__": 204,
+    "__body__": null
+  },
   "sip_domains.fetch": {
     "__status__": 200,
     "__body__": {
