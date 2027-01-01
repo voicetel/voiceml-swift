@@ -257,16 +257,16 @@ final class Canonical0916Tests: XCTestCase {
             .appendingPathComponent("Fixtures/voiceml-openapi.json")
         let data = try Data(contentsOf: fixture)
         let raw = String(decoding: data, as: UTF8.self)
-        XCTAssertFalse(raw.contains("__VOICEML_BASE_URL__"))
+        XCTAssertTrue(raw.contains("__VOICEML_BASE_URL__"))
         let spec = try JSONSerialization.jsonObject(with: data) as! [String: Any]
         let info = spec["info"] as! [String: Any]
-        XCTAssertEqual(info["version"] as? String, "0.9.22")
+        XCTAssertEqual(info["version"] as? String, "0.9.24")
         XCTAssertEqual(info["version"] as? String, voiceMLVersion)
-        XCTAssertEqual((info["contact"] as? [String: Any])?["url"] as? String, "https://voiceml.voicetel.com")
-        XCTAssertEqual(((spec["servers"] as? [[String: Any]])?.first)?["url"] as? String, "https://voiceml.voicetel.com")
+        XCTAssertEqual((info["contact"] as? [String: Any])?["url"] as? String, "__VOICEML_BASE_URL__")
+        XCTAssertEqual(((spec["servers"] as? [[String: Any]])?.first)?["url"] as? String, "__VOICEML_BASE_URL__")
 
         let paths = spec["paths"] as! [String: Any]
-        XCTAssertEqual(paths.count, 205)
+        XCTAssertEqual(paths.count, 207)
         var operationCount = 0
         var idempotencyOperationCount = 0
         for value in paths.values {
@@ -280,7 +280,7 @@ final class Canonical0916Tests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(operationCount, 364)
+        XCTAssertEqual(operationCount, 366)
         XCTAssertEqual(idempotencyOperationCount, 55)
 
         let accountMetadata = try XCTUnwrap(paths["/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/ChannelMetadata"] as? [String: Any])
