@@ -8,6 +8,18 @@
   Swift 6.4 without deprecation warnings, while retaining Swift 6.0 support.
 - CI builds and tests on Swift 6.0.3 and 6.4.4 with all warnings treated as errors.
 
+## [0.9.24] - 2027-01-01
+
+This source-only update includes canonical OpenAPI 0.9.24 metadata and the Balance
+field descriptions.
+
+### Changed
+
+- Synchronized the vendored OpenAPI fixture byte-for-byte with canonical 0.9.24
+  (canonical and vendored JSON SHA-256 `1b13ef740d5339fbc88f347c3b9e45e3645651fa9f03b093f019736fdc95472d`;
+  canonical YAML SHA-256 `aef2d9858456381e726ab8d5f24386ab0671039efdc06a263770b272042bbe9b`).
+  The SDK's operation surface and runtime behavior are unchanged.
+
 ## [0.9.22] - 2026-12-26
 
 This release includes the canonical 0.9.22 API changes.
