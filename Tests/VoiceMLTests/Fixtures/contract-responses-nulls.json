@@ -4933,7 +4933,7 @@
       "account_sid": null,
       "chat_service_sid": null,
       "filters": null,
-      "method": "GET",
+      "method": null,
       "post_webhook_url": null,
       "pre_webhook_url": null,
       "url": null
@@ -4945,7 +4945,7 @@
       "account_sid": null,
       "chat_service_sid": null,
       "filters": null,
-      "method": "GET",
+      "method": null,
       "post_webhook_url": null,
       "pre_webhook_url": null,
       "url": null
