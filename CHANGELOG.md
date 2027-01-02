@@ -8,6 +8,24 @@
   Swift 6.4 without deprecation warnings, while retaining Swift 6.0 support.
 - CI builds and tests on Swift 6.0.3 and 6.4.4 with all warnings treated as errors.
 
+## [0.9.25] - 2027-01-02
+
+This source-only update includes canonical OpenAPI 0.9.25 metadata and nullable
+service webhook configuration methods.
+
+### Changed
+
+- `ConversationsV1ServiceWebhookConfiguration.method` now accepts the canonical
+  `[string, "null"]` type and `GET`, `POST`, or `null` enum values. The existing
+  optional Swift model decodes JSON `null`; no runtime operations changed.
+- Synchronized the vendored public OpenAPI fixture with canonical 0.9.25 using
+  the established public-base-URL substitution and ASCII escaping (canonical
+  JSON SHA-256 `39ff1d105e50da0d04ead719b9fb1c06e90fe6fb63c8c2287df3b3fff280881e`;
+  normalized vendored fixture SHA-256 `8bbf111270a6b96bef207a575af55cb628ae8202ba4e83ef6baa8f373e0970fc`;
+  canonical YAML SHA-256 `891d787202e4bfec363cc5353dc397c304063b9d56ad7afdcfd72d9721fc02b1`).
+  Diagnostic provider reads and the SIP DomainName field retain their existing
+  source-only treatment.
+
 ## [0.9.24] - 2027-01-01
 
 This source-only update includes canonical OpenAPI 0.9.24 metadata and the Balance

@@ -172,7 +172,7 @@ final class VoiceMLSmokeTests: XCTestCase {
     // MARK: - Module surface
 
     func testVersion() {
-        XCTAssertEqual(voiceMLVersion, "0.9.24")
+        XCTAssertEqual(voiceMLVersion, "0.9.25")
     }
 
     func testRequiresAccountSidAndApiKey() {

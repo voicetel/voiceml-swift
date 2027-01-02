@@ -9,8 +9,8 @@ final class Canonical0924Tests: XCTestCase {
             .deletingLastPathComponent()
             .appendingPathComponent("Fixtures/voiceml-openapi.json")
         let spec = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as! [String: Any]
-        XCTAssertEqual((spec["info"] as? [String: Any])?["version"] as? String, "0.9.24")
-        XCTAssertEqual(voiceMLVersion, "0.9.24")
+        XCTAssertEqual((spec["info"] as? [String: Any])?["version"] as? String, "0.9.25")
+        XCTAssertEqual(voiceMLVersion, "0.9.25")
 
         let paths = try XCTUnwrap(spec["paths"] as? [String: Any])
         let balancePath = try XCTUnwrap(paths["/2010-04-01/Accounts/{AccountSid}/Balance.json"] as? [String: Any])
